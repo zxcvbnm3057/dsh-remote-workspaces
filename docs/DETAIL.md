@@ -49,6 +49,13 @@ Settings → Remote workspaces → **Git credentials** 配置一次提供商用�
 - 分支切换：composer dock 的 branch pill；`git.info`/`git.switch`/`git.createBranch` RPC。
 - 持久终端：bundle patch 挂载 terminal registry/panel/tool，与 Terminal 卡片共用 `terminalController`。
 
+## 编辑/转换
+
+- 文件预览页签由 `remote-edit` resource tab 接管：文本文件直接编辑，非文本继续走官方预览；没有额外编辑菜单。
+- 分支 pill 位于 composer dock；提交图从 branch pill 打开。
+- Settings → Convert workspace：本地↔远程转换，tar 流复制；远程→本地只提取文件；默认保留两份，可显式删除源。
+- 普通 Chat Session 克隆到目标 workspace：新 id、header cwd 改为目标路径、复制持久化事件历史。
+
 ## 已验证
 
 - DSH 0.2.3-alpha.3（web profile，Docker 内运行）；插件以 `link:` 方式安装在本机 profile。
