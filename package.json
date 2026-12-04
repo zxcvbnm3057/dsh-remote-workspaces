@@ -1,0 +1,53 @@
+{
+  "name": "dsh-remote-workspaces",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Remote SSH/Docker workspaces for DeepSeek Harness: create a workspace from a directory on a remote Linux server, optionally inside a Docker dev container, and run every built-in command and file operation there.",
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "lib",
+    "src",
+    "locale/*.json",
+    "docs",
+    "docs/THIRD_PARTY.md",
+    "icon.svg",
+    "README.md",
+    "scripts/build-client.mjs",
+    "LICENSE",
+    "CHANGELOG.md",
+    "docs/screenshots",
+    "docs/releases"
+  ],
+  "scripts": {
+    "build:client": "node scripts/build-client.mjs"
+  },
+  "devDependencies": {
+    "lucide-static": "^1.87.0",
+    "esbuild": "^0.25.6"
+  },
+  "engines": {
+    "node": ">=24.9.0"
+  },
+  "dsh": {
+    "engines": {
+      "dsh": ">=0.2.3-alpha.3 <0.3.0-0"
+    },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true
+    }
+  }
+}

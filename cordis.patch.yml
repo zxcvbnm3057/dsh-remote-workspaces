@@ -1,0 +1,23 @@
+# dsh-remote-workspaces bundle patch.
+#
+# The plugin owns the two execution seams (ctx.fs, ctx.shell) so every built-in
+# file tool and command runs through its path-routed remote implementation.
+# The bundled sandboxing backends are replaced, not wrapped: local paths still
+# reach the same local mechanics (RemoteFileSystem extends SandboxedFileSystem,
+# RemoteShell extends SandboxBashExecutor).
+#
+# The directory-picker auto chooser mounts a client surface into ui-workspace's
+# single directory-flow slots. This plugin's client half fills those slots with
+# one dialog that offers both local and remote picking, so the chooser and its
+# browse backend are swapped for the browse host backend alone.
+- id: fs-sandbox
+  disabled: true
+- id: bash-sandbox
+  disabled: true
+- id: directory-picker
+  disabled: true
+- insert:
+    - id: remote-workspaces-directory-picker
+      name: '@deepseek-ai/dsh-host-directory-picker-browse'
+    - id: remote-workspaces
+      name: 'dsh-remote-workspaces'
