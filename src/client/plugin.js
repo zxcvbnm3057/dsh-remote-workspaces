@@ -17,8 +17,9 @@ export function createPlugin() {
         workspaces: ctx.workspaces,
         sessions: ctx.sessions,
       }
-      const sidebar = ctx.get?.('sidebarRight')
-      const tabs = ctx.get?.('sidebarRightTabs')
+      const getService = name => { try { return ctx.get?.(name) } catch { return undefined } }
+      const sidebar = getService('sidebarRight')
+      const tabs = getService('sidebarRightTabs')
       const openEditor = params => {
         try { sidebar?.openTab?.('remote-edit', { params: params ?? {} }) } catch { /* sidebar unavailable */ }
       }
