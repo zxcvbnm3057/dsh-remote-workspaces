@@ -8,7 +8,7 @@
 
 | ID | 步骤 | 预期 | 实际 | 状态 | 证据 |
 |---|---|---|---|---|---|
-| WSDEL-01 | `npm test` | 全部通过 | 46 pass / 0 fail | PASS | [unified-workspace-delete.log](evidence/2026-12-05/unified-workspace-delete.log) |
+| WSDEL-01 | `npm test` | 全部通过 | 50 pass / 0 fail | PASS | [unified-workspace-delete.log](evidence/2026-12-05/unified-workspace-delete.log) |
 | WSDEL-02 | `npm run build:client` | 构建通过、无 warning | 通过 | PASS | 同上 |
 | WSDEL-03 | 本地删除测试 | 默认保留目录；勾选后删除目录和会话 | 通过 | PASS | `test/workspace-delete.test.js` |
 | WSDEL-04 | 嵌套工作区测试 | 勾选删除文件时，若目标内含同一 SSH server 的其他工作区则拒绝并保留目录/登记 | 通过 | PASS | `test/workspace-delete.test.js`, `test/workspace-nested-remote.test.js` |

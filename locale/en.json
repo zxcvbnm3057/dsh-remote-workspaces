@@ -345,7 +345,7 @@
     "settings.move.projectName": "Project name",
     "settings.move.rootHint": "The remote path is generated below the root workspace {root}; you can edit it.",
     "settings.move.rootMissing": "This connection has no root workspace directory. Configure one in the connection settings first.",
-    "settings.move.pathHint": "Generated from the root workspace + project name; the target must not exist or must be empty.",
+    "settings.move.pathHint": "Leave empty to use the hinted default path. The target must not exist or must be empty.",
     "settings.move.pathOutsideRoot": "The remote path must stay under the root workspace {root}.",
     "settings.move.moveSessions": "Move Chat Sessions too",
     "dialog.remote.rootHint": "Root workspace: {root}. New projects must stay below it and the target must not be a non-empty directory.",
@@ -384,6 +384,9 @@
     "settings.delete.menuAction": "Delete workspace…",
     "settings.delete.descriptionLocal": "Delete workspace “{title}”. By default only the DSH registration is removed; the local directory is kept.",
     "settings.delete.files": "Also delete workspace files (cannot be undone)",
-    "settings.delete.filesWarning": "The workspace directory and its files will be permanently deleted."
+    "settings.delete.filesWarning": "The workspace directory and its files will be permanently deleted.",
+    "settings.move.pendingTitle": "Workspace is moving",
+    "settings.move.pendingSession": "The target workspace is still being prepared. Wait for the move to finish before creating a session.",
+    "settings.move.failedTitle": "Move failed"
   }
 }

@@ -8,7 +8,7 @@
 
 | ID | 步骤 | 预期 | 实际 | 状态 | 证据 |
 |---|---|---|---|---|---|
-| DELREP-01 | `npm test` | 全部通过 | 46 pass / 0 fail | PASS | [native-delete-replacement.log](evidence/2026-12-05/native-delete-replacement.log) |
+| DELREP-01 | `npm test` | 全部通过 | 50 pass / 0 fail | PASS | [native-delete-replacement.log](evidence/2026-12-05/native-delete-replacement.log) |
 | DELREP-02 | `npm run build:client` | 构建通过、无 warning | 通过 | PASS | 同上 |
 | DELREP-03 | 静态接线 | 统一注册插件删除行/图标、隐藏 native 行、点击打开 `WorkspaceDeleteHost` | 通过 | PASS | `test/ui-contract.test.js` |
 | DELREP-04 | 浏览器手工走查 | 右键工作区 → 删除工作区，弹插件删除对话框 | 未执行 | NOT RUN | — |

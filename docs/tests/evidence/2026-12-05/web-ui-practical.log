@@ -1,0 +1,18 @@
+# 2026-12-05 Web UI practical checks
+$ npm test
+ℹ tests 50
+ℹ pass 50
+ℹ fail 0
+
+$ npm run build:client
+client.js 397232 bytes
+
+Web UI:
+- workspace menu opens: Move workspace… / Delete workspace… / native Delete hidden
+- move dialog: source 115 (Local), remote path placeholder /home/dsh/projects/115
+- Tab focus fills path hint
+- test delete dialog: local description, file + session unchecked
+- deleting test on old Host: unknown remote workspace; test files intact
+- 115 move not submitted: source /workspace/115 is not writable by DSH uid
+
+Web UI: deleted disposable Greeting session -> row removed; test workspace gone but /workspace/test files present; 115 move target non-empty.

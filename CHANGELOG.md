@@ -18,10 +18,13 @@
 - Host RPCs for workspace stat/create/move/upload/search/replace, Git fetch/commit/stage/unstage/remotes/init/merge/rebase/working diffs, and same-origin file/Monaco asset routes.
 - Delete Session from the Session “...” menu, gated by a native DSH confirmation; deletion removes the Session, its workspace accounting, and its local session log directory without archiving first.
 - Delete any workspace from the workspace context menu or Settings with optional permanent Session deletion, workspace-file deletion (local or remote), and Docker-container removal for remote workspaces.
-- Move or copy a workspace between local and remote storage from the workspace context menu (above Delete workspace), using a native DSH dialog. The remote path defaults to the connection root and follows the project name until manually edited, the target must not exist or must be empty, and optional Docker creation/source retention remain available.
+- SSH connections gained a root workspace directory (default `/home/<user>/workspace`, following the username until manually edited); remote browse/create/move/copy reject paths outside it and require an absent or empty target.
+- Moving/copying a workspace preflights local source permissions and refuses to delete files when the target directory contains another workspace on the same SSH connection.
+- Move or copy a workspace between local and remote storage from the workspace context menu (above Delete workspace), using a native DSH dialog. The dialog closes as soon as the request is sent; the target workspace's New Session action stays guarded until the conversion settles. The remote path hints a default below the connection root using the source title, uses that default when left empty, can be edited directly, and the target must not exist or must be empty. Optional Docker creation/source retention remain available.
 - Markdown files open in preview by default, with the existing toolbar toggle back to Monaco editing.
 - Double-clicking the floating Files panel's top drag bar fills the browser page; double-click again restores its previous rectangle, and a real drag or resize restores before following the pointer.
 - The Files title bar now has a left-panel toggle that collapses Explorer/Search/Source Control so the editor fills the pane, and restores on the next click.
+- The move dialog's path field fills its hint only when Tab is pressed with the field empty; focusing alone leaves it untouched. The same applies to the local target field.
 - Explorer, Source Control, and editor tabs now have IDE-style context menus (new/rename/duplicate/delete/copy path, stage/restore, close others/left/right/saved). The workspace move action also has an icon.
 - All project dialogs now use the DSH native `Modal`; confirmation/form dialogs use native `Button`/`Checkbox`/`Input` where applicable. Browser `alert`, `confirm`, and `prompt` are no longer used.
 - Persistent WebSocket RPC transport at `/api/dsh-remote-workspaces/ws` with request correlation, heartbeat, reconnect, and an HTTP fallback for hosts that have not loaded the route yet.
@@ -56,6 +59,10 @@
 
 ### Fixed
 
+- Session deletion now removes the row from the client Session list immediately; workspace deletion removes deleted Session ids as well instead of leaving them in Ungrouped.
+- Client locale dictionaries now unregister with the plugin, so HMR cannot leave stale locale keys; the workspace menu and delete dialog render localized labels after reload.
+- Local workspace deletion no longer gets remote-only options: `workspace.options` includes local entries, and the delete host now requires `remote === true` before treating a row as remote.
+- Session deletion now tolerates NFS `.nfs*` silly-rename placeholders left by an unlinked open session log, instead of failing the whole delete with `ENOTEMPTY`.
 - The same-origin file route now reads through `manager.files.readBytes` after the Host service split; a regression test covers the route.
 - `workspace.create` was declared twice in the RPC dispatch table, so remote workspace creation could fall into the file-entry handler; file/folder creation now uses `workspace.entry.create`, and a regression test asserts the two routes stay distinct.
 - Git commands with a `timeoutMs` (notably `git fetch`) now actually enforce that deadline instead of silently ignoring it.
@@ -129,7 +136,7 @@ First stable release.
 ### Added
 
 - Remote-only DSH workspaces: the remote absolute path is the DSH Workspace path; no local mirror/placeholder.
-- Global SSH connection settings with host-key pinning, password/key/agent auth, and a root workspace directory that defaults to `/home/<user>/workspace` and follows the username until manually edited. Test feedback remains available. Remote browse/create/move/copy stay inside that root and require the target to be absent or empty.
+- Global SSH connection settings with host-key pinning, password/key/agent auth, and test feedback.
 - Global Git provider credentials (GitHub/GitLab/Gitee/custom) reused by local, SSH and Docker workspaces for HTTPS push/pull/fetch/ls-remote; tokens stay host-side and are passed per command.
 - Optional Docker dev containers with same-path bind mount, `docker exec` commands and `docker exec -it` terminals.
 - Full routing of fs, shell, Git, ripgrep/glob, background jobs, files panel, terminal, file watch and session context.

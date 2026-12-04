@@ -8,7 +8,7 @@
 
 | ID | 步骤 | 预期 | 实际 | 状态 | 证据 |
 |---|---|---|---|---|---|
-| DEL-01 | `npm test` | 全部通过 | 46 pass / 0 fail | PASS | [direct-delete-menu.log](evidence/2026-12-05/direct-delete-menu.log) |
+| DEL-01 | `npm test` | 全部通过 | 50 pass / 0 fail | PASS | [direct-delete-menu.log](evidence/2026-12-05/direct-delete-menu.log) |
 | DEL-02 | `npm run build:client` | 构建通过、无 warning | 通过 | PASS | 同上 |
 | DEL-03 | `SessionService.delete` 单测 | 停止工作、解除引用、删除 JSONL 目录 | 临时 session 目录 ENOENT，workspace 根保留 | PASS | `test/session.test.js` |
 | DEL-04 | 工作区菜单 | “移动工作区…”注册在 `target:'workspace'`、order 250，位于 delete order 300 前 | 通过 | PASS | `src/client/plugin.js` |

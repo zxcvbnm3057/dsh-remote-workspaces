@@ -8,7 +8,7 @@
 
 | ID | 步骤 | 预期 | 实际 | 状态 | 证据 |
 |---|---|---|---|---|---|
-| PICK-01 | `npm test` | 全部通过 | 46 pass / 0 fail | PASS | [workspace-picker-breadcrumbs.log](evidence/2026-12-05/workspace-picker-breadcrumbs.log) |
+| PICK-01 | `npm test` | 全部通过 | 50 pass / 0 fail | PASS | [workspace-picker-breadcrumbs.log](evidence/2026-12-05/workspace-picker-breadcrumbs.log) |
 | PICK-02 | `npm run build:client` | 构建通过、无 warning | 通过 | PASS | 同上 |
 | PICK-03 | 面包屑静态检查 | 本地 home / 远程 root 合并为单个完整路径 crumb | 通过 | PASS | `test/ui-contract.test.js` |
 | PICK-04 | 抖动修复静态检查 | loader 依赖稳定、对话框 body 有最小高度 | 通过 | PASS | `WorkspaceDialog.jsx` |

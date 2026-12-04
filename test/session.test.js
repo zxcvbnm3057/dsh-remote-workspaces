@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
 
-import { SessionService } from '../lib/features/sessions.js'
+import { SessionService, isNfsSillyName } from '../lib/features/sessions.js'
 
 test('SessionService.delete stops work, detaches accounting, and removes local files', async () => {
   const base = await mkdtemp(join(tmpdir(), 'drw-session-delete-'))
@@ -60,4 +60,11 @@ test('SessionService.deleteMany collects per-session failures', async () => {
     deleted: 1,
     errors: [{ sessionId: 'bad', message: 'missing' }],
   })
+})
+
+
+test('NFS silly-rename placeholders are recognized as unlinked artifacts', () => {
+  assert.equal(isNfsSillyName('.nfs0000000000018cc70000034c'), true)
+  assert.equal(isNfsSillyName('session.v4.jsonl.zstd'), false)
+  assert.equal(isNfsSillyName('.nfs'), true)
 })

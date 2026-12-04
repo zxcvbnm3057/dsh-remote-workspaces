@@ -8,7 +8,7 @@
 
 | ID | 步骤 | 预期 | 实际 | 状态 | 证据 |
 |---|---|---|---|---|---|
-| MENU-01 | `npm test` | 全部通过 | 46 pass / 0 fail | PASS | [files-context-menus.log](evidence/2026-12-05/files-context-menus.log) |
+| MENU-01 | `npm test` | 全部通过 | 50 pass / 0 fail | PASS | [files-context-menus.log](evidence/2026-12-05/files-context-menus.log) |
 | MENU-02 | `npm run build:client` | 构建通过、无 warning | 通过 | PASS | 同上 |
 | MENU-03 | RPC 路由测试 | 新增 entry/git restore 调用都有 dispatch case | 通过 | PASS | 同上 |
 | MENU-04 | UI 静态检查 | 三处 `openContextMenu` 与 move icon 已接线 | 通过 | PASS | `test/ui-contract.test.js` |

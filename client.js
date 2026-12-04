@@ -391,7 +391,7 @@ var zh_default = {
     "settings.move.projectName": "\u9879\u76EE\u540D",
     "settings.move.rootHint": "\u8FDC\u7A0B\u8DEF\u5F84\u9ED8\u8BA4\u5728\u6839\u5DE5\u4F5C\u533A {root} \u4E0B\u751F\u6210\uFF1B\u4E5F\u53EF\u4EE5\u624B\u52A8\u4FEE\u6539\u3002",
     "settings.move.rootMissing": "\u8BE5\u8FDE\u63A5\u8FD8\u6CA1\u6709\u6839\u5DE5\u4F5C\u533A\u76EE\u5F55\uFF0C\u8BF7\u5148\u5728\u8FDE\u63A5\u8BBE\u7F6E\u4E2D\u914D\u7F6E\u3002",
-    "settings.move.pathHint": "\u9ED8\u8BA4\u7531\u6839\u5DE5\u4F5C\u533A + \u9879\u76EE\u540D\u751F\u6210\uFF1B\u76EE\u6807\u5FC5\u987B\u4E0D\u5B58\u5728\u6216\u4E3A\u7A7A\u76EE\u5F55\u3002",
+    "settings.move.pathHint": "\u7559\u7A7A\u5219\u4F7F\u7528\u63D0\u793A\u4E2D\u7684\u9ED8\u8BA4\u8DEF\u5F84\uFF1B\u76EE\u6807\u5FC5\u987B\u4E0D\u5B58\u5728\u6216\u4E3A\u7A7A\u76EE\u5F55\u3002",
     "settings.move.pathOutsideRoot": "\u8FDC\u7A0B\u8DEF\u5F84\u5FC5\u987B\u4F4D\u4E8E\u6839\u5DE5\u4F5C\u533A\u76EE\u5F55 {root} \u4E0B\u3002",
     "settings.move.moveSessions": "\u540C\u65F6\u79FB\u52A8 Chat Session",
     "dialog.remote.rootHint": "\u6839\u5DE5\u4F5C\u533A\uFF1A{root}\uFF1B\u65B0\u5EFA\u9879\u76EE\u5FC5\u987B\u4F4D\u4E8E\u6B64\u76EE\u5F55\u4E0B\uFF0C\u4E14\u76EE\u6807\u4E0D\u80FD\u662F\u975E\u7A7A\u76EE\u5F55\u3002",
@@ -430,7 +430,10 @@ var zh_default = {
     "settings.delete.menuAction": "\u5220\u9664\u5DE5\u4F5C\u533A\u2026",
     "settings.delete.descriptionLocal": "\u5220\u9664\u5DE5\u4F5C\u533A\u300C{title}\u300D\u3002\u9ED8\u8BA4\u53EA\u79FB\u9664 DSH \u767B\u8BB0\uFF0C\u672C\u5730\u76EE\u5F55\u4E0D\u4F1A\u88AB\u5220\u9664\u3002",
     "settings.delete.files": "\u540C\u65F6\u5220\u9664\u5DE5\u4F5C\u533A\u6587\u4EF6\uFF08\u4E0D\u53EF\u6062\u590D\uFF09",
-    "settings.delete.filesWarning": "\u5DE5\u4F5C\u533A\u76EE\u5F55\u53CA\u5176\u4E2D\u7684\u6587\u4EF6\u5C06\u88AB\u6C38\u4E45\u5220\u9664\uFF0C\u65E0\u6CD5\u6062\u590D\u3002"
+    "settings.delete.filesWarning": "\u5DE5\u4F5C\u533A\u76EE\u5F55\u53CA\u5176\u4E2D\u7684\u6587\u4EF6\u5C06\u88AB\u6C38\u4E45\u5220\u9664\uFF0C\u65E0\u6CD5\u6062\u590D\u3002",
+    "settings.move.pendingTitle": "\u5DE5\u4F5C\u533A\u6B63\u5728\u79FB\u52A8",
+    "settings.move.pendingSession": "\u76EE\u6807\u5DE5\u4F5C\u533A\u6B63\u5728\u5EFA\u7ACB\uFF0C\u8BF7\u7B49\u5F85\u79FB\u52A8\u5B8C\u6210\u540E\u518D\u65B0\u5EFA\u4F1A\u8BDD\u3002",
+    "settings.move.failedTitle": "\u79FB\u52A8\u5931\u8D25"
   }
 };
 
@@ -782,7 +785,7 @@ var en_default = {
     "settings.move.projectName": "Project name",
     "settings.move.rootHint": "The remote path is generated below the root workspace {root}; you can edit it.",
     "settings.move.rootMissing": "This connection has no root workspace directory. Configure one in the connection settings first.",
-    "settings.move.pathHint": "Generated from the root workspace + project name; the target must not exist or must be empty.",
+    "settings.move.pathHint": "Leave empty to use the hinted default path. The target must not exist or must be empty.",
     "settings.move.pathOutsideRoot": "The remote path must stay under the root workspace {root}.",
     "settings.move.moveSessions": "Move Chat Sessions too",
     "dialog.remote.rootHint": "Root workspace: {root}. New projects must stay below it and the target must not be a non-empty directory.",
@@ -821,7 +824,10 @@ var en_default = {
     "settings.delete.menuAction": "Delete workspace\u2026",
     "settings.delete.descriptionLocal": "Delete workspace \u201C{title}\u201D. By default only the DSH registration is removed; the local directory is kept.",
     "settings.delete.files": "Also delete workspace files (cannot be undone)",
-    "settings.delete.filesWarning": "The workspace directory and its files will be permanently deleted."
+    "settings.delete.filesWarning": "The workspace directory and its files will be permanently deleted.",
+    "settings.move.pendingTitle": "Workspace is moving",
+    "settings.move.pendingSession": "The target workspace is still being prepared. Wait for the move to finish before creating a session.",
+    "settings.move.failedTitle": "Move failed"
   }
 };
 
@@ -832,12 +838,7 @@ function interpolate(text, params) {
   return text.replace(/\{(\w+)\}/gu, (match, key) => params[key] === void 0 ? match : String(params[key]));
 }
 function installLocale(ctx) {
-  const register = (locale, dict) => {
-    try {
-      ctx.locale.register(NAMESPACE, locale, dict);
-    } catch {
-    }
-  };
+  const register = (locale, dict) => ctx.effect(() => ctx.locale.register(NAMESPACE, locale, dict), `remote-workspaces: locale ${locale}`);
   register("zh", zh_default.ui);
   register("en", en_default.ui);
   const bound = ctx.locale.bind(NAMESPACE);
@@ -2008,7 +2009,7 @@ function WorkspaceDeleteDialog({ open, record, onClose, onDone, t }) {
         deleteDirectory
       });
       invalidateDescriptors();
-      onDone(result);
+      onDone(result, { deleteSessions });
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : String(cause));
     } finally {
@@ -2492,7 +2493,7 @@ function FilesRemoteChip({ sessionId, sessions, t }) {
 }
 
 // src/client/features/session/SessionDelete.jsx
-async function requestDelete(sessionId, title, t) {
+async function requestDelete(sessionId, title, t, sessions) {
   const confirmed = await confirmDialog({
     title: t("session.deleteTitle"),
     description: t("session.deleteDescription", { title }),
@@ -2502,6 +2503,7 @@ async function requestDelete(sessionId, title, t) {
   if (!confirmed) return false;
   try {
     await rpc("session.delete", { sessionId });
+    sessions?.handleSessionRemoved?.(sessionId);
     return true;
   } catch (cause) {
     await alertDialog({
@@ -2512,7 +2514,7 @@ async function requestDelete(sessionId, title, t) {
     return false;
   }
 }
-function SessionDeleteMenuItem({ sessionId, displayTitle, t, useMenuOpenState }) {
+function SessionDeleteMenuItem({ sessionId, displayTitle, t, useMenuOpenState, sessions }) {
   const [, setMenuOpen] = useMenuOpenState();
   const title = displayTitle || t("session.untitled");
   return h("button", {
@@ -2521,7 +2523,7 @@ function SessionDeleteMenuItem({ sessionId, displayTitle, t, useMenuOpenState })
     className: "drw-session-menu-item",
     onClick: () => {
       setMenuOpen(false);
-      void requestDelete(sessionId, title, t);
+      void requestDelete(sessionId, title, t, sessions);
     }
   }, h(TrashIcon, { size: 14 }), h("span", null, t("session.delete")));
 }
@@ -3843,16 +3845,16 @@ function ImagePreview({ path, name, size, onFail, t }) {
     return () => el.removeEventListener("wheel", onWheel);
   }, []);
   (0, import_react12.useLayoutEffect)(() => {
-    const pending3 = anchor.current;
+    const pending4 = anchor.current;
     const el = stage.current;
     const img = image();
-    if (pending3 === void 0 || pending3 === null || el === null || img === null) return;
+    if (pending4 === void 0 || pending4 === null || el === null || img === null) return;
     anchor.current = null;
     const rect = img.getBoundingClientRect();
-    const targetX = rect.left + pending3.fx * rect.width;
-    const targetY = rect.top + pending3.fy * rect.height;
-    el.scrollLeft += targetX - pending3.clientX;
-    el.scrollTop += targetY - pending3.clientY;
+    const targetX = rect.left + pending4.fx * rect.width;
+    const targetY = rect.top + pending4.fy * rect.height;
+    el.scrollLeft += targetX - pending4.clientX;
+    el.scrollTop += targetY - pending4.clientY;
   }, [zoom, fit, natural]);
   const startDrag = (event) => {
     if (event.button !== 0 || stage.current === null) return;
@@ -5769,8 +5771,8 @@ function WorkspaceEditor({ sessionId, sessions, t, useTabInfo, floatTab, dockTab
     };
     const listener2 = (event) => handle(takeFileOpen() ?? event.detail ?? {});
     window.addEventListener("dsh-remote-open-address", listener2);
-    const pending3 = takeFileOpen();
-    if (pending3 !== null) handle(pending3);
+    const pending4 = takeFileOpen();
+    if (pending4 !== null) handle(pending4);
     return () => window.removeEventListener("dsh-remote-open-address", listener2);
   }, [openFile, root, sessions]);
   (0, import_react20.useEffect)(() => {
@@ -6748,6 +6750,54 @@ var import_react26 = require("react");
 // src/client/features/settings/WorkspaceMoveDialog.jsx
 var import_react25 = require("react");
 var import_dsh_client_ui_primitives4 = require("@deepseek-ai/dsh-client-ui-primitives");
+
+// src/client/features/workspace/move-pending.js
+var sequence2 = 0;
+var pending3 = /* @__PURE__ */ new Map();
+var normalize = (path) => String(path ?? "").trim().replace(/\/+$/u, "");
+function beginMove(targetPath) {
+  const id = ++sequence2;
+  pending3.set(id, normalize(targetPath));
+  return id;
+}
+function endMove(id) {
+  pending3.delete(id);
+}
+function pendingMoveTargets() {
+  return [...new Set(pending3.values())];
+}
+function installMoveStartGuard(uiWorkspace, workspaces, t) {
+  if (uiWorkspace === void 0 || typeof uiWorkspace.startSession !== "function") return () => {
+  };
+  const original = uiWorkspace.startSession;
+  const guarded2 = function(workspaceId, options) {
+    const targets = pendingMoveTargets();
+    if (targets.length > 0) {
+      const items = workspaces?.list?.getSnapshot?.().items ?? [];
+      const selected = workspaceId === void 0 ? void 0 : items.find((entry) => entry.workspaceId === workspaceId);
+      if (workspaceId === void 0 || targets.includes(normalize(selected?.path))) {
+        void alertDialog({
+          title: t("settings.move.pendingTitle"),
+          description: t("settings.move.pendingSession"),
+          closeLabel: t("common.close")
+        });
+        return;
+      }
+    }
+    return original.call(uiWorkspace, workspaceId, options);
+  };
+  try {
+    uiWorkspace.startSession = guarded2;
+  } catch {
+    return () => {
+    };
+  }
+  return () => {
+    if (uiWorkspace.startSession === guarded2) uiWorkspace.startSession = original;
+  };
+}
+
+// src/client/features/settings/WorkspaceMoveDialog.jsx
 function joinRemote(root, name) {
   const base = String(root ?? "").trim().replace(/\/+$/u, "");
   const segment = String(name ?? "").trim().replace(/^\/+|\/+$/gu, "");
@@ -6757,10 +6807,7 @@ function WorkspaceMoveDialog({ open, initialWorkspaceId, descriptors, onClose, o
   const [options, setOptions] = (0, import_react25.useState)([]);
   const [sourceId, setSourceId] = (0, import_react25.useState)(initialWorkspaceId ?? "");
   const [targetPath, setTargetPath] = (0, import_react25.useState)("");
-  const [title, setTitle] = (0, import_react25.useState)("");
   const [connectionId, setConnectionId] = (0, import_react25.useState)(descriptors.connections?.[0]?.id ?? "");
-  const [projectName, setProjectName] = (0, import_react25.useState)("");
-  const [pathTouched, setPathTouched] = (0, import_react25.useState)(false);
   const [docker, setDocker] = (0, import_react25.useState)(false);
   const [image, setImage] = (0, import_react25.useState)(descriptors.images?.[0]?.image ?? "python:3.14-bookworm");
   const [copyMode, setCopyMode] = (0, import_react25.useState)(false);
@@ -6774,6 +6821,10 @@ function WorkspaceMoveDialog({ open, initialWorkspaceId, descriptors, onClose, o
   const connection = (0, import_react25.useMemo)(() => connections.find((entry) => entry.id === connectionId), [connections, connectionId]);
   const rootPath = String(connection?.rootPath ?? "").replace(/\/+$/u, "");
   const target = targetPath.trim();
+  const defaultProject = String(source?.title ?? "workspace").replace(/[\\/]+/gu, "-").trim() || "workspace";
+  const defaultTarget = mode === "to-remote" && rootPath !== "" ? joinRemote(rootPath, defaultProject) : "";
+  const hintTarget = mode === "to-remote" ? defaultTarget || "/home/user/project" : "/home/user/project";
+  const resolvedTarget = target !== "" ? target : mode === "to-remote" ? defaultTarget : "";
   (0, import_react25.useEffect)(() => {
     if (!open) return void 0;
     let active = true;
@@ -6796,9 +6847,6 @@ function WorkspaceMoveDialog({ open, initialWorkspaceId, descriptors, onClose, o
   (0, import_react25.useEffect)(() => {
     if (!open) return;
     setTargetPath("");
-    setTitle("");
-    setProjectName("");
-    setPathTouched(false);
     setCopyMode(false);
     setCopySessions(true);
     setDocker(false);
@@ -6808,39 +6856,41 @@ function WorkspaceMoveDialog({ open, initialWorkspaceId, descriptors, onClose, o
     if (!open || connections.length === 0) return;
     if (!connections.some((entry) => entry.id === connectionId)) setConnectionId(connections[0].id);
   }, [open, connections, connectionId]);
-  (0, import_react25.useEffect)(() => {
-    if (!open || mode !== "to-remote" || pathTouched || rootPath === "") return;
-    setTargetPath(projectName.trim() === "" ? rootPath : joinRemote(rootPath, projectName));
-  }, [open, mode, rootPath, projectName, pathTouched]);
   if (!open) return null;
-  const targetInsideRoot = mode !== "to-remote" || rootPath !== "" && target !== rootPath && target.startsWith(`${rootPath}/`);
-  const canSubmit = source !== void 0 && target.startsWith("/") && targetInsideRoot && (mode !== "to-remote" || connectionId !== "") && !busy;
+  const targetInsideRoot = mode !== "to-remote" || rootPath !== "" && resolvedTarget !== rootPath && resolvedTarget.startsWith(`${rootPath}/`);
+  const canSubmit = source !== void 0 && resolvedTarget.startsWith("/") && targetInsideRoot && (mode !== "to-remote" || connectionId !== "") && !busy;
   const submit = async () => {
     if (!canSubmit) {
-      setError(mode === "to-remote" && rootPath === "" ? t("settings.move.rootMissing") : mode === "to-remote" && !targetInsideRoot ? t("settings.move.pathOutsideRoot", { root: rootPath }) : target.startsWith("/") ? t("settings.convert.connectionRequired") : t("settings.convert.targetRequired"));
+      setError(mode === "to-remote" && rootPath === "" ? t("settings.move.rootMissing") : mode === "to-remote" && !targetInsideRoot ? t("settings.move.pathOutsideRoot", { root: rootPath }) : resolvedTarget.startsWith("/") ? t("settings.convert.connectionRequired") : t("settings.convert.targetRequired"));
       return;
     }
     setBusy(true);
     setError("");
+    const token = beginMove(resolvedTarget);
+    const operation = rpc("workspace.convert", {
+      sourceWorkspaceId: source.workspaceId,
+      mode,
+      targetPath: resolvedTarget,
+      connectionId: mode === "to-remote" ? connectionId : void 0,
+      docker: mode === "to-remote" && docker ? { enabled: true, image, installTools: true } : void 0,
+      copySessions,
+      deleteSource: !copyMode,
+      deleteSourceFiles: !copyMode,
+      deleteSourceSessions: !copyMode
+    });
+    onClose();
     try {
-      const result = await rpc("workspace.convert", {
-        sourceWorkspaceId: source.workspaceId,
-        mode,
-        targetPath: target,
-        connectionId: mode === "to-remote" ? connectionId : void 0,
-        docker: mode === "to-remote" && docker ? { enabled: true, image, installTools: true } : void 0,
-        title: title.trim() || void 0,
-        copySessions,
-        deleteSource: !copyMode,
-        deleteSourceFiles: !copyMode,
-        deleteSourceSessions: !copyMode
-      });
+      const result = await operation;
       invalidateDescriptors();
       onDone(result);
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : String(cause));
+      await alertDialog({
+        title: t("settings.move.failedTitle"),
+        description: cause instanceof Error ? cause.message : String(cause),
+        closeLabel: t("common.close")
+      });
     } finally {
-      setBusy(false);
+      endMove(token);
     }
   };
   const footer = h(
@@ -6862,10 +6912,7 @@ function WorkspaceMoveDialog({ open, initialWorkspaceId, descriptors, onClose, o
       {
         value: connectionId,
         disabled: busy,
-        onChange: (event) => {
-          setConnectionId(event.target.value);
-          setPathTouched(false);
-        }
+        onChange: (event) => setConnectionId(event.target.value)
       },
       h("option", { value: "" }, t("settings.convert.chooseConnection")),
       connections.map((entry) => h("option", { key: entry.id, value: entry.id }, `${entry.name} \xB7 ${entry.user}@${entry.host}`))
@@ -6906,50 +6953,34 @@ function WorkspaceMoveDialog({ open, initialWorkspaceId, descriptors, onClose, o
       h("div", { className: "drw-note" }, rootPath ? t("settings.move.rootHint", { root: rootPath }) : t("settings.move.rootMissing")),
       h(
         Field,
-        { label: t("settings.move.projectName") },
-        h(import_dsh_client_ui_primitives4.Input, {
-          value: projectName,
-          placeholder: source?.title ?? "project",
-          disabled: busy,
-          onChange: (event) => {
-            setProjectName(event.target.value);
-            if (!pathTouched) {
-              setTargetPath(event.target.value.trim() === "" ? rootPath : joinRemote(rootPath, event.target.value));
-            }
-          }
-        })
-      ),
-      h(
-        Field,
         { label: t("settings.convert.remotePath"), hint: t("settings.move.pathHint") },
         h(import_dsh_client_ui_primitives4.Input, {
           value: targetPath,
-          placeholder: rootPath ? `${rootPath}/project` : "/home/user/project",
+          placeholder: hintTarget,
           disabled: busy,
-          onChange: (event) => {
-            setTargetPath(event.target.value);
-            setPathTouched(true);
-          }
+          onKeyDown: (event) => {
+            if (event.key !== "Tab" || event.shiftKey || event.ctrlKey || event.altKey || event.metaKey) return;
+            if (targetPath.trim() !== "" || hintTarget === "") return;
+            event.preventDefault();
+            setTargetPath(hintTarget);
+          },
+          onChange: (event) => setTargetPath(event.target.value)
         })
       )
     ) : h(
       Field,
-      { label: t("settings.convert.localPath") },
+      { label: t("settings.convert.localPath"), hint: t("settings.move.pathHint") },
       h(import_dsh_client_ui_primitives4.Input, {
         value: targetPath,
-        placeholder: "/home/user/project",
+        placeholder: hintTarget,
         disabled: busy,
+        onKeyDown: (event) => {
+          if (event.key !== "Tab" || event.shiftKey || event.ctrlKey || event.altKey || event.metaKey) return;
+          if (targetPath.trim() !== "" || hintTarget === "") return;
+          event.preventDefault();
+          setTargetPath(hintTarget);
+        },
         onChange: (event) => setTargetPath(event.target.value)
-      })
-    ),
-    h(
-      Field,
-      { label: t("settings.convert.title") },
-      h(import_dsh_client_ui_primitives4.Input, {
-        value: title,
-        placeholder: source?.title ?? t("settings.convert.titlePlaceholder"),
-        disabled: busy,
-        onChange: (event) => setTitle(event.target.value)
       })
     ),
     mode === "to-local" ? h(Callout, { tone: "info", title: t("settings.convert.filesOnlyTitle") }, t("settings.convert.filesOnly")) : null,
@@ -7294,7 +7325,7 @@ function installWorkspaceDeleteRowHider(t) {
   schedule();
   return () => observer.disconnect();
 }
-function WorkspaceDeleteHost({ t, workspaces }) {
+function WorkspaceDeleteHost({ t, workspaces, sessions }) {
   const current = (0, import_react27.useSyncExternalStore)(subscribe3, () => request2, () => void 0);
   const snapshot = (0, import_react27.useSyncExternalStore)(
     (listener2) => workspaces.list.subscribe(listener2),
@@ -7325,7 +7356,7 @@ function WorkspaceDeleteHost({ t, workspaces }) {
     };
   }, [current?.workspaceId]);
   const view = snapshot.items.find((entry) => entry.workspaceId === current?.workspaceId);
-  const remote = options.find((entry) => entry.workspaceId === current?.workspaceId);
+  const remote = options.find((entry) => entry.workspaceId === current?.workspaceId && entry.remote === true);
   if (current === void 0) return null;
   if (readyId !== current.workspaceId) return null;
   if (view === void 0 && remote === void 0) {
@@ -7343,6 +7374,7 @@ function WorkspaceDeleteHost({ t, workspaces }) {
     title: view?.title ?? remote?.title ?? current.workspaceId,
     remotePath: remote?.remotePath ?? view?.path ?? "",
     sessionCount: view?.sessionIds?.length ?? remote?.sessionCount ?? 0,
+    sessionIds: view?.sessionIds ?? [],
     docker: remote?.docker ?? null,
     remote: remote !== void 0
   };
@@ -7351,7 +7383,12 @@ function WorkspaceDeleteHost({ t, workspaces }) {
     record,
     t,
     onClose: close2,
-    onDone: close2
+    onDone: (result, options2) => {
+      if (options2?.deleteSessions === true) {
+        for (const sessionId of record.sessionIds) sessions?.handleSessionRemoved?.(sessionId);
+      }
+      close2();
+    }
   });
 }
 
@@ -7370,6 +7407,7 @@ function createPlugin() {
         workspaces: ctx.workspaces,
         sessions: ctx.sessions
       };
+      ctx.effect(() => installMoveStartGuard(ctx.uiWorkspace, ctx.workspaces, t), "remote-workspaces: block new sessions while moving");
       const getService = (name) => {
         try {
           return ctx.get?.(name);
@@ -7597,12 +7635,12 @@ function createPlugin() {
       register("conversation.session.header.actions", "remote-workspaces-chip", (props) => h(SessionChip, { ...props, sessions: api.sessions, t }), { order: 40 });
       register("conversation.composer.dock", "remote-workspaces-branch-dock", (props) => h(NativeBranchControl, { ...props, sessions: api.sessions, t, variant: "dock" }), { order: 30 });
       register("sidebar.session.row.trailing", "remote-workspaces-row-badge", (props) => h(RowBadge, { ...props, sessions: api.sessions, t }), { order: 40 });
-      register("sidebar.workspaces.session.menu.item", "remote-workspaces-session-delete-menu", (props) => h(SessionDeleteMenuItem, { ...props, t }), { order: 300 });
+      register("sidebar.workspaces.session.menu.item", "remote-workspaces-session-delete-menu", (props) => h(SessionDeleteMenuItem, { ...props, t, sessions: api.sessions }), { order: 300 });
       register("conversation.session.panel.environment.row", "remote-workspaces-environment", (props) => h(EnvironmentRow, { ...props, sessions: api.sessions, t }), { order: 10 });
       register("sidebar.right.tab.files.actions", "remote-workspaces-files-chip", (props) => h(FilesRemoteChip, { ...props, sessions: api.sessions, t }), { order: 10 });
       register("shell.overlay", "remote-workspaces-dialog-host", DialogHost, { order: -1 });
       register("shell.overlay", "remote-workspaces-move-host", (props) => h(WorkspaceMoveHost, { ...props, t }), { order: -1 });
-      register("shell.overlay", "remote-workspaces-delete-host", (props) => h(WorkspaceDeleteHost, { ...props, t, workspaces: api.workspaces }), { order: -1 });
+      register("shell.overlay", "remote-workspaces-delete-host", (props) => h(WorkspaceDeleteHost, { ...props, t, workspaces: api.workspaces, sessions: api.sessions }), { order: -1 });
       register("shell.overlay", "remote-workspaces-icon-style", WorkspaceIconStyle, { order: 0 });
       register("shell.overlay", "remote-workspaces-styles", Styles, { order: 0 });
       register("shell.overlay", "remote-workspaces-hover-badge", (props) => h(WorkspaceHoverBadge, { ...props, t }), { order: 1 });

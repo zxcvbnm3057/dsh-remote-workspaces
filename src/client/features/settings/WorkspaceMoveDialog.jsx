@@ -3,6 +3,8 @@ import { h, Fragment } from '../../core/jsx.js'
 import { invalidateDescriptors, rpc } from '../../core/api.js'
 import { Button as DshButton, Checkbox as DshCheckbox, Input as DshInput } from '@deepseek-ai/dsh-client-ui-primitives'
 import { Callout, Field, Modal, Select, Spinner } from '../../components/ui.jsx'
+import { alertDialog } from '../../core/dialogs.jsx'
+import { beginMove, endMove } from '../workspace/move-pending.js'
 
 function joinRemote(root, name) {
   const base = String(root ?? '').trim().replace(/\/+$/u, '')
@@ -20,10 +22,7 @@ export function WorkspaceMoveDialog({ open, initialWorkspaceId, descriptors, onC
   const [options, setOptions] = useState([])
   const [sourceId, setSourceId] = useState(initialWorkspaceId ?? '')
   const [targetPath, setTargetPath] = useState('')
-  const [title, setTitle] = useState('')
   const [connectionId, setConnectionId] = useState(descriptors.connections?.[0]?.id ?? '')
-  const [projectName, setProjectName] = useState('')
-  const [pathTouched, setPathTouched] = useState(false)
   const [docker, setDocker] = useState(false)
   const [image, setImage] = useState(descriptors.images?.[0]?.image ?? 'python:3.14-bookworm')
   const [copyMode, setCopyMode] = useState(false)
@@ -38,6 +37,12 @@ export function WorkspaceMoveDialog({ open, initialWorkspaceId, descriptors, onC
   const connection = useMemo(() => connections.find(entry => entry.id === connectionId), [connections, connectionId])
   const rootPath = String(connection?.rootPath ?? '').replace(/\/+$/u, '')
   const target = targetPath.trim()
+  const defaultProject = String(source?.title ?? 'workspace').replace(/[\\/]+/gu, '-').trim() || 'workspace'
+  const defaultTarget = mode === 'to-remote' && rootPath !== ''
+    ? joinRemote(rootPath, defaultProject)
+    : ''
+  const hintTarget = mode === 'to-remote' ? (defaultTarget || '/home/user/project') : '/home/user/project'
+  const resolvedTarget = target !== '' ? target : (mode === 'to-remote' ? defaultTarget : '')
 
   useEffect(() => {
     if (!open) return undefined
@@ -60,9 +65,6 @@ export function WorkspaceMoveDialog({ open, initialWorkspaceId, descriptors, onC
   useEffect(() => {
     if (!open) return
     setTargetPath('')
-    setTitle('')
-    setProjectName('')
-    setPathTouched(false)
     setCopyMode(false)
     setCopySessions(true)
     setDocker(false)
@@ -74,18 +76,11 @@ export function WorkspaceMoveDialog({ open, initialWorkspaceId, descriptors, onC
     if (!connections.some(entry => entry.id === connectionId)) setConnectionId(connections[0].id)
   }, [open, connections, connectionId])
 
-  // Remote path stays derived from the connection root + project name until
-  // the user edits the path field directly.
-  useEffect(() => {
-    if (!open || mode !== 'to-remote' || pathTouched || rootPath === '') return
-    setTargetPath(projectName.trim() === '' ? rootPath : joinRemote(rootPath, projectName))
-  }, [open, mode, rootPath, projectName, pathTouched])
-
   if (!open) return null
   const targetInsideRoot = mode !== 'to-remote'
-    || (rootPath !== '' && target !== rootPath && target.startsWith(`${rootPath}/`))
+    || (rootPath !== '' && resolvedTarget !== rootPath && resolvedTarget.startsWith(`${rootPath}/`))
   const canSubmit = source !== undefined
-    && target.startsWith('/')
+    && resolvedTarget.startsWith('/')
     && targetInsideRoot
     && (mode !== 'to-remote' || connectionId !== '')
     && !busy
@@ -96,30 +91,38 @@ export function WorkspaceMoveDialog({ open, initialWorkspaceId, descriptors, onC
         ? t('settings.move.rootMissing')
         : mode === 'to-remote' && !targetInsideRoot
           ? t('settings.move.pathOutsideRoot', { root: rootPath })
-          : target.startsWith('/') ? t('settings.convert.connectionRequired') : t('settings.convert.targetRequired'))
+          : resolvedTarget.startsWith('/') ? t('settings.convert.connectionRequired') : t('settings.convert.targetRequired'))
       return
     }
     setBusy(true)
     setError('')
+    const token = beginMove(resolvedTarget)
+    const operation = rpc('workspace.convert', {
+      sourceWorkspaceId: source.workspaceId,
+      mode,
+      targetPath: resolvedTarget,
+      connectionId: mode === 'to-remote' ? connectionId : undefined,
+      docker: mode === 'to-remote' && docker ? { enabled: true, image, installTools: true } : undefined,
+      copySessions,
+      deleteSource: !copyMode,
+      deleteSourceFiles: !copyMode,
+      deleteSourceSessions: !copyMode,
+    })
+    // The target workspace is intentionally created early. Close the dialog
+    // now and keep the target's New Session action guarded until this settles.
+    onClose()
     try {
-      const result = await rpc('workspace.convert', {
-        sourceWorkspaceId: source.workspaceId,
-        mode,
-        targetPath: target,
-        connectionId: mode === 'to-remote' ? connectionId : undefined,
-        docker: mode === 'to-remote' && docker ? { enabled: true, image, installTools: true } : undefined,
-        title: title.trim() || undefined,
-        copySessions,
-        deleteSource: !copyMode,
-        deleteSourceFiles: !copyMode,
-        deleteSourceSessions: !copyMode,
-      })
+      const result = await operation
       invalidateDescriptors()
       onDone(result)
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : String(cause))
+      await alertDialog({
+        title: t('settings.move.failedTitle'),
+        description: cause instanceof Error ? cause.message : String(cause),
+        closeLabel: t('common.close'),
+      })
     } finally {
-      setBusy(false)
+      endMove(token)
     }
   }
 
@@ -132,10 +135,7 @@ export function WorkspaceMoveDialog({ open, initialWorkspaceId, descriptors, onC
     h(Select, {
       value: connectionId,
       disabled: busy,
-      onChange: event => {
-        setConnectionId(event.target.value)
-        setPathTouched(false)
-      },
+      onChange: event => setConnectionId(event.target.value),
     },
       h('option', { value: '' }, t('settings.convert.chooseConnection')),
       connections.map(entry => h('option', { key: entry.id, value: entry.id }, `${entry.name} · ${entry.user}@${entry.host}`))))
@@ -160,42 +160,32 @@ export function WorkspaceMoveDialog({ open, initialWorkspaceId, descriptors, onC
       ? h(Fragment, null,
           connectionField,
           h('div', { className: 'drw-note' }, rootPath ? t('settings.move.rootHint', { root: rootPath }) : t('settings.move.rootMissing')),
-          h(Field, { label: t('settings.move.projectName') },
-            h(DshInput, {
-              value: projectName,
-              placeholder: source?.title ?? 'project',
-              disabled: busy,
-              onChange: event => {
-                setProjectName(event.target.value)
-                if (!pathTouched) {
-                  setTargetPath(event.target.value.trim() === '' ? rootPath : joinRemote(rootPath, event.target.value))
-                }
-              },
-            })),
           h(Field, { label: t('settings.convert.remotePath'), hint: t('settings.move.pathHint') },
             h(DshInput, {
               value: targetPath,
-              placeholder: rootPath ? `${rootPath}/project` : '/home/user/project',
+              placeholder: hintTarget,
               disabled: busy,
-              onChange: event => {
-                setTargetPath(event.target.value)
-                setPathTouched(true)
+              onKeyDown: event => {
+                if (event.key !== 'Tab' || event.shiftKey || event.ctrlKey || event.altKey || event.metaKey) return
+                if (targetPath.trim() !== '' || hintTarget === '') return
+                event.preventDefault()
+                setTargetPath(hintTarget)
               },
+              onChange: event => setTargetPath(event.target.value),
             })))
-      : h(Field, { label: t('settings.convert.localPath') },
+      : h(Field, { label: t('settings.convert.localPath'), hint: t('settings.move.pathHint') },
           h(DshInput, {
             value: targetPath,
-            placeholder: '/home/user/project',
+            placeholder: hintTarget,
             disabled: busy,
+            onKeyDown: event => {
+              if (event.key !== 'Tab' || event.shiftKey || event.ctrlKey || event.altKey || event.metaKey) return
+              if (targetPath.trim() !== '' || hintTarget === '') return
+              event.preventDefault()
+              setTargetPath(hintTarget)
+            },
             onChange: event => setTargetPath(event.target.value),
           })),
-    h(Field, { label: t('settings.convert.title') },
-      h(DshInput, {
-        value: title,
-        placeholder: source?.title ?? t('settings.convert.titlePlaceholder'),
-        disabled: busy,
-        onChange: event => setTitle(event.target.value),
-      })),
     mode === 'to-local'
       ? h(Callout, { tone: 'info', title: t('settings.convert.filesOnlyTitle') }, t('settings.convert.filesOnly'))
       : null,

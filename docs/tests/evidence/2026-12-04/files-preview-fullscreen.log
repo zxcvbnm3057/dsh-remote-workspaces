@@ -1,7 +1,7 @@
 # 2026-12-04 Files preview/fullscreen/left-panel — checks
 $ npm test
-ℹ tests 46
-ℹ pass 46
+ℹ tests 50
+ℹ pass 50
 ℹ fail 0
 
 $ npm run build:client

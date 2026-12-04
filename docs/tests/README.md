@@ -67,6 +67,9 @@ node scripts/dev-test.mjs
 
 | 日期 | 范围 | 记录 |
 |---|---|---|
+| 2026-12-05 | Web UI 实操检查（115 / test） | [2026-12-05-web-ui-practical.md](2026-12-05-web-ui-practical.md) |
+| 2026-12-05 | 移动对话框提前关闭与目标新会话锁定 | [2026-12-05-async-move-guard.md](2026-12-05-async-move-guard.md) |
+| 2026-12-05 | 删除 Session 的 NFS silly-rename 处理 | [2026-12-05-session-delete-nfs.md](2026-12-05-session-delete-nfs.md) |
 | 2026-12-05 | v1.3.0 发布前检查 | [2026-12-05-release-review.md](2026-12-05-release-review.md) |
 | 2026-12-05 | 工作区删除统一走插件 | [2026-12-05-unified-workspace-delete.md](2026-12-05-unified-workspace-delete.md) |
 | 2026-12-05 | 工作区选择器面包屑与渲染抖动 | [2026-12-05-workspace-picker-breadcrumbs.md](2026-12-05-workspace-picker-breadcrumbs.md) |

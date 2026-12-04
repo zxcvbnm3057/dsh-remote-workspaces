@@ -345,7 +345,7 @@
     "settings.move.projectName": "项目名",
     "settings.move.rootHint": "远程路径默认在根工作区 {root} 下生成；也可以手动修改。",
     "settings.move.rootMissing": "该连接还没有根工作区目录，请先在连接设置中配置。",
-    "settings.move.pathHint": "默认由根工作区 + 项目名生成；目标必须不存在或为空目录。",
+    "settings.move.pathHint": "留空则使用提示中的默认路径；目标必须不存在或为空目录。",
     "settings.move.pathOutsideRoot": "远程路径必须位于根工作区目录 {root} 下。",
     "settings.move.moveSessions": "同时移动 Chat Session",
     "dialog.remote.rootHint": "根工作区：{root}；新建项目必须位于此目录下，且目标不能是非空目录。",
@@ -384,6 +384,9 @@
     "settings.delete.menuAction": "删除工作区…",
     "settings.delete.descriptionLocal": "删除工作区「{title}」。默认只移除 DSH 登记，本地目录不会被删除。",
     "settings.delete.files": "同时删除工作区文件（不可恢复）",
-    "settings.delete.filesWarning": "工作区目录及其中的文件将被永久删除，无法恢复。"
+    "settings.delete.filesWarning": "工作区目录及其中的文件将被永久删除，无法恢复。",
+    "settings.move.pendingTitle": "工作区正在移动",
+    "settings.move.pendingSession": "目标工作区正在建立，请等待移动完成后再新建会话。",
+    "settings.move.failedTitle": "移动失败"
   }
 }

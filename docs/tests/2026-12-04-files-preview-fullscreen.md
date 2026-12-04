@@ -8,7 +8,7 @@
 
 | ID | 步骤 | 预期 | 实际 | 状态 | 证据 |
 |---|---|---|---|---|---|
-| FILES-01 | `npm test` | 全部通过 | 46 pass / 0 fail | PASS | [files-preview-fullscreen.log](evidence/2026-12-04/files-preview-fullscreen.log) |
+| FILES-01 | `npm test` | 全部通过 | 50 pass / 0 fail | PASS | [files-preview-fullscreen.log](evidence/2026-12-04/files-preview-fullscreen.log) |
 | FILES-02 | `npm run build:client` | 构建通过、无 warning | 通过 | PASS | 同上 |
 | FILES-03 | `test/float-fullscreen.test.js` | 双击切换全屏；拖拽移动 >3px 恢复 | 通过 | PASS | 同上 |
 | FILES-04 | 静态扫描 | 无浏览器原生弹窗 | 仅 native dialog host | PASS | 同上 |

@@ -15,6 +15,7 @@ import { Styles } from './components/ui.jsx'
 import { DialogHost } from './core/dialogs.jsx'
 import { installFilesFloatFullscreen } from './features/files/float-fullscreen.js'
 import { WorkspaceMoveHost, openWorkspaceMove } from './features/workspace/WorkspaceMoveHost.jsx'
+import { installMoveStartGuard } from './features/workspace/move-pending.js'
 import { MoveWorkspaceIcon, TrashIcon } from './components/icons.jsx'
 import { installContextMenu } from './core/context-menu.js'
 import { registerFilesContextMenus } from './features/files/context-menus.js'
@@ -34,6 +35,7 @@ export function createPlugin() {
         workspaces: ctx.workspaces,
         sessions: ctx.sessions,
       }
+      ctx.effect(() => installMoveStartGuard(ctx.uiWorkspace, ctx.workspaces, t), 'remote-workspaces: block new sessions while moving')
       const getService = name => { try { return ctx.get?.(name) } catch { return undefined } }
       const sidebar = getService('sidebarRight')
       const tabs = getService('sidebarRightTabs')
@@ -237,12 +239,12 @@ export function createPlugin() {
       register('conversation.session.header.actions', 'remote-workspaces-chip', props => h(SessionChip, { ...props, sessions: api.sessions, t }), { order: 40 })
       register('conversation.composer.dock', 'remote-workspaces-branch-dock', props => h(NativeBranchControl, { ...props, sessions: api.sessions, t, variant: 'dock' }), { order: 30 })
       register('sidebar.session.row.trailing', 'remote-workspaces-row-badge', props => h(RowBadge, { ...props, sessions: api.sessions, t }), { order: 40 })
-      register('sidebar.workspaces.session.menu.item', 'remote-workspaces-session-delete-menu', props => h(SessionDeleteMenuItem, { ...props, t }), { order: 300 })
+      register('sidebar.workspaces.session.menu.item', 'remote-workspaces-session-delete-menu', props => h(SessionDeleteMenuItem, { ...props, t, sessions: api.sessions }), { order: 300 })
       register('conversation.session.panel.environment.row', 'remote-workspaces-environment', props => h(EnvironmentRow, { ...props, sessions: api.sessions, t }), { order: 10 })
       register('sidebar.right.tab.files.actions', 'remote-workspaces-files-chip', props => h(FilesRemoteChip, { ...props, sessions: api.sessions, t }), { order: 10 })
       register('shell.overlay', 'remote-workspaces-dialog-host', DialogHost, { order: -1 })
       register('shell.overlay', 'remote-workspaces-move-host', props => h(WorkspaceMoveHost, { ...props, t }), { order: -1 })
-      register('shell.overlay', 'remote-workspaces-delete-host', props => h(WorkspaceDeleteHost, { ...props, t, workspaces: api.workspaces }), { order: -1 })
+      register('shell.overlay', 'remote-workspaces-delete-host', props => h(WorkspaceDeleteHost, { ...props, t, workspaces: api.workspaces, sessions: api.sessions }), { order: -1 })
       register('shell.overlay', 'remote-workspaces-icon-style', WorkspaceIconStyle, { order: 0 })
       register('shell.overlay', 'remote-workspaces-styles', Styles, { order: 0 })
       register('shell.overlay', 'remote-workspaces-hover-badge', props => h(WorkspaceHoverBadge, { ...props, t }), { order: 1 })

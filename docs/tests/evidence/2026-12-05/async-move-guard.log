@@ -1,0 +1,8 @@
+# 2026-12-05 async move guard — checks
+$ npm test
+ℹ tests 50
+ℹ pass 50
+ℹ fail 0
+
+$ npm run build:client
+client.js built (no warning)

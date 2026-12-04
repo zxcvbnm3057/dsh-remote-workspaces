@@ -8,8 +8,8 @@
 
 | ID | 步骤 | 预期 | 实际 | 状态 | 证据 |
 |---|---|---|---|---|---|
-| REL-01 | `npm test` | 全部通过 | 46 pass / 0 fail | PASS | [release-review.log](evidence/2026-12-05/release-review.log) |
-| REL-02 | `npm run build:client` | 1.3.0 构建通过 | 394,827 bytes | PASS | 同上 |
+| REL-01 | `npm test` | 全部通过 | 50 pass / 0 fail | PASS | [release-review.log](evidence/2026-12-05/release-review.log) |
+| REL-02 | `npm run build:client` | 1.3.0 构建通过 | 397,232 bytes | PASS | 同上 |
 | REL-03 | Host 入口动态 import | 无导入错误 | 通过 | PASS | 同上 |
 | REL-04 | `npm pack --dry-run` | 包版本/内容正确 | 1.3.0，270 files | PASS | 同上 |
 | REL-05 | `scripts/plugin-test.mjs` | 远端集成通过 | 除 selftest terminal forkpty 外全部 PASS | PARTIAL | 同上 |

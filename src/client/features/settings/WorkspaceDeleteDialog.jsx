@@ -39,7 +39,7 @@ export function WorkspaceDeleteDialog({ open, record, onClose, onDone, t }) {
         deleteDirectory,
       })
       invalidateDescriptors()
-      onDone(result)
+      onDone(result, { deleteSessions })
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : String(cause))
     } finally {

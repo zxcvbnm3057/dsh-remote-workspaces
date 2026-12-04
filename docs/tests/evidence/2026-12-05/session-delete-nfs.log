@@ -1,0 +1,11 @@
+# 2026-12-05 session deletion NFS check
+$ npm test
+ℹ tests 50
+ℹ pass 50
+ℹ fail 0
+
+$ node --check lib/features/sessions.js
+ok
+
+# Simulated/observed artifact:
+# session directory left only .nfs0000000000018cc70000034c after rm

@@ -82,7 +82,7 @@ export function installWorkspaceDeleteRowHider(t) {
 }
 
 /** Frame-wide workspace delete dialog used by the native menu replacement. */
-export function WorkspaceDeleteHost({ t, workspaces }) {
+export function WorkspaceDeleteHost({ t, workspaces, sessions }) {
   const current = useSyncExternalStore(subscribe, () => request, () => undefined)
   const snapshot = useSyncExternalStore(
     listener => workspaces.list.subscribe(listener),
@@ -106,7 +106,7 @@ export function WorkspaceDeleteHost({ t, workspaces }) {
   }, [current?.workspaceId])
 
   const view = snapshot.items.find(entry => entry.workspaceId === current?.workspaceId)
-  const remote = options.find(entry => entry.workspaceId === current?.workspaceId)
+  const remote = options.find(entry => entry.workspaceId === current?.workspaceId && entry.remote === true)
   if (current === undefined) return null
   if (readyId !== current.workspaceId) return null
   if (view === undefined && remote === undefined) {
@@ -124,6 +124,7 @@ export function WorkspaceDeleteHost({ t, workspaces }) {
     title: view?.title ?? remote?.title ?? current.workspaceId,
     remotePath: remote?.remotePath ?? view?.path ?? '',
     sessionCount: view?.sessionIds?.length ?? remote?.sessionCount ?? 0,
+    sessionIds: view?.sessionIds ?? [],
     docker: remote?.docker ?? null,
     remote: remote !== undefined,
   }
@@ -134,6 +135,11 @@ export function WorkspaceDeleteHost({ t, workspaces }) {
     record,
     t,
     onClose: close,
-    onDone: close,
+    onDone: (result, options) => {
+      if (options?.deleteSessions === true) {
+        for (const sessionId of record.sessionIds) sessions?.handleSessionRemoved?.(sessionId)
+      }
+      close()
+    },
   })
 }
