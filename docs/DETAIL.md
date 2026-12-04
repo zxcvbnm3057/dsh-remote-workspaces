@@ -45,8 +45,9 @@ Settings → Remote workspaces → **Git credentials** 配置一次提供商用�
 
 - LSP：`lib/lsp.js` 注册 `ctx.lsp` provider；语言服务器通过远端 `ctx.subprocess` 启动，文件经 `ctx.fs` 读取。默认支持 pylsp/ruff、typescript-language-server、gopls、bash-language-server。
 - inotify：`scripts/inotify-watch.py` 上传到远端，经持久 SSH 事件通道输出 inotify 事件；取消时 supervisor 终止 watcher。无 Python 时回退轮询。
-- 编辑面板：`remote-edit` 右侧 Sidebar tab；文件树、版本守卫保存、分支列表、`git log --graph`。
+- 编辑面板：`remote-edit` 右侧 Sidebar tab；文件树、版本守卫保存、分支列表、`git log --graph`。tab 可拖拽排序，文件可从 Explorer 拖到 composer 附加，聊天历史文件链接会进入 Files editor；Ctrl/Cmd+W 关闭 editor tab 而不是浏览器标签页。
 - 分支切换：composer dock 的 branch pill；`git.info`/`git.switch`/`git.createBranch` RPC。
+- 浏览器 RPC：持久 WebSocket `/api/dsh-remote-workspaces/ws`，按 `id` 关联请求，带心跳/重连；Host 未加载 WS 路由时回退到 `/api/dsh-remote-workspaces/rpc` HTTP。
 - 持久终端：bundle patch 挂载 terminal registry/panel/tool，与 Terminal 卡片共用 `terminalController`。
 
 ## 编辑/转换
@@ -80,6 +81,7 @@ Settings → Remote workspaces → **Git credentials** 配置一次提供商用�
 - DSH 的 `lsp` 工具仍在本机进程里启动语言服务器，远程工作区暂不转发；容器内的 pylsp/ruff 可供终端或编辑器使用。
 - 每轮变更汇总/Environment 的 Git 行依赖 Host 的 git 转发。Workspace Write 模式下 forge 会先调用本地 `ctx.sandbox.confine` 包装命令；插件已为远程 workspace 旁路这个包装，让 git/rg argv 能被转发（已实测 Environment 显示 master、Project directory、Local changes）。
 - 文件搜索（grep/glob）通过上传到远端 `~/.dsh-remote/bin/rg` 的 ripgrep 执行；首次创建时会上传。
+- Windows Edge 会把 Ctrl+W、Ctrl+Tab 等保留快捷键在页面之外处理，插件的 editor keydown 捕获无法可靠阻止；这是浏览器限制，不是插件快捷键实现缺失。
 - Docker 第一版固定「相同路径挂载 + `sleep infinity`」，还没有 compose、端口映射、自定义用户或挂载路径；后续可扩展。
 - 远端命令统一由 process-group supervisor 执行；取消/超时/SSH 断开发送 TERM→KILL，远端进程组不会继续运行。
 - 远程连接断开时，远程工作区的工具调用会返回明确错误；重新连接后即可继续。
@@ -100,3 +102,8 @@ Settings → Remote workspaces → **Git credentials** 配置一次提供商用�
 插件目录以软链接安装到 profile。修改本目录的代码后，**重启 DSH**（或由你在外部终端重新执行 `dsh plugin --profile web ...`）即可生效；不要在正在运行本插件的 agent 会话里调用 `install_bundle` / `set_plugin`，那会等待该 agent 结束并造成死锁。
 
 客户端（`client.js`）的改动可以通过刷新页面加载；Host 侧（`lib/`、`index.js`，包括 git/文件 watch 转发）需要重启 DSH。修改客户端源码后运行 `node scripts/build-client.mjs` 重新生成 `client.js`。
+
+## 测试记录
+
+- 测试记录索引与模板：[docs/tests/README.md](tests/README.md)
+- 2026-12-04 WebSocket + editor UI 测试矩阵、证据与复跑步骤：[docs/tests/2026-12-04-ws-editor-ui.md](tests/2026-12-04-ws-editor-ui.md)

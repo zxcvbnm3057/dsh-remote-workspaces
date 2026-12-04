@@ -18,6 +18,13 @@
 - **持久化远端终端**：挂载 DSH 的 experimental terminal registry/panel/tool，`terminal_open`/`send`/`read`/`signal`/`close` 与侧栏 Terminal 使用同一个远端 PTY，跨工具调用保持。
 - **强制取消远端命令**：远端进程运行在独立 process group 的小 supervisor 下；本地 SSH 取消、超时或 DSH 断开时发送 TERM→KILL，不再留下远端 sleep/测试进程。
 - **直接编辑文件页签**：文件/文件链接打开时，DSH 原有文件预览页签由本插件的文本编辑页签接管；含懒加载文件树、Ctrl+S 保存（版本守卫）和分支/提交图视图，不新增编辑菜单。
+- **WebSocket RPC**：浏览器端 RPC 走 `/api/dsh-remote-workspaces/ws` 持久连接，按 id 关联并发请求，带心跳、自动重连与 HTTP 回退；二进制预览和 Monaco 资源仍走同源 HTTP。
+- **编辑器交互**：editor tab 可拖拽排序；文件可从 Explorer 拖到 composer 附加到对话；聊天历史文件链接直接进入 Files editor；面包屑居左并在空间不足时收起左侧祖先段，始终保留文件名。
+- **编辑器快捷键**：Ctrl/Cmd+W 关闭 editor tab 而不是浏览器标签页；Ctrl/Cmd+Tab、PageUp/PageDown、1–9 切换 tab；有未保存内容时离开页面会确认。
+- **图片预览**：滚轮以光标位置为锚点缩放，Fit / 1:1 / +/- 按钮、拖动平移；放大后可滚动到图片左右和上下边缘。
+- **Source Control / 文件树**：变更区去掉多余 Changes 行，Staged/Unstaged 可折叠；树状/平铺切换位于 section header 并按工作区记忆；左侧目录展开状态也按工作区记忆。
+- **浮动文件窗口**：Files 标题栏的按钮切换浮动/停靠；浮窗调整后的位置和尺寸按工作区记忆。拖出侧栏不再触发浮窗，避免误操作。
+- **左侧导航可读性**：Explorer/Search/Source Control 标题和文件树字号放大，搜索/SCM 行同步调整，窄侧栏下标题仍完整显示。
 - **工作区互转**：Settings → Remote workspaces → Convert workspace 支持本地→远程（可选 Docker）和远程→本地（只提取文件）；默认保留源和目标两份，可选删除源工作区；普通 Chat Session 一并克隆并把 cwd 改到目标。
 - **输入框下方分支切换**：composer 下方的 branch pill 可搜索/切换本地与远端分支、新建并切换分支，并打开提交图。
 - **真正的 remote-only 工作区**：DSH Workspace 的路径就是远端绝对路径（例如 `/home/user/project`）。不再创建 `/tmp/dsh-remote-workspaces/<uuid>` 本地占位。
@@ -163,6 +170,9 @@ node --check lib/*.js
 ## 文档
 
 - [详细说明与验证记录](docs/DETAIL.md)
+- [测试记录索引](docs/tests/README.md)
+- [2026-12-04 WebSocket + editor UI 测试记录](docs/tests/2026-12-04-ws-editor-ui.md)
+- [v1.3.0 release note（未发布）](docs/releases/v1.3.0.md)
 - [v1.2.1 release note](docs/releases/v1.2.1.md)
 - [v1.2.0 release note](docs/releases/v1.2.0.md)
 - [v1.1.0 release note](docs/releases/v1.1.0.md)

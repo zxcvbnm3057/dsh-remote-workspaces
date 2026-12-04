@@ -1,0 +1,27 @@
+{
+  "headerActions": [
+    "Toggle tree/flat",
+    "Commit graph"
+  ],
+  "hasChangesRow": false,
+  "groups": [
+    {
+      "text": "› Staged 1",
+      "expanded": "true"
+    },
+    {
+      "text": "› Unstaged 37",
+      "expanded": "true"
+    }
+  ],
+  "flatRows": 38,
+  "tree": {
+    "dirs": 4,
+    "files": 7
+  },
+  "afterFlatRows": 38,
+  "collapse": {
+    "stagedCollapsedRows": 37,
+    "unstagedCollapsedRows": 1
+  }
+}

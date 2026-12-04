@@ -4,6 +4,10 @@ dist/
 .DS_Store
 *.tsbuildinfo
 
+# Local browser/test artifacts (durable test records live under docs/tests/)
+.playwright-mcp/
+.tmp/
+
 # Local integration harnesses (need a private SSH host)
 scripts/*
 !scripts/build-client.mjs

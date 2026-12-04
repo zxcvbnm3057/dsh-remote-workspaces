@@ -1,0 +1,107 @@
+{
+  "graphControls": [
+    {
+      "text": "Remotes",
+      "width": 26,
+      "height": 26,
+      "padding": "0px",
+      "borderRadius": "6px",
+      "fontSize": "15px"
+    },
+    {
+      "text": "Fetch",
+      "width": 26,
+      "height": 26,
+      "padding": "0px",
+      "borderRadius": "6px",
+      "fontSize": "15px"
+    },
+    {
+      "text": "Refresh",
+      "width": 26,
+      "height": 26,
+      "padding": "0px",
+      "borderRadius": "6px",
+      "fontSize": "15px"
+    }
+  ],
+  "headerActions": [
+    {
+      "text": "New file",
+      "width": 24,
+      "height": 24,
+      "padding": "0px",
+      "borderRadius": "5px",
+      "fontSize": "12px"
+    },
+    {
+      "text": "New folder",
+      "width": 24,
+      "height": 24,
+      "padding": "0px",
+      "borderRadius": "5px",
+      "fontSize": "12px"
+    },
+    {
+      "text": "Collapse all",
+      "width": 24,
+      "height": 24,
+      "padding": "0px",
+      "borderRadius": "5px",
+      "fontSize": "12px"
+    },
+    {
+      "text": "Clear search",
+      "width": 24,
+      "height": 24,
+      "padding": "0px",
+      "borderRadius": "5px",
+      "fontSize": "12px"
+    },
+    {
+      "text": "Collapse all",
+      "width": 24,
+      "height": 24,
+      "padding": "0px",
+      "borderRadius": "5px",
+      "fontSize": "12px"
+    },
+    {
+      "text": "Toggle replace",
+      "width": 24,
+      "height": 24,
+      "padding": "0px",
+      "borderRadius": "5px",
+      "fontSize": "12px"
+    },
+    {
+      "text": "Commit graph",
+      "width": 24,
+      "height": 24,
+      "padding": "0px",
+      "borderRadius": "5px",
+      "fontSize": "12px"
+    }
+  ],
+  "tabClose": [
+    {
+      "text": "Close",
+      "width": 24,
+      "height": 24,
+      "padding": "0px",
+      "borderRadius": "4px",
+      "fontSize": "15px"
+    }
+  ],
+  "searchToggles": [],
+  "composerBranch": [
+    {
+      "text": "main ▾",
+      "width": 60.5,
+      "height": 24,
+      "padding": "0px 4px",
+      "borderRadius": "5px",
+      "fontSize": "12px"
+    }
+  ]
+}

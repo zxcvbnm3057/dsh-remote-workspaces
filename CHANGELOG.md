@@ -1,5 +1,70 @@
 # Changelog
 
+## 1.3.0 — Unreleased
+
+### Added
+
+- Vendored same-origin Monaco editor and diff editor; writable text editing, Markdown preview, image zoom/pan, PDF/video/audio previews, and hex fallback for unknown binaries.
+- Multi-file editor tabs with `localStorage` persistence of open tabs, active tab, unsaved text and per-file scroll positions.
+- VS Code-like file explorer: lazy tree, create file/folder, collapse all, internal drag-move, external upload, relative breadcrumbs and nested directory picker.
+- Unified file-open routing: every `dsh-resource://file/**` open becomes a subtab of the Files editor.
+- Global workspace search and replace with case/word/regex options, include/exclude filters, replacement preview, per-result dismissal and exclusion from replace.
+- Standalone Git Graph tab replaced by an internal editor tab with branch filtering, commit search, expandable commit details, changed-file tree and per-commit diffs.
+- Source Control view with staged/unstaged groups, per-file staging, tree/flat list, inline commit message, Git init, auto-refresh and inline working-tree diffs.
+- Native-looking composer branch control with searchable local/remote branch list, checkout, rebase, merge, new branch and remote fetch; official worktree mode retained.
+- Inline Git remote table editing with blur-to-save, Esc-to-cancel and a globe button that opens the remote in a new browser tab.
+- Git Graph remote table now has a “New remote” row (name + URL) with validation; saving adds the remote and refreshes the list without leaving the graph.
+- Optional agent `git commit` interception in plugin settings; manual Source Control commits remain available.
+- Host RPCs for workspace stat/create/move/upload/search/replace, Git fetch/commit/stage/unstage/remotes/init/merge/rebase/working diffs, and same-origin file/Monaco asset routes.
+- Persistent WebSocket RPC transport at `/api/dsh-remote-workspaces/ws` with request correlation, heartbeat, reconnect, and an HTTP fallback for hosts that have not loaded the route yet.
+- Editor tab drag reordering with persisted tab order.
+- Drag a remote file from the Explorer onto the composer to attach it to the conversation; cached files use the native file drop, otherwise a synthetic drop resolves the remote bytes first.
+- Editor-scoped shortcut capture for Ctrl/Cmd+W, Ctrl/Cmd+Tab, Ctrl/Cmd+PageUp/PageDown and Ctrl/Cmd+1–9, plus a dirty-tab unload guard.
+- Left-aligned breadcrumbs that collapse leading ancestors at narrow widths while keeping the filename visible.
+- Unified file-panel control system: 26px control height, 6px control radius, consistent borders, SVG action icons and non-shrinking toolbar buttons.
+- Image preview mouse-wheel zoom, cursor-anchored scaling and full left/right/top/bottom pan/scroll reach.
+- Search result clicks focus the matching line/column, including a repeat click on the same result after scrolling away.
+- Source Control cleanup: removed the extra Changes row, made Staged/Unstaged collapsible with counts, moved the tree/flat toggle into the section header, persisted the chosen view per workspace, and restyled the commit box/change rows to match the rest of the panel.
+- Explorer directory expansion is persisted per workspace in `localStorage`.
+- Floating Files panels remember their position and resized rectangle per workspace.
+- Files floating is now an explicit title-bar button that toggles float/dock; dragging the Files tab outside the sidebar no longer creates a floating panel.
+- Source Control M/U/D markers use semantic colors: modified amber, untracked/added green, deleted red, renamed/copied brand.
+- Files left navigation is easier to read: section headers 13px, tree rows 13px/26px, search results 12px, and Source Control metadata adjusted so `Source Control` no longer truncates.
+
+### Changed
+
+- Files tab now fills the remaining width; the save toolbar was removed.
+- Explorer, Search and Source Control are collapsible vertical sections with draggable separators.
+- Left sidebar and editor area are independently resizable; section drag speed is pixel-accurate.
+- Search and Source Control refresh silently and reuse unchanged state to avoid UI jitter.
+- Search hotkeys only take over when focus is inside the Files editor.
+- Editor tab strip scrolls horizontally by mouse wheel.
+- Added a persistent test-record index under `docs/tests/` with the 2026-12-04 WebSocket/editor/UI evidence set and a rerun checklist.
+
+### Fixed
+
+- Recursive Monaco subscription disposal causing `RangeError: Maximum call stack size exceeded` and a crashed sidebar tab.
+- Missing `Fragment` import that crashed the Files editor.
+- Dock fallback infinite re-render (React #185).
+- Editor column only occupying half the sidebar.
+- Resizer position drift after collapse/expand.
+- Image drag being intercepted by the attachment/drop flow.
+- Remote listing now falls back to Git config and displays configured remotes even when `git remote -v` parsing is incomplete.
+- Composer branch manager now lists remote-tracking branches for every configured remote instead of dropping `origin/*` refs before rendering.
+- Chat-history file links now decode session-absolute paths correctly and hand off to the Files editor even when the transient resource tab opens in the background.
+- Files editor initial-open handling no longer races with tab restoration, so a chat link opens its file after the Files tab is recreated.
+- Files editor no longer writes an empty tab list to `localStorage` before restoration finishes, so reloads keep the previous tabs.
+- Commit-graph columns no longer overlap in narrow sidebars; the header stays sticky and scrolls with the body.
+- Buttons no longer collapse to unusable widths inside tight toolbars; text and icon padding/radii are consistent.
+- Image preview no longer scales with a CSS transform that leaves the scroll area at the old size; zoom now resizes the image box and its canvas so all four edges are scrollable.
+- Search results no longer stop at the first reveal when the same file/line is clicked again; a reveal nonce plus a post-layout pass keeps the cursor and scroll position on the hit line.
+- Breadcrumb directory menus no longer prefix plain files with a `·` marker.
+- Source Control change markers no longer sit under the vertical scrollbar; the list reserves a gutter and rows use border-box padding.
+- Floating Files panels no longer reopen at the host default size after being resized, docked, and floated again.
+
+See [docs/releases/v1.3.0.md](docs/releases/v1.3.0.md).
+
+
 ## 1.2.1 — 2026-12-04
 
 ### Fixed

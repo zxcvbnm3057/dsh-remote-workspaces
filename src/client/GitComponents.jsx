@@ -1,6 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { h, Fragment } from './jsx.js'
 import { rpc, sessionWorkingDirectory, useSessionRemoteInfo } from './api.js'
+import { MonacoEditor } from './MonacoEditor.jsx'
+import { FileTree } from './FileTree.jsx'
+import { CommitGraph } from './CommitGraph.jsx'
+import { FilePreview } from './FilePreview.jsx'
+import { fileKind } from './file-kinds.js'
 
 function workspacePath(sessions, sessionId) {
   const info = sessionWorkingDirectory(sessions, sessionId)
@@ -56,7 +61,7 @@ function branchLabel(branch) {
 }
 
 /** Compact branch switcher below the composer. */
-export function BranchSwitcher({ sessionId, sessions, t, openEditor }) {
+export function BranchSwitcher({ sessionId, sessions, t, openGraph }) {
   const path = workspacePath(sessions, sessionId)
   const { info, error, reload } = useGitInfo(path)
   const [open, setOpen] = useState(false)
@@ -117,6 +122,7 @@ export function BranchSwitcher({ sessionId, sessions, t, openEditor }) {
     },
       h('span', { className: 'drw-branch-icon', 'aria-hidden': 'true' }, '⑂'),
       h('span', { className: 'drw-branch-name' }, info?.branch || '…'),
+      h('span', { className: 'drw-branch-sep', 'aria-hidden': 'true' }, '·'),
       h('span', { className: 'drw-branch-meta' }, info?.status ? `${info.status.split('\n').length} changes` : 'clean')),
     open ? h('div', { className: 'drw-branch-pop' },
       h('div', { className: 'drw-branch-pop-head' },
@@ -138,7 +144,6 @@ export function BranchSwitcher({ sessionId, sessions, t, openEditor }) {
             h('span', { className: 'drw-branch-row-name' }, branch.name),
             branch.track ? h('span', { className: 'drw-branch-track' }, branch.track) : null))),
       h('div', { className: 'drw-branch-pop-foot' },
-        h('button', { type: 'button', className: 'drw-link-btn', onClick: () => { setOpen(false); openEditor({ view: 'graph' }) } }, t('git.graph')),
 )) : null)
 }
 
@@ -165,8 +170,7 @@ export function RemoteEditPanel({ sessionId, sessions, t, useTabInfo }) {
           : `${relativeRoot?.replace(/\/+$/u, '') ?? path}/${relative}`
         : undefined
   const [view, setView] = useState(params.view === 'graph' ? 'graph' : 'files')
-  const [dir, setDir] = useState(path)
-  const [entries, setEntries] = useState([])
+  const [treeVersion, setTreeVersion] = useState(0)
   const [file, setFile] = useState(null)
   const [text, setText] = useState('')
   const [dirty, setDirty] = useState(false)
@@ -174,16 +178,6 @@ export function RemoteEditPanel({ sessionId, sessions, t, useTabInfo }) {
   const [error, setError] = useState('')
   const { info, reload } = useGitInfo(path)
 
-  const loadDir = useCallback(async target => {
-    if (typeof target !== 'string') return
-    setBusy(true); setError('')
-    try {
-      const list = await rpc('workspace.listDir', { path: target })
-      setEntries([...list].sort((a, b) => a.type === b.type ? a.name.localeCompare(b.name) : a.type === 'directory' ? -1 : 1))
-      setDir(target)
-    } catch (cause) { setError(cause instanceof Error ? cause.message : String(cause)) } finally { setBusy(false) }
-  }, [])
-  useEffect(() => { if (path !== undefined) void loadDir(path) }, [path, loadDir])
   useEffect(() => {
     if (typeof openPath === 'string') void openFile(openPath)
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -192,8 +186,27 @@ export function RemoteEditPanel({ sessionId, sessions, t, useTabInfo }) {
   const openFile = async target => {
     setBusy(true); setError('')
     try {
-      const value = await rpc('workspace.readFile', { path: target })
-      setFile(value); setText(value.text); setDirty(false)
+      const info = await rpc('workspace.stat', { path: target })
+      let kind = fileKind(target)
+      if (kind === 'unknown') {
+        try {
+          const value = await rpc('workspace.readFile', { path: target })
+          setFile({ ...value, kind: 'text', size: info?.size })
+          setText(value.text)
+          setDirty(false)
+          setView('files')
+          return
+        } catch { kind = 'binary' }
+      }
+      if (kind === 'text') {
+        const value = await rpc('workspace.readFile', { path: target })
+        setFile({ ...value, kind, size: info?.size })
+        setText(value.text)
+      } else {
+        setFile({ path: target, kind, size: info?.size, version: info?.version, text: '' })
+        setText('')
+      }
+      setDirty(false)
       setView('files')
     } catch (cause) { setError(cause instanceof Error ? cause.message : String(cause)) } finally { setBusy(false) }
   }
@@ -216,41 +229,39 @@ export function RemoteEditPanel({ sessionId, sessions, t, useTabInfo }) {
   }, [save])
 
   if (path === undefined) return h('div', { className: 'drw-edit-empty' }, t('edit.noWorkspace'))
-  const rel = dir !== undefined && path !== undefined && dir.startsWith(path) ? dir.slice(path.length).replace(/^\//u, '') : ''
   return h('div', { className: 'drw-edit-panel' },
     h('div', { className: 'drw-edit-toolbar' },
       h('button', { type: 'button', className: `drw-edit-tab${view === 'files' ? ' is-active' : ''}`, onClick: () => setView('files') }, t('edit.files')),
       h('button', { type: 'button', className: `drw-edit-tab${view === 'graph' ? ' is-active' : ''}`, onClick: () => { setView('graph'); void reload() } }, t('edit.graph')),
       h('span', { className: 'drw-edit-spacer' }),
       dirty ? h('span', { className: 'drw-edit-dirty' }, t('edit.unsaved')) : null,
-      h('button', { type: 'button', className: 'drw-mini-btn', disabled: busy || !dirty, onClick: () => void save() }, t('edit.save')),
-      h('button', { type: 'button', className: 'drw-mini-btn', onClick: () => { void loadDir(dir); void reload() } }, '↻')),
+      h('button', { type: 'button', className: 'drw-mini-btn', disabled: busy || !dirty || file?.kind !== 'text', onClick: () => void save() }, t('edit.save')),
+      h('button', { type: 'button', className: 'drw-mini-btn', onClick: () => { setTreeVersion(value => value + 1); void reload() } }, '↻')),
     error ? h('div', { className: 'drw-edit-error' }, error) : null,
-    view === 'graph' ? h('div', { className: 'drw-graph-view' },
-      h('div', { className: 'drw-graph-side' },
-        h('div', { className: 'drw-graph-title' }, `${t('edit.branch')} · ${info?.branch ?? '…'}`),
-        (info?.branches ?? []).map(branch => h('div', { key: branch.name, className: `drw-graph-branch${branch.current ? ' is-current' : ''}` },
-          h('span', null, branchLabel(branch)),
-          h('span', { title: branch.name }, branch.name),
-          branch.track ? h('span', { className: 'drw-graph-track' }, branch.track) : null))),
-      h('pre', { className: 'drw-graph-log' }, info?.graph || (info?.repo === false ? info.error : t('edit.noGraph'))))
+    view === 'graph' ? h(CommitGraph, {
+      commits: info?.commits ?? [],
+      branches: info?.branches ?? [],
+      t,
+    })
       : h('div', { className: 'drw-edit-body' },
-        h('div', { className: 'drw-file-tree' },
-          h('div', { className: 'drw-file-tree-path', title: dir }, `${rel || '.'}`),
-          dir !== path ? h('button', { type: 'button', className: 'drw-file-row', onClick: () => { const parent = dir.slice(0, dir.lastIndexOf('/')); void loadDir(parent.length < (path?.length ?? 0) ? path : parent) } }, '..') : null,
-          entries.map(entry => h('button', {
-            type: 'button',
-            key: entry.path,
-            className: `drw-file-row${file?.path === entry.path ? ' is-current' : ''}`,
-            onClick: () => entry.type === 'directory' ? void loadDir(entry.path) : void openFile(entry.path),
-          }, h('span', { className: 'drw-file-glyph' }, fileIcon(entry.type)), entry.name))),
+        h(FileTree, {
+          root: path,
+          activePath: file?.path,
+          onOpen: target => void openFile(target),
+          refreshKey: treeVersion,
+          t,
+        }),
         h('div', { className: 'drw-editor-pane' },
-          file === null ? h('div', { className: 'drw-edit-empty' }, t('edit.pickFile')) : h(Fragment, null,
-            h('div', { className: 'drw-editor-path', title: file.path }, file.path),
-            h('textarea', {
-              className: 'drw-editor-text',
-              spellCheck: false,
-              value: text,
-              onChange: event => { setText(event.target.value); setDirty(true) },
-            })))))
+          h('div', { className: 'drw-editor-path', title: file?.path ?? t('edit.pickFile') }, file?.path ?? t('edit.noFile')),
+          file !== null && file.kind !== 'text'
+            ? h(FilePreview, { path: file.path, kind: file.kind, size: file.size, t })
+            : h(MonacoEditor, {
+                key: file?.path ?? 'empty',
+                path: file?.path,
+                value: file === null ? '' : text,
+                readOnly: file === null,
+                onChange: value => { setText(value); setDirty(true) },
+                onSave: () => void save(),
+              }),
+          file === null ? h('div', { className: 'drw-editor-empty-overlay' }, t('edit.pickFile')) : null)))
 }

@@ -1,0 +1,6 @@
+{
+  "m": { "code": "M", "color": "rgb(245, 158, 11)", "kind": "modified/warn" },
+  "u": { "code": "U", "color": "rgb(34, 197, 94)", "kind": "untracked/success" },
+  "d": { "code": "D", "color": "rgb(236, 19, 19)", "kind": "deleted/error" },
+  "verified": "M/U read from live SCM rows; D read after temporarily deleting LICENSE, then restored"
+}

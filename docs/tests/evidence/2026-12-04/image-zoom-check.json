@@ -1,0 +1,17 @@
+{
+  "zoom": "130%",
+  "imageWidth": 1866,
+  "imageHeight": 981,
+  "stageWidth": 377,
+  "stageHeight": 597,
+  "scrollWidth": 1902,
+  "scrollHeight": 1017,
+  "clientWidth": 372,
+  "clientHeight": 592,
+  "maxScrollLeft": 1530,
+  "maxScrollTop": 425,
+  "leftEdgeVisibleAtZero": true,
+  "topEdgeVisibleAtZero": true,
+  "rightEdgeVisibleAtMax": true,
+  "bottomEdgeVisibleAtMax": true
+}

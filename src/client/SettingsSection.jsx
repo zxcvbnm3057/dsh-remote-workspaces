@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { h, Fragment } from './jsx.js'
 import { invalidateDescriptors, rpc, useDescriptors } from './api.js'
 import {
-  Button, Callout, Empty, Field, Input, Modal, Section, Select, Spinner, Styles,
+  Button, Callout, Checkbox, Empty, Field, Input, Modal, PlusIcon, Section, Select, Spinner, Styles,
 } from './ui.jsx'
 import { ConversionPanel } from './ConversionPanel.jsx'
 
@@ -92,6 +92,7 @@ export function SettingsSection({ api, t }) {
   const [confirm, setConfirm] = useState(null)
   const [providerEditor, setProviderEditor] = useState(null)
   const [error, setError] = useState('')
+  const [gitIntercept, setGitIntercept] = useState(false)
 
   const reload = useCallback(async () => {
     invalidateDescriptors()
@@ -102,6 +103,14 @@ export function SettingsSection({ api, t }) {
   }, [])
 
   useEffect(() => { invalidateDescriptors() }, [])
+  useEffect(() => {
+    rpc('git.intercept', {}).then(value => setGitIntercept(value?.enabled === true)).catch(() => {})
+  }, [])
+  const toggleGitIntercept = useCallback(async enabled => {
+    setGitIntercept(enabled)
+    try { const value = await rpc('git.intercept', { enabled }); setGitIntercept(value?.enabled === true) }
+    catch (cause) { showError(cause) }
+  }, [showError])
 
   const test = useCallback(async connection => {
     setTestingId(connection.id)
@@ -316,7 +325,7 @@ export function SettingsSection({ api, t }) {
           id: undefined, name: '', host: '', port: '22', user: '',
           authType: 'key', keyPath: '', secret: '',
         }),
-      }, `+ ${t('settings.connections.add')}`),
+      }, h(PlusIcon, { size: 13 }), t('settings.connections.add')),
     }, connectionRows),
     editor
       ? h(ConnectionForm, {
@@ -334,7 +343,7 @@ export function SettingsSection({ api, t }) {
       actions: h(Button, {
         variant: 'primary',
         onClick: () => setProviderEditor({ id: undefined, name: '', kind: 'github', host: 'github.com', username: '', token: '', hasToken: false }),
-      }, `+ ${t('settings.git.add')}`),
+      }, h(PlusIcon, { size: 13 }), t('settings.git.add')),
     }, providerRows),
     providerEditor
       ? h(GitProviderForm, {
@@ -346,6 +355,15 @@ export function SettingsSection({ api, t }) {
           t,
         })
       : null,
+    h(Section, {
+      title: t('settings.gitIntercept.title'),
+      description: t('settings.gitIntercept.description'),
+    }, h(Checkbox, {
+      label: t('settings.gitIntercept.enable'),
+      hint: t('settings.gitIntercept.hint'),
+      checked: gitIntercept,
+      onChange: event => void toggleGitIntercept(event.target.checked),
+    })),
     h(ConversionPanel, { descriptors, t }),
     h(Section, {
       title: t('settings.workspaces.title'),

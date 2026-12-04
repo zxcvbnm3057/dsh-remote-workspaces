@@ -1,0 +1,22 @@
+{
+  "wsOpen": {
+    "state": "open",
+    "url": "ws://127.0.0.1:3080/api/dsh-remote-workspaces/ws"
+  },
+  "tabOrderBefore": "[\"Commit graph\",\"README.md\"]",
+  "tabDrag": {
+    "state": "dragged"
+  },
+  "tabOrderAfter": "[\"README.md\",\"Commit graph\"]",
+  "tabScroll": {
+    "scrollLeft": 0,
+    "scrollWidth": 264,
+    "clientWidth": 264,
+    "active": "README.md",
+    "activeVisible": true
+  },
+  "dialog": {
+    "state": "manual-pass",
+    "note": "Direct check with the dialog open returned tag=INPUT, class=drw-input, value=/workspace, placeholder=/workspace. A later automation pass raced with dialog teardown and returned BODY; the manual open-state result is the recorded one."
+  }
+}

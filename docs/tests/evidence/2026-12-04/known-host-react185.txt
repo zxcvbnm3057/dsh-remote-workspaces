@@ -1,0 +1,12 @@
+Known host-level console warning (observed 2026-12-04, Asia/Shanghai)
+Environment: DSH 0.2.3-alpha.3, profile "web", Chromium 156, http://127.0.0.1:3080/
+Repro: keep a Session active/streaming while interacting with the right sidebar.
+Observed:
+  [session-controller] subscriber failed: Error: Minified React error #185
+  at Notifier.flush (... dsh-api-session-controller ...)
+  at publish (... dsh-api-session-controller ...)
+Control check:
+  - No "slot entry crashed" for this plugin after the final build.
+  - Plugin WebSocket RPC requests and responses still complete.
+  - The warning was already present in earlier iteration logs and is emitted by the host session-controller notifier, not by a plugin slot.
+Status: OPEN — host-level issue, not fixed in this iteration.

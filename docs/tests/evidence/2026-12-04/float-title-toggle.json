@@ -1,0 +1,59 @@
+{
+  "opened": {
+    "label": "Dock panel",
+    "rect": {
+      "x": 200,
+      "y": 150,
+      "width": 500,
+      "height": 400,
+      "top": 150,
+      "right": 700,
+      "bottom": 550,
+      "left": 200
+    },
+    "stored": "{\"x\":200,\"y\":150,\"width\":500,\"height\":400}"
+  },
+  "resized": {
+    "rect": {
+      "x": 200,
+      "y": 150,
+      "width": 580,
+      "height": 440,
+      "top": 150,
+      "right": 780,
+      "bottom": 590,
+      "left": 200
+    },
+    "stored": "{\"x\":200,\"y\":150,\"width\":580,\"height\":440}"
+  },
+  "moved": {
+    "rect": {
+      "x": 300,
+      "y": 230,
+      "width": 580,
+      "height": 440,
+      "top": 230,
+      "right": 880,
+      "bottom": 670,
+      "left": 300
+    },
+    "stored": "{\"x\":300,\"y\":230,\"width\":580,\"height\":440}"
+  },
+  "docked": {
+    "floats": 0,
+    "label": "Open in floating window"
+  },
+  "reopened": {
+    "rect": {
+      "x": 300,
+      "y": 230,
+      "width": 580,
+      "height": 440,
+      "top": 230,
+      "right": 880,
+      "bottom": 670,
+      "left": 300
+    },
+    "stored": "{\"x\":300,\"y\":230,\"width\":580,\"height\":440}"
+  }
+}

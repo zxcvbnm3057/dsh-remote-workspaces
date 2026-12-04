@@ -1,0 +1,12 @@
+{
+  "floats": 0,
+  "tabs": [
+    "Chat",
+    "Trajectory",
+    "Commit graph",
+    "Diff",
+    "Files",
+    "Commit graph"
+  ],
+  "titleButton": true
+}

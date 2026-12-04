@@ -12,11 +12,13 @@ import { RemoteWorkspaceManager } from './lib/manager.js'
 import { RemoteFileSystem } from './lib/remote-fs.js'
 import { RemoteBashExecutor } from './lib/remote-shell.js'
 import { installSubprocessAdapters } from './lib/subprocess-patch.js'
-import { registerRpcRoute } from './lib/rpc.js'
+import { registerRpcRoute, dispatch as dispatchRpc } from './lib/rpc.js'
+import { registerRpcSocket } from './lib/ws-rpc.js'
 import { registerRemoteWorkspaceTool } from './lib/tool.js'
 import { installSessionAgentAdapters } from './lib/workspace-adapters.js'
 import { RemoteLspProvider } from './lib/lsp.js'
 import { registerRemoteLspTool } from './lib/lsp-tool.js'
+import { registerMonacoAssets } from './lib/monaco-assets.js'
 import { runtime } from './lib/runtime.js'
 
 /** Cordis plugin name. */
@@ -76,6 +78,20 @@ export async function apply(ctx, config) {
 
   ctx.effect(() => installSubprocessAdapters(ctx), 'remote-workspaces: subprocess adapters')
 
+  // Optional guard: keep agent-run `git commit` from bypassing the Source
+  // Control review screen. Manual commits go through the plugin RPC instead.
+  ctx.effect(() => ctx.tools.guard(exec => {
+    if (manager.gitInterception().enabled !== true) return undefined
+    const text = `${exec.name} ${JSON.stringify(exec.args ?? {})}`
+    if (/git\s+commit\b/u.test(text)) {
+      return 'Git commit intercepted by dsh-remote-workspaces. Review staged changes in Source Control and commit manually.'
+    }
+    return undefined
+  }), 'remote-workspaces: git commit review guard')
+  ctx.inject(['webServer'], injected => {
+    injected.effect(() => registerMonacoAssets(injected), 'remote-workspaces: monaco assets')
+  })
+
   // The LSP seam is optional in the base composition. When present, every
   // query is answered by a language server beside the workspace, not by a
   // host-local process.
@@ -94,6 +110,12 @@ export async function apply(ctx, config) {
     injected.effect(() => registerRemoteLspTool(injected), 'remote-workspaces: lsp tool')
   })
   ctx.effect(() => registerRpcRoute(ctx, manager), 'remote-workspaces: rpc route')
+  ctx.inject(['webServer'], injected => {
+    injected.effect(
+      () => registerRpcSocket(injected, (endpoint, payload) => dispatchRpc(manager, endpoint, payload)),
+      'remote-workspaces: rpc websocket',
+    )
+  })
   ctx.effect(() => registerRemoteWorkspaceTool(ctx, manager), 'remote-workspaces: tool')
 
   ctx.inject(['workingDirectory'], injected => {
