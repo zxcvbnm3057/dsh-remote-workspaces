@@ -4,6 +4,7 @@ import { invalidateDescriptors, rpc, useDescriptors } from './api.js'
 import {
   Button, Callout, Empty, Field, Input, Modal, Section, Select, Spinner, Styles,
 } from './ui.jsx'
+import { ConversionPanel } from './ConversionPanel.jsx'
 
 function ConnectionForm({ editor, setEditor, busy, onSave, onCancel, t }) {
   return h(Section, {
@@ -345,6 +346,7 @@ export function SettingsSection({ api, t }) {
           t,
         })
       : null,
+    h(ConversionPanel, { descriptors, t }),
     h(Section, {
       title: t('settings.workspaces.title'),
       description: t('settings.workspaces.description'),

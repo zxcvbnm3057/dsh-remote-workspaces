@@ -7,6 +7,28 @@ function workspacePath(sessions, sessionId) {
   return typeof info === 'string' && info.length > 0 ? info : undefined
 }
 
+function decodeSegment(value) {
+  try { return decodeURIComponent(value) } catch { return value }
+}
+
+/** Decode a DSH `dsh-resource://file/...` address into a workspace-relative or absolute path. */
+function parseFileAddress(address) {
+  if (typeof address !== 'string' || !address.startsWith('dsh-resource://file/')) return null
+  const body = address.slice('dsh-resource://file/'.length).split(/[?#]/u, 1)[0]
+  const segments = body.split('/').map(decodeSegment)
+  const kind = segments.shift()
+  if (kind === 'absolute') {
+    const unc = segments[0] === ''
+    if (unc) segments.shift()
+    return { absolute: true, path: `${unc ? '//' : '/'}${segments.join('/')}` }
+  }
+  if (kind === 'session') {
+    const sessionId = segments.shift()
+    return sessionId && segments.length > 0 ? { sessionId, relative: segments.join('/') } : null
+  }
+  return null
+}
+
 function useGitInfo(path) {
   const [info, setInfo] = useState(null)
   const [error, setError] = useState('')
@@ -117,7 +139,7 @@ export function BranchSwitcher({ sessionId, sessions, t, openEditor }) {
             branch.track ? h('span', { className: 'drw-branch-track' }, branch.track) : null))),
       h('div', { className: 'drw-branch-pop-foot' },
         h('button', { type: 'button', className: 'drw-link-btn', onClick: () => { setOpen(false); openEditor({ view: 'graph' }) } }, t('git.graph')),
-        h('button', { type: 'button', className: 'drw-link-btn', onClick: () => { setOpen(false); openEditor({ view: 'edit' }) } }, t('git.editPanel')))) : null)
+)) : null)
 }
 
 function fileIcon(type) { return type === 'directory' ? '▸' : '·' }
@@ -125,7 +147,16 @@ function fileIcon(type) { return type === 'directory' ? '▸' : '·' }
 /** Right-sidebar editor and commit graph. */
 export function RemoteEditPanel({ sessionId, sessions, t, useTabInfo }) {
   const path = workspacePath(sessions, sessionId)
-  const params = (() => { try { return useTabInfo?.()?.tab?.navigation?.params ?? {} } catch { return {} } })()
+  const navigation = (() => { try { return useTabInfo?.()?.tab?.navigation } catch { return undefined } })()
+  const params = navigation?.params ?? {}
+  const decoded = parseFileAddress(navigation?.address)
+  const openPath = typeof params.openPath === 'string'
+    ? params.openPath
+    : decoded?.absolute
+      ? decoded.path
+      : decoded?.relative !== undefined
+        ? (workspacePath(sessions, decoded.sessionId) ?? path)?.replace(/\/+$/u, '') + '/' + decoded.relative
+        : undefined
   const [view, setView] = useState(params.view === 'graph' ? 'graph' : 'files')
   const [dir, setDir] = useState(path)
   const [entries, setEntries] = useState([])
@@ -147,9 +178,9 @@ export function RemoteEditPanel({ sessionId, sessions, t, useTabInfo }) {
   }, [])
   useEffect(() => { if (path !== undefined) void loadDir(path) }, [path, loadDir])
   useEffect(() => {
-    if (typeof params.openPath === 'string') void openFile(params.openPath)
+    if (typeof openPath === 'string') void openFile(openPath)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [params.openPath])
+  }, [openPath])
 
   const openFile = async target => {
     setBusy(true); setError('')

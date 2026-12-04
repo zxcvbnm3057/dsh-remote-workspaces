@@ -28,9 +28,16 @@ export function createPlugin() {
             return tabs.register({
               id: 'dsh-remote-workspaces-edit',
               kind: 'remote-edit',
+              patterns: ['dsh-resource://file/**'],
               priority: 'extension',
-              title: () => t('edit.title'),
-              guide: [{ id: 'edit', order: 30, title: () => t('edit.title'), description: () => t('edit.guide') }],
+              canOpen: address => {
+                const name = String(address).split('/').at(-1) ?? ''
+                return name === '' || !name.includes('.') || /\.(?:txt|md|markdown|json|jsonc|ya?ml|toml|ini|cfg|conf|env|py|pyi|ts|tsx|js|jsx|mjs|cjs|go|rs|java|kt|kts|c|h|cc|cpp|hpp|cs|php|rb|sh|bash|zsh|fish|sql|html|htm|css|scss|less|vue|svelte|lua|xml|gradle|properties|gitignore|dockerfile)$/iu.test(name)
+              },
+              title: address => {
+                const name = String(address).split('/').at(-1) ?? ''
+                try { return decodeURIComponent(name) || t('edit.title') } catch { return name || t('edit.title') }
+              },
             })
           } catch {
             return () => {}
@@ -66,19 +73,6 @@ export function createPlugin() {
         id: 'remote-workspaces-chip',
         order: 40,
       }, props => h(SessionChip, { ...props, sessions: api.sessions, t })))
-
-      ctx.slots.inject('conversation.session.header.actions', () => ctx.slots.register({
-        name: 'conversation.session.header.actions',
-        id: 'remote-workspaces-edit-action',
-        order: 41,
-        label: () => t('edit.title'),
-      }, props => h('button', {
-        type: 'button',
-        className: 'drw-header-edit',
-        title: t('edit.open'),
-        'aria-label': t('edit.title'),
-        onClick: () => openEditor({ view: 'edit' }),
-      }, h('span', { 'aria-hidden': 'true' }, '✎'))))
 
       ctx.slots.inject('conversation.composer.dock', () => ctx.slots.register({
         name: 'conversation.composer.dock',

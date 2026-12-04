@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.2.0 — 2026-12-04
+
+### Changed
+
+- The official file-preview tab is now replaced by the editable `remote-edit` resource tab for text files; there is no separate header edit menu. The branch popover remains the entry to the commit graph.
+
+### Added
+
+- Local ↔ remote workspace conversion from Settings: local→remote optionally creates Docker; remote→local extracts files only.
+- Source and target are both kept by default; an explicit delete option removes source files/registration only after a successful copy.
+- Ordinary Chat Sessions are cloned into the target workspace with their history and cwd rewritten to the target path.
+- `workspace.options` and `workspace.convert` RPCs; tar-stream file copying in both directions.
+
 ## 1.1.0 — 2026-12-04
 
 ### Added

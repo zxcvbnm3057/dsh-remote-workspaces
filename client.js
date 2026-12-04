@@ -196,7 +196,38 @@ var zh_default = {
     "edit.pickFile": "\u4ECE\u5DE6\u4FA7\u9009\u62E9\u4E00\u4E2A\u6587\u4EF6",
     "edit.noWorkspace": "\u5F53\u524D\u4F1A\u8BDD\u6CA1\u6709\u5DE5\u4F5C\u76EE\u5F55",
     "edit.noGraph": "\u6682\u65E0\u63D0\u4EA4",
-    "edit.branch": "\u5206\u652F"
+    "edit.branch": "\u5206\u652F",
+    "settings.convert.title": "\u5DE5\u4F5C\u533A\u8F6C\u6362",
+    "settings.convert.description": "\u5728\u672C\u5730\u548C\u8FDC\u7A0B\u4E4B\u95F4\u8F6C\u6362\u5DE5\u4F5C\u533A\u3002\u672C\u5730\u2192\u8FDC\u7A0B\u53EF\u9009\u62E9\u521B\u5EFA Docker\uFF1B\u8FDC\u7A0B\u2192\u672C\u5730\u53EA\u63D0\u53D6\u6587\u4EF6\uFF0C\u4E0D\u521B\u5EFA\u5BB9\u5668\u3002\u9ED8\u8BA4\u4FDD\u7559\u6E90\u548C\u76EE\u6807\u4E24\u4EFD\uFF0C\u52FE\u9009\u5220\u9664\u6E90\u5DE5\u4F5C\u533A\u65F6\u624D\u4F1A\u5220\u9664\u6E90\u6587\u4EF6\u3002",
+    "settings.convert.source": "\u6E90\u5DE5\u4F5C\u533A",
+    "settings.convert.chooseSource": "\u9009\u62E9\u8981\u8F6C\u6362\u7684\u5DE5\u4F5C\u533A",
+    "settings.convert.direction": "\u8F6C\u6362\u65B9\u5411",
+    "settings.convert.toLocal": "\u8FDC\u7A0B \u2192 \u672C\u5730\uFF08\u53EA\u63D0\u53D6\u6587\u4EF6\uFF09",
+    "settings.convert.toRemote": "\u672C\u5730 \u2192 \u8FDC\u7A0B",
+    "settings.convert.toLocalHint": "\u53EA\u628A\u8FDC\u7A0B\u6587\u4EF6\u590D\u5236\u5230\u672C\u5730\uFF1B\u4E0D\u521B\u5EFA Docker\uFF0C\u4E0D\u4FDD\u7559\u8FDC\u7A0B\u73AF\u5883\u914D\u7F6E\u3002",
+    "settings.convert.toRemoteHint": "\u628A\u672C\u5730\u6587\u4EF6\u590D\u5236\u5230\u8FDC\u7A0B\uFF1B\u53EF\u9009\u521B\u5EFA Docker \u5F00\u53D1\u5BB9\u5668\u3002",
+    "settings.convert.remotePath": "\u8FDC\u7A0B\u76EE\u6807\u8DEF\u5F84",
+    "settings.convert.localPath": "\u672C\u5730\u76EE\u6807\u8DEF\u5F84",
+    "settings.convert.titlePlaceholder": "\u9ED8\u8BA4\u6CBF\u7528\u6E90\u5DE5\u4F5C\u533A\u540D\u79F0",
+    "settings.convert.connection": "SSH \u8FDE\u63A5",
+    "settings.convert.chooseConnection": "\u9009\u62E9\u8FDE\u63A5",
+    "settings.convert.image": "Docker \u955C\u50CF",
+    "settings.convert.docker": "\u521B\u5EFA Docker \u5F00\u53D1\u5BB9\u5668",
+    "settings.convert.filesOnlyTitle": "\u8FDC\u7A0B \u2192 \u672C\u5730\u53EA\u63D0\u53D6\u6587\u4EF6",
+    "settings.convert.filesOnly": "\u8F6C\u6362\u53EA\u590D\u5236\u6587\u4EF6\u5230\u672C\u5730\u5E76\u767B\u8BB0\u672C\u5730\u5DE5\u4F5C\u533A\uFF1B\u4E0D\u4F1A\u521B\u5EFA Docker\uFF0C\u4E5F\u4E0D\u4F1A\u4FDD\u7559\u8FDC\u7A0B\u5BB9\u5668\u7684\u8FD0\u884C\u914D\u7F6E\u3002",
+    "settings.convert.copySessions": "\u540C\u65F6\u590D\u5236 Chat Session",
+    "settings.convert.copySessionsHint": "\u628A\u6E90\u5DE5\u4F5C\u533A\u4E2D\u666E\u901A Session \u7684\u5386\u53F2\u590D\u5236\u5230\u76EE\u6807\u5DE5\u4F5C\u533A\uFF0C\u5E76\u628A\u4F1A\u8BDD cwd \u6539\u5230\u76EE\u6807\u8DEF\u5F84\u3002",
+    "settings.convert.deleteSource": "\u5220\u9664\u6E90\u5DE5\u4F5C\u533A\uFF08\u542B\u6E90\u6587\u4EF6\uFF09",
+    "settings.convert.deleteSourceHint": "\u9ED8\u8BA4\u4E0D\u52FE\u9009\uFF0C\u4FDD\u7559\u4E24\u4EFD\u3002\u52FE\u9009\u540E\u590D\u5236\u6210\u529F\u624D\u4F1A\u5220\u9664\u6E90\u6587\u4EF6\u548C\u6E90\u5DE5\u4F5C\u533A\u767B\u8BB0\uFF0C\u64CD\u4F5C\u4E0D\u53EF\u64A4\u9500\u3002",
+    "settings.convert.targetRequired": "\u8BF7\u586B\u5199\u76EE\u6807\u8DEF\u5F84",
+    "settings.convert.connectionRequired": "\u8BF7\u9009\u62E9 SSH \u8FDE\u63A5",
+    "settings.convert.deleteConfirm": "\u786E\u5B9A\u5220\u9664\u6E90\u5DE5\u4F5C\u533A\u201C{name}\u201D\u53CA\u5176\u6587\u4EF6\u5417\uFF1F\u590D\u5236\u6210\u529F\u540E\u4F1A\u4E0D\u53EF\u64A4\u9500\u5730\u5220\u9664\u6E90\u6587\u4EF6\u3002",
+    "settings.convert.working": "\u8F6C\u6362\u4E2D\u2026",
+    "settings.convert.done": "\u8F6C\u6362\u5B8C\u6210",
+    "settings.convert.sessionsCopied": "\u5DF2\u590D\u5236 {count} \u4E2A Session",
+    "settings.convert.sourceDeleted": "\u6E90\u5DF2\u5220\u9664",
+    "settings.convert.runLocal": "\u5F00\u59CB\u63D0\u53D6\u5230\u672C\u5730",
+    "settings.convert.runRemote": "\u5F00\u59CB\u8F6C\u6362\u5230\u8FDC\u7A0B"
   }
 };
 
@@ -353,7 +384,38 @@ var en_default = {
     "edit.pickFile": "Pick a file from the left",
     "edit.noWorkspace": "This session has no working directory",
     "edit.noGraph": "No commits yet",
-    "edit.branch": "Branch"
+    "edit.branch": "Branch",
+    "settings.convert.title": "Convert workspace",
+    "settings.convert.description": "Convert a workspace between local and remote. Local \u2192 remote can create Docker; remote \u2192 local only extracts files. Both copies are kept by default; source files are removed only when you explicitly check deletion.",
+    "settings.convert.source": "Source workspace",
+    "settings.convert.chooseSource": "Choose a workspace to convert",
+    "settings.convert.direction": "Direction",
+    "settings.convert.toLocal": "Remote \u2192 local (extract files only)",
+    "settings.convert.toRemote": "Local \u2192 remote",
+    "settings.convert.toLocalHint": "Copy remote files to local only; no Docker and no remote environment configuration.",
+    "settings.convert.toRemoteHint": "Copy local files to remote; optionally create a Docker dev container.",
+    "settings.convert.remotePath": "Remote target path",
+    "settings.convert.localPath": "Local target path",
+    "settings.convert.titlePlaceholder": "Defaults to the source workspace name",
+    "settings.convert.connection": "SSH connection",
+    "settings.convert.chooseConnection": "Choose a connection",
+    "settings.convert.image": "Docker image",
+    "settings.convert.docker": "Create a Docker dev container",
+    "settings.convert.filesOnlyTitle": "Remote \u2192 local extracts files only",
+    "settings.convert.filesOnly": "The conversion copies files to local and registers a local workspace; it creates no Docker container and keeps no remote container configuration.",
+    "settings.convert.copySessions": "Copy Chat Sessions",
+    "settings.convert.copySessionsHint": "Copy ordinary Session history from the source into the target and rewrite the Session cwd to the target path.",
+    "settings.convert.deleteSource": "Delete the source workspace (including files)",
+    "settings.convert.deleteSourceHint": "Off by default, keeping both copies. Source files and registration are deleted only after a successful copy; this cannot be undone.",
+    "settings.convert.targetRequired": "Enter a target path",
+    "settings.convert.connectionRequired": "Choose an SSH connection",
+    "settings.convert.deleteConfirm": 'Delete source workspace "{name}" and its files? After a successful copy the source files are removed permanently.',
+    "settings.convert.working": "Converting\u2026",
+    "settings.convert.done": "Conversion complete",
+    "settings.convert.sessionsCopied": "{count} Sessions copied",
+    "settings.convert.sourceDeleted": "source deleted",
+    "settings.convert.runLocal": "Extract to local",
+    "settings.convert.runRemote": "Convert to remote"
   }
 };
 
@@ -377,7 +439,7 @@ function installLocale(ctx) {
 }
 
 // src/client/SettingsSection.jsx
-var import_react4 = require("react");
+var import_react5 = require("react");
 
 // src/client/api.js
 var import_react2 = require("react");
@@ -477,7 +539,7 @@ function remoteTooltip(info, t) {
 var import_react3 = require("react");
 
 // src/client/styles.css
-var styles_default = '/* Remote workspaces \u2014 one small design layer over DSH theme tokens.\n   Spacing uses a 4px scale; cards and controls share the same rhythm. */\n\n.drw-dialog,\n.drw-settings,\n.drw-row-badge-host,\n.drw-session-chip-host {\n  --drw-space-1: 4px;\n  --drw-space-2: 8px;\n  --drw-space-3: 12px;\n  --drw-space-4: 16px;\n  --drw-space-5: 20px;\n  --drw-space-6: 24px;\n  --drw-radius-sm: 6px;\n  --drw-radius-md: 10px;\n  --drw-radius-lg: 14px;\n  font-size: 13px;\n  line-height: 1.45;\n  color: var(--dsw-alias-label-primary);\n}\n\n.drw-dialog {\n  width: min(780px, calc(100vw - 32px));\n  max-height: min(86vh, 900px);\n  padding: 0;\n  border: 1px solid var(--dsw-alias-border-l2);\n  border-radius: var(--drw-radius-lg);\n  background: var(--dsw-alias-bg-overlay, var(--dsw-alias-bg-layer-1));\n  color: var(--dsw-alias-label-primary);\n  box-shadow: 0 24px 64px rgba(0, 0, 0, .28);\n  overflow: hidden;\n}\n\n.drw-dialog::backdrop {\n  background: var(--dsw-alias-bg-mask-1, rgba(0, 0, 0, .42));\n  backdrop-filter: blur(2px);\n}\n\n.drw-dialog-shell {\n  display: flex;\n  flex-direction: column;\n  max-height: inherit;\n}\n\n.drw-dialog-head {\n  display: flex;\n  align-items: flex-start;\n  justify-content: space-between;\n  gap: var(--drw-space-4);\n  padding: var(--drw-space-5) var(--drw-space-6) var(--drw-space-3);\n}\n\n.drw-dialog-title {\n  margin: 0;\n  font-size: 16px;\n  font-weight: 650;\n  letter-spacing: .1px;\n}\n\n.drw-dialog-description {\n  margin: var(--drw-space-1) 0 0;\n  color: var(--dsw-alias-label-tertiary);\n  font-size: 12px;\n  line-height: 1.5;\n}\n\n.drw-dialog-body {\n  flex: 1 1 auto;\n  min-height: 0;\n  overflow: auto;\n  padding: var(--drw-space-2) var(--drw-space-6) var(--drw-space-5);\n  display: flex;\n  flex-direction: column;\n  gap: var(--drw-space-4);\n}\n\n.drw-dialog-foot {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: var(--drw-space-3);\n  padding: var(--drw-space-3) var(--drw-space-6);\n  border-top: 1px solid var(--dsw-alias-border-l1);\n  background: var(--dsw-alias-bg-layer-1);\n}\n\n.drw-tabs {\n  display: flex;\n  gap: var(--drw-space-2);\n  padding: 0 var(--drw-space-6);\n  border-bottom: 1px solid var(--dsw-alias-border-l1);\n}\n\n.drw-tab {\n  appearance: none;\n  border: 0;\n  border-bottom: 2px solid transparent;\n  background: transparent;\n  color: var(--dsw-alias-label-secondary);\n  padding: var(--drw-space-2) var(--drw-space-1) 10px;\n  margin-bottom: -1px;\n  font-size: 13px;\n  cursor: pointer;\n}\n\n.drw-tab:hover { color: var(--dsw-alias-label-primary); }\n.drw-tab[aria-selected="true"] {\n  color: var(--dsw-alias-label-primary);\n  border-bottom-color: var(--dsw-alias-brand-primary);\n  font-weight: 600;\n}\n\n/* Controls */\n.drw-btn {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: var(--drw-space-2);\n  min-height: 30px;\n  padding: 0 var(--drw-space-3);\n  border: 1px solid var(--dsw-alias-border-l2);\n  border-radius: var(--drw-radius-sm);\n  background: var(--dsw-alias-button-elevated-fill, var(--dsw-alias-bg-layer-2));\n  color: var(--dsw-alias-label-primary);\n  font: inherit;\n  font-size: 13px;\n  cursor: pointer;\n  white-space: nowrap;\n}\n\n.drw-btn:hover:not(:disabled) { background: var(--dsw-alias-interactive-bg-hover); }\n.drw-btn:disabled { opacity: .5; cursor: default; }\n.drw-btn-sm { min-height: 26px; padding: 0 var(--drw-space-2); font-size: 12px; }\n.drw-btn-primary { border-color: transparent; background: var(--dsw-alias-button-primary-fill, var(--dsw-alias-brand-primary)); color: var(--dsw-alias-label-on-color, #fff); font-weight: 600; }\n.drw-btn-primary:hover:not(:disabled) { background: var(--dsw-alias-button-primary-hover, var(--dsw-alias-brand-primary)); }\n.drw-btn-ghost { border-color: transparent; background: transparent; color: var(--dsw-alias-label-secondary); }\n.drw-btn-ghost:hover:not(:disabled) { color: var(--dsw-alias-label-primary); background: var(--dsw-alias-interactive-bg-hover); }\n.drw-btn-danger { color: var(--dsw-alias-state-error-primary); }\n.drw-btn-danger:hover:not(:disabled) { background: var(--dsw-alias-interactive-bg-hover-danger, var(--dsw-alias-interactive-bg-hover)); }\n\n.drw-icon-button {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: 28px;\n  height: 28px;\n  border: 0;\n  border-radius: var(--drw-radius-sm);\n  background: transparent;\n  color: var(--dsw-alias-label-secondary);\n  cursor: pointer;\n  font-size: 16px;\n}\n.drw-icon-button:hover { background: var(--dsw-alias-interactive-bg-hover); color: var(--dsw-alias-label-primary); }\n\n.drw-input {\n  width: 100%;\n  box-sizing: border-box;\n  min-height: 32px;\n  padding: 0 var(--drw-space-2);\n  border: 1px solid var(--dsw-alias-border-l2);\n  border-radius: var(--drw-radius-sm);\n  background: var(--dsw-alias-bg-layer-1);\n  color: var(--dsw-alias-label-primary);\n  font: inherit;\n  font-size: 13px;\n  outline: none;\n}\n\n.drw-input:focus {\n  border-color: var(--dsw-alias-border-selected, var(--dsw-alias-brand-primary));\n  box-shadow: 0 0 0 2px var(--dsw-alias-appearance-selected-fill, transparent);\n}\n\n.drw-select { padding-right: var(--drw-space-4); }\n\n.drw-field {\n  display: flex;\n  flex-direction: column;\n  gap: var(--drw-space-1);\n  min-width: 0;\n}\n\n.drw-field-label {\n  color: var(--dsw-alias-label-secondary);\n  font-size: 12px;\n  font-weight: 500;\n}\n\n.drw-field-hint { color: var(--dsw-alias-label-tertiary); font-size: 11px; line-height: 1.4; }\n.drw-field-error { color: var(--dsw-alias-state-error-primary); font-size: 11px; }\n\n.drw-check {\n  display: flex;\n  align-items: flex-start;\n  gap: var(--drw-space-2);\n  cursor: pointer;\n}\n\n.drw-check input { margin: 2px 0 0; }\n.drw-check-copy { display: flex; flex-direction: column; gap: 2px; }\n.drw-check-label { font-size: 13px; }\n\n/* Layout */\n.drw-stack { display: flex; flex-direction: column; gap: var(--drw-space-3); }\n.drw-row { display: flex; align-items: center; gap: var(--drw-space-2); min-width: 0; }\n.drw-row-between { justify-content: space-between; }\n.drw-grow { flex: 1 1 auto; min-width: 0; }\n.drw-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--drw-space-3); }\n.drw-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--drw-space-3); }\n\n.drw-section {\n  display: flex;\n  flex-direction: column;\n  gap: var(--drw-space-3);\n  padding: var(--drw-space-4);\n  border: 1px solid var(--dsw-alias-border-l1);\n  border-radius: var(--drw-radius-md);\n  background: var(--dsw-alias-bg-layer-1);\n}\n\n.drw-section-head {\n  display: flex;\n  align-items: flex-start;\n  justify-content: space-between;\n  gap: var(--drw-space-3);\n}\n\n.drw-section-copy { display: flex; flex-direction: column; gap: 2px; min-width: 0; }\n.drw-section-title { margin: 0; font-size: 14px; font-weight: 600; }\n.drw-section-description { margin: 0; color: var(--dsw-alias-label-tertiary); font-size: 12px; }\n.drw-section-actions { display: flex; align-items: center; gap: var(--drw-space-2); flex-shrink: 0; }\n\n.drw-callout {\n  display: flex;\n  flex-direction: column;\n  gap: var(--drw-space-1);\n  padding: var(--drw-space-2) var(--drw-space-3);\n  border: 1px solid var(--dsw-alias-border-l2);\n  border-radius: var(--drw-radius-sm);\n  background: var(--dsw-alias-bg-layer-2);\n  font-size: 12px;\n}\n.drw-callout-error { border-color: var(--dsw-alias-state-error-primary); color: var(--dsw-alias-state-error-primary); }\n.drw-callout-success { border-color: var(--dsw-alias-state-success-primary); color: var(--dsw-alias-state-success-primary); }\n.drw-callout-title { font-weight: 600; }\n.drw-callout-body { color: inherit; white-space: pre-wrap; word-break: break-word; }\n\n.drw-empty {\n  padding: var(--drw-space-5) var(--drw-space-3);\n  text-align: center;\n  color: var(--dsw-alias-label-tertiary);\n  font-size: 12px;\n  border: 1px dashed var(--dsw-alias-border-l2);\n  border-radius: var(--drw-radius-md);\n}\n\n.drw-list {\n  display: flex;\n  flex-direction: column;\n  border: 1px solid var(--dsw-alias-border-l1);\n  border-radius: var(--drw-radius-md);\n  overflow: hidden;\n  max-height: 280px;\n  overflow-y: auto;\n  background: var(--dsw-alias-bg-layer-1);\n}\n\n.drw-list-item {\n  display: flex;\n  align-items: center;\n  gap: var(--drw-space-2);\n  width: 100%;\n  box-sizing: border-box;\n  border: 0;\n  background: transparent;\n  color: var(--dsw-alias-label-primary);\n  text-align: left;\n  padding: 7px 10px;\n  font: inherit;\n  font-size: 13px;\n  cursor: pointer;\n}\n.drw-list-item:hover { background: var(--dsw-alias-interactive-bg-hover); }\n.drw-list-item + .drw-list-item { border-top: 1px solid var(--dsw-alias-border-l1); }\n.drw-list-item[data-hidden="true"] { color: var(--dsw-alias-label-tertiary); }\n.drw-list-icon { width: 16px; text-align: center; flex-shrink: 0; }\n\n.drw-crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; color: var(--dsw-alias-label-tertiary); font-size: 12px; }\n.drw-crumb { border: 0; background: transparent; color: var(--dsw-alias-label-secondary); cursor: pointer; padding: 1px 3px; border-radius: var(--drw-radius-sm); font-size: 12px; }\n.drw-crumb:hover { background: var(--dsw-alias-interactive-bg-hover); color: var(--dsw-alias-label-primary); }\n\n.drw-note { color: var(--dsw-alias-label-tertiary); font-size: 12px; line-height: 1.5; }\n.drw-mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; }\n.drw-code { display: inline-block; max-width: 100%; padding: 1px 5px; border: 1px solid var(--dsw-alias-border-l1); border-radius: 5px; background: var(--dsw-alias-bg-layer-2); color: var(--dsw-alias-label-secondary); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; word-break: break-all; }\n\n.drw-connection {\n  display: flex;\n  align-items: flex-start;\n  justify-content: space-between;\n  gap: var(--drw-space-3);\n  padding: var(--drw-space-3);\n  border: 1px solid var(--dsw-alias-border-l1);\n  border-radius: var(--drw-radius-md);\n  background: var(--dsw-alias-bg-layer-1);\n}\n.drw-connection + .drw-connection { margin-top: var(--drw-space-2); }\n.drw-connection-main { display: flex; flex-direction: column; gap: 3px; min-width: 0; }\n.drw-connection-title { font-weight: 600; }\n.drw-connection-meta { color: var(--dsw-alias-label-tertiary); font-size: 12px; word-break: break-all; }\n.drw-connection-actions { display: flex; align-items: center; gap: var(--drw-space-1); flex-shrink: 0; }\n.drw-connection-status { font-size: 12px; color: var(--dsw-alias-label-tertiary); margin-top: var(--drw-space-1); }\n.drw-connection-status[data-kind="success"] { color: var(--dsw-alias-state-success-primary); }\n.drw-connection-status[data-kind="error"] { color: var(--dsw-alias-state-error-primary); }\n\n.drw-workspace {\n  display: flex;\n  align-items: flex-start;\n  justify-content: space-between;\n  gap: var(--drw-space-3);\n  padding: var(--drw-space-3);\n  border: 1px solid var(--dsw-alias-border-l1);\n  border-radius: var(--drw-radius-md);\n  background: var(--dsw-alias-bg-layer-1);\n}\n.drw-workspace + .drw-workspace { margin-top: var(--drw-space-2); }\n.drw-workspace-main { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1 1 auto; }\n.drw-workspace-title { font-weight: 600; }\n.drw-workspace-meta { color: var(--dsw-alias-label-tertiary); font-size: 12px; word-break: break-all; }\n.drw-workspace-actions { display: flex; gap: var(--drw-space-1); flex-shrink: 0; }\n\n.drw-spinner-wrap { display: inline-flex; align-items: center; gap: var(--drw-space-2); color: var(--dsw-alias-label-tertiary); }\n.drw-spinner { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--dsw-alias-border-l3); border-top-color: var(--dsw-alias-brand-primary); animation: drw-spin .8s linear infinite; display: inline-block; }\n@keyframes drw-spin { to { transform: rotate(360deg); } }\n\n/* Settings page */\n.drw-settings {\n  display: flex;\n  flex-direction: column;\n  gap: var(--drw-space-5);\n  max-width: 820px;\n  padding: var(--drw-space-2) 0 var(--drw-space-6);\n}\n.drw-settings-head { display: flex; flex-direction: column; gap: var(--drw-space-1); }\n.drw-settings-title { margin: 0; font-size: 18px; font-weight: 650; }\n.drw-settings-description { margin: 0; color: var(--dsw-alias-label-tertiary); font-size: 12px; }\n\n.drw-divider { border: 0; border-top: 1px solid var(--dsw-alias-border-l1); margin: 0; }\n\n@media (max-width: 640px) {\n  .drw-grid-2, .drw-grid-3 { grid-template-columns: 1fr; }\n  .drw-dialog-head, .drw-dialog-body, .drw-dialog-foot, .drw-tabs { padding-left: var(--drw-space-4); padding-right: var(--drw-space-4); }\n}\n\n/* Remote Git branch switcher and right-sidebar editor. */\n.drw-branch-root { position: relative; display: flex; justify-content: flex-start; margin: 2px 0 0; }\n.drw-branch-pill { display: inline-flex; align-items: center; gap: 6px; max-width: min(360px, 70vw); height: 24px; padding: 0 9px; border: 0.5px solid var(--dsw-alias-border-l3); border-radius: 999px; background: var(--dsw-alias-bg-layer-1); color: var(--dsw-alias-label-secondary); font: inherit; font-size: 11px; cursor: pointer; }\n.drw-branch-pill:hover { background: var(--dsw-alias-interactive-bg-hover); color: var(--dsw-alias-label-primary); }\n.drw-branch-icon { color: var(--dsw-alias-label-tertiary); font-size: 13px; }\n.drw-branch-name { color: var(--dsw-alias-label-primary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }\n.drw-branch-meta { color: var(--dsw-alias-label-tertiary); white-space: nowrap; }\n.drw-branch-pop { position: absolute; z-index: 40; left: 0; bottom: calc(100% + 6px); width: min(380px, calc(100vw - 24px)); max-height: min(440px, 60vh); display: flex; flex-direction: column; padding: 8px; border: 0.5px solid var(--dsw-alias-border-l2); border-radius: var(--dsw-radius-lg); background: var(--dsw-alias-bg-layer-1); box-shadow: var(--dsw-elevation-prominent); }\n.drw-branch-pop-head { display: flex; gap: 6px; padding: 2px 2px 8px; }\n.drw-input { flex: 1; min-width: 0; height: 28px; padding: 0 8px; border: 0.5px solid var(--dsw-alias-border-l2); border-radius: var(--dsw-radius-sm); background: var(--dsw-alias-bg-layer-1); color: var(--dsw-alias-label-primary); font: inherit; font-size: 12px; }\n.drw-mini-btn { height: 28px; min-width: 28px; padding: 0 8px; border: 0.5px solid var(--dsw-alias-border-l2); border-radius: var(--dsw-radius-sm); background: var(--dsw-alias-bg-layer-1); color: var(--dsw-alias-label-secondary); font: inherit; font-size: 12px; cursor: pointer; }\n.drw-mini-btn:hover:not(:disabled) { background: var(--dsw-alias-interactive-bg-hover); color: var(--dsw-alias-label-primary); }\n.drw-mini-btn:disabled { opacity: .45; cursor: default; }\n.drw-branch-create { display: flex; gap: 6px; padding: 0 2px 8px; }\n.drw-branch-list { overflow-y: auto; min-height: 0; }\n.drw-branch-row { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; align-items: center; gap: 6px; width: 100%; padding: 5px 6px; border: 0; border-radius: var(--dsw-radius-sm); background: transparent; color: var(--dsw-alias-label-secondary); font: inherit; font-size: 12px; text-align: left; cursor: pointer; }\n.drw-branch-row:hover:not(:disabled) { background: var(--dsw-alias-interactive-bg-hover); color: var(--dsw-alias-label-primary); }\n.drw-branch-row.is-current { color: var(--dsw-alias-label-primary); }\n.drw-branch-row-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }\n.drw-branch-track { color: var(--dsw-alias-label-tertiary); font-size: 10px; }\n.drw-branch-mark { color: var(--dsw-alias-label-tertiary); text-align: center; }\n.drw-branch-pop-foot { display: flex; justify-content: space-between; gap: 8px; border-top: 0.5px solid var(--dsw-alias-border-l3); margin-top: 6px; padding: 7px 2px 1px; }\n.drw-link-btn { border: 0; background: transparent; color: var(--dsw-alias-label-secondary); font: inherit; font-size: 11px; cursor: pointer; padding: 2px 4px; }\n.drw-link-btn:hover { color: var(--dsw-alias-label-primary); text-decoration: underline; }\n.drw-empty-line { padding: 10px 6px; color: var(--dsw-alias-label-tertiary); font-size: 12px; }\n.drw-header-edit { width: 26px; height: 26px; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: var(--dsw-radius-sm); background: transparent; color: var(--dsw-alias-label-secondary); font-size: 15px; cursor: pointer; }\n.drw-header-edit:hover { background: var(--dsw-alias-interactive-bg-hover); color: var(--dsw-alias-label-primary); }\n\n.drw-edit-panel { display: flex; flex-direction: column; min-width: 0; min-height: 0; height: 100%; background: var(--dsw-alias-bg-layer-1); color: var(--dsw-alias-label-primary); font-size: 12px; }\n.drw-edit-toolbar { display: flex; align-items: center; gap: 4px; padding: 6px; border-bottom: 0.5px solid var(--dsw-alias-border-l3); }\n.drw-edit-tab { border: 0; border-radius: var(--dsw-radius-sm); background: transparent; color: var(--dsw-alias-label-tertiary); font: inherit; font-size: 12px; padding: 4px 7px; cursor: pointer; }\n.drw-edit-tab.is-active { background: var(--dsw-alias-interactive-bg-hover); color: var(--dsw-alias-label-primary); }\n.drw-edit-spacer { flex: 1; }\n.drw-edit-dirty { color: var(--dsw-alias-label-tertiary); font-size: 11px; margin-right: 4px; }\n.drw-edit-error { padding: 6px 10px; color: var(--dsw-alias-label-error); background: var(--dsw-alias-bg-error); font-size: 11px; white-space: pre-wrap; }\n.drw-edit-body { display: flex; min-height: 0; flex: 1; }\n.drw-file-tree { width: 180px; min-width: 120px; overflow: auto; border-right: 0.5px solid var(--dsw-alias-border-l3); padding: 4px; }\n.drw-file-tree-path { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--dsw-alias-label-tertiary); font-size: 10px; padding: 3px 5px 6px; }\n.drw-file-row { display: flex; gap: 5px; align-items: center; width: 100%; border: 0; border-radius: var(--dsw-radius-sm); padding: 4px 5px; background: transparent; color: var(--dsw-alias-label-secondary); font: inherit; font-size: 12px; text-align: left; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }\n.drw-file-row:hover { background: var(--dsw-alias-interactive-bg-hover); color: var(--dsw-alias-label-primary); }\n.drw-file-row.is-current { background: var(--dsw-alias-interactive-bg-hover); color: var(--dsw-alias-label-primary); }\n.drw-file-glyph { color: var(--dsw-alias-label-tertiary); width: 10px; flex: none; }\n.drw-editor-pane { display: flex; flex-direction: column; flex: 1; min-width: 0; min-height: 0; }\n.drw-editor-path { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 6px 8px; border-bottom: 0.5px solid var(--dsw-alias-border-l3); color: var(--dsw-alias-label-tertiary); font-size: 10px; }\n.drw-editor-text { flex: 1; min-height: 160px; width: 100%; resize: none; border: 0; outline: none; padding: 8px 10px; background: var(--dsw-alias-bg-layer-1); color: var(--dsw-alias-label-primary); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; line-height: 1.55; tab-size: 2; }\n.drw-edit-empty { padding: 24px 12px; color: var(--dsw-alias-label-tertiary); font-size: 12px; text-align: center; }\n.drw-graph-view { display: flex; flex: 1; min-height: 0; }\n.drw-graph-side { width: 180px; min-width: 120px; overflow: auto; border-right: 0.5px solid var(--dsw-alias-border-l3); padding: 6px; }\n.drw-graph-title { color: var(--dsw-alias-label-tertiary); font-size: 10px; padding: 2px 4px 8px; }\n.drw-graph-branch { display: flex; gap: 5px; align-items: center; padding: 4px 5px; border-radius: var(--dsw-radius-sm); color: var(--dsw-alias-label-secondary); font-size: 11px; overflow: hidden; }\n.drw-graph-branch.is-current { color: var(--dsw-alias-label-primary); background: var(--dsw-alias-interactive-bg-hover); }\n.drw-graph-branch span:nth-child(2) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }\n.drw-graph-track { margin-left: auto; color: var(--dsw-alias-label-tertiary); font-size: 9px; }\n.drw-graph-log { flex: 1; min-width: 0; margin: 0; overflow: auto; padding: 8px 10px; color: var(--dsw-alias-label-secondary); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; line-height: 1.6; white-space: pre; }\n';
+var styles_default = '/* Remote workspaces \u2014 one small design layer over DSH theme tokens.\n   Spacing uses a 4px scale; cards and controls share the same rhythm. */\n\n.drw-dialog,\n.drw-settings,\n.drw-row-badge-host,\n.drw-session-chip-host {\n  --drw-space-1: 4px;\n  --drw-space-2: 8px;\n  --drw-space-3: 12px;\n  --drw-space-4: 16px;\n  --drw-space-5: 20px;\n  --drw-space-6: 24px;\n  --drw-radius-sm: 6px;\n  --drw-radius-md: 10px;\n  --drw-radius-lg: 14px;\n  font-size: 13px;\n  line-height: 1.45;\n  color: var(--dsw-alias-label-primary);\n}\n\n.drw-dialog {\n  width: min(780px, calc(100vw - 32px));\n  max-height: min(86vh, 900px);\n  padding: 0;\n  border: 1px solid var(--dsw-alias-border-l2);\n  border-radius: var(--drw-radius-lg);\n  background: var(--dsw-alias-bg-overlay, var(--dsw-alias-bg-layer-1));\n  color: var(--dsw-alias-label-primary);\n  box-shadow: 0 24px 64px rgba(0, 0, 0, .28);\n  overflow: hidden;\n}\n\n.drw-dialog::backdrop {\n  background: var(--dsw-alias-bg-mask-1, rgba(0, 0, 0, .42));\n  backdrop-filter: blur(2px);\n}\n\n.drw-dialog-shell {\n  display: flex;\n  flex-direction: column;\n  max-height: inherit;\n}\n\n.drw-dialog-head {\n  display: flex;\n  align-items: flex-start;\n  justify-content: space-between;\n  gap: var(--drw-space-4);\n  padding: var(--drw-space-5) var(--drw-space-6) var(--drw-space-3);\n}\n\n.drw-dialog-title {\n  margin: 0;\n  font-size: 16px;\n  font-weight: 650;\n  letter-spacing: .1px;\n}\n\n.drw-dialog-description {\n  margin: var(--drw-space-1) 0 0;\n  color: var(--dsw-alias-label-tertiary);\n  font-size: 12px;\n  line-height: 1.5;\n}\n\n.drw-dialog-body {\n  flex: 1 1 auto;\n  min-height: 0;\n  overflow: auto;\n  padding: var(--drw-space-2) var(--drw-space-6) var(--drw-space-5);\n  display: flex;\n  flex-direction: column;\n  gap: var(--drw-space-4);\n}\n\n.drw-dialog-foot {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: var(--drw-space-3);\n  padding: var(--drw-space-3) var(--drw-space-6);\n  border-top: 1px solid var(--dsw-alias-border-l1);\n  background: var(--dsw-alias-bg-layer-1);\n}\n\n.drw-tabs {\n  display: flex;\n  gap: var(--drw-space-2);\n  padding: 0 var(--drw-space-6);\n  border-bottom: 1px solid var(--dsw-alias-border-l1);\n}\n\n.drw-tab {\n  appearance: none;\n  border: 0;\n  border-bottom: 2px solid transparent;\n  background: transparent;\n  color: var(--dsw-alias-label-secondary);\n  padding: var(--drw-space-2) var(--drw-space-1) 10px;\n  margin-bottom: -1px;\n  font-size: 13px;\n  cursor: pointer;\n}\n\n.drw-tab:hover { color: var(--dsw-alias-label-primary); }\n.drw-tab[aria-selected="true"] {\n  color: var(--dsw-alias-label-primary);\n  border-bottom-color: var(--dsw-alias-brand-primary);\n  font-weight: 600;\n}\n\n/* Controls */\n.drw-btn {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: var(--drw-space-2);\n  min-height: 30px;\n  padding: 0 var(--drw-space-3);\n  border: 1px solid var(--dsw-alias-border-l2);\n  border-radius: var(--drw-radius-sm);\n  background: var(--dsw-alias-button-elevated-fill, var(--dsw-alias-bg-layer-2));\n  color: var(--dsw-alias-label-primary);\n  font: inherit;\n  font-size: 13px;\n  cursor: pointer;\n  white-space: nowrap;\n}\n\n.drw-btn:hover:not(:disabled) { background: var(--dsw-alias-interactive-bg-hover); }\n.drw-btn:disabled { opacity: .5; cursor: default; }\n.drw-btn-sm { min-height: 26px; padding: 0 var(--drw-space-2); font-size: 12px; }\n.drw-btn-primary { border-color: transparent; background: var(--dsw-alias-button-primary-fill, var(--dsw-alias-brand-primary)); color: var(--dsw-alias-label-on-color, #fff); font-weight: 600; }\n.drw-btn-primary:hover:not(:disabled) { background: var(--dsw-alias-button-primary-hover, var(--dsw-alias-brand-primary)); }\n.drw-btn-ghost { border-color: transparent; background: transparent; color: var(--dsw-alias-label-secondary); }\n.drw-btn-ghost:hover:not(:disabled) { color: var(--dsw-alias-label-primary); background: var(--dsw-alias-interactive-bg-hover); }\n.drw-btn-danger { color: var(--dsw-alias-state-error-primary); }\n.drw-btn-danger:hover:not(:disabled) { background: var(--dsw-alias-interactive-bg-hover-danger, var(--dsw-alias-interactive-bg-hover)); }\n\n.drw-icon-button {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: 28px;\n  height: 28px;\n  border: 0;\n  border-radius: var(--drw-radius-sm);\n  background: transparent;\n  color: var(--dsw-alias-label-secondary);\n  cursor: pointer;\n  font-size: 16px;\n}\n.drw-icon-button:hover { background: var(--dsw-alias-interactive-bg-hover); color: var(--dsw-alias-label-primary); }\n\n.drw-input {\n  width: 100%;\n  box-sizing: border-box;\n  min-height: 32px;\n  padding: 0 var(--drw-space-2);\n  border: 1px solid var(--dsw-alias-border-l2);\n  border-radius: var(--drw-radius-sm);\n  background: var(--dsw-alias-bg-layer-1);\n  color: var(--dsw-alias-label-primary);\n  font: inherit;\n  font-size: 13px;\n  outline: none;\n}\n\n.drw-input:focus {\n  border-color: var(--dsw-alias-border-selected, var(--dsw-alias-brand-primary));\n  box-shadow: 0 0 0 2px var(--dsw-alias-appearance-selected-fill, transparent);\n}\n\n.drw-select { padding-right: var(--drw-space-4); }\n\n.drw-field {\n  display: flex;\n  flex-direction: column;\n  gap: var(--drw-space-1);\n  min-width: 0;\n}\n\n.drw-field-label {\n  color: var(--dsw-alias-label-secondary);\n  font-size: 12px;\n  font-weight: 500;\n}\n\n.drw-field-hint { color: var(--dsw-alias-label-tertiary); font-size: 11px; line-height: 1.4; }\n.drw-field-error { color: var(--dsw-alias-state-error-primary); font-size: 11px; }\n\n.drw-check {\n  display: flex;\n  align-items: flex-start;\n  gap: var(--drw-space-2);\n  cursor: pointer;\n}\n\n.drw-check input { margin: 2px 0 0; }\n.drw-check-copy { display: flex; flex-direction: column; gap: 2px; }\n.drw-check-label { font-size: 13px; }\n\n/* Layout */\n.drw-stack { display: flex; flex-direction: column; gap: var(--drw-space-3); }\n.drw-row { display: flex; align-items: center; gap: var(--drw-space-2); min-width: 0; }\n.drw-row-between { justify-content: space-between; }\n.drw-grow { flex: 1 1 auto; min-width: 0; }\n.drw-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--drw-space-3); }\n.drw-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--drw-space-3); }\n\n.drw-section {\n  display: flex;\n  flex-direction: column;\n  gap: var(--drw-space-3);\n  padding: var(--drw-space-4);\n  border: 1px solid var(--dsw-alias-border-l1);\n  border-radius: var(--drw-radius-md);\n  background: var(--dsw-alias-bg-layer-1);\n}\n\n.drw-section-head {\n  display: flex;\n  align-items: flex-start;\n  justify-content: space-between;\n  gap: var(--drw-space-3);\n}\n\n.drw-section-copy { display: flex; flex-direction: column; gap: 2px; min-width: 0; }\n.drw-section-title { margin: 0; font-size: 14px; font-weight: 600; }\n.drw-section-description { margin: 0; color: var(--dsw-alias-label-tertiary); font-size: 12px; }\n.drw-section-actions { display: flex; align-items: center; gap: var(--drw-space-2); flex-shrink: 0; }\n\n.drw-callout {\n  display: flex;\n  flex-direction: column;\n  gap: var(--drw-space-1);\n  padding: var(--drw-space-2) var(--drw-space-3);\n  border: 1px solid var(--dsw-alias-border-l2);\n  border-radius: var(--drw-radius-sm);\n  background: var(--dsw-alias-bg-layer-2);\n  font-size: 12px;\n}\n.drw-callout-error { border-color: var(--dsw-alias-state-error-primary); color: var(--dsw-alias-state-error-primary); }\n.drw-callout-success { border-color: var(--dsw-alias-state-success-primary); color: var(--dsw-alias-state-success-primary); }\n.drw-callout-title { font-weight: 600; }\n.drw-callout-body { color: inherit; white-space: pre-wrap; word-break: break-word; }\n\n.drw-empty {\n  padding: var(--drw-space-5) var(--drw-space-3);\n  text-align: center;\n  color: var(--dsw-alias-label-tertiary);\n  font-size: 12px;\n  border: 1px dashed var(--dsw-alias-border-l2);\n  border-radius: var(--drw-radius-md);\n}\n\n.drw-list {\n  display: flex;\n  flex-direction: column;\n  border: 1px solid var(--dsw-alias-border-l1);\n  border-radius: var(--drw-radius-md);\n  overflow: hidden;\n  max-height: 280px;\n  overflow-y: auto;\n  background: var(--dsw-alias-bg-layer-1);\n}\n\n.drw-list-item {\n  display: flex;\n  align-items: center;\n  gap: var(--drw-space-2);\n  width: 100%;\n  box-sizing: border-box;\n  border: 0;\n  background: transparent;\n  color: var(--dsw-alias-label-primary);\n  text-align: left;\n  padding: 7px 10px;\n  font: inherit;\n  font-size: 13px;\n  cursor: pointer;\n}\n.drw-list-item:hover { background: var(--dsw-alias-interactive-bg-hover); }\n.drw-list-item + .drw-list-item { border-top: 1px solid var(--dsw-alias-border-l1); }\n.drw-list-item[data-hidden="true"] { color: var(--dsw-alias-label-tertiary); }\n.drw-list-icon { width: 16px; text-align: center; flex-shrink: 0; }\n\n.drw-crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; color: var(--dsw-alias-label-tertiary); font-size: 12px; }\n.drw-crumb { border: 0; background: transparent; color: var(--dsw-alias-label-secondary); cursor: pointer; padding: 1px 3px; border-radius: var(--drw-radius-sm); font-size: 12px; }\n.drw-crumb:hover { background: var(--dsw-alias-interactive-bg-hover); color: var(--dsw-alias-label-primary); }\n\n.drw-note { color: var(--dsw-alias-label-tertiary); font-size: 12px; line-height: 1.5; }\n.drw-mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; }\n.drw-code { display: inline-block; max-width: 100%; padding: 1px 5px; border: 1px solid var(--dsw-alias-border-l1); border-radius: 5px; background: var(--dsw-alias-bg-layer-2); color: var(--dsw-alias-label-secondary); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; word-break: break-all; }\n\n.drw-connection {\n  display: flex;\n  align-items: flex-start;\n  justify-content: space-between;\n  gap: var(--drw-space-3);\n  padding: var(--drw-space-3);\n  border: 1px solid var(--dsw-alias-border-l1);\n  border-radius: var(--drw-radius-md);\n  background: var(--dsw-alias-bg-layer-1);\n}\n.drw-connection + .drw-connection { margin-top: var(--drw-space-2); }\n.drw-connection-main { display: flex; flex-direction: column; gap: 3px; min-width: 0; }\n.drw-connection-title { font-weight: 600; }\n.drw-connection-meta { color: var(--dsw-alias-label-tertiary); font-size: 12px; word-break: break-all; }\n.drw-connection-actions { display: flex; align-items: center; gap: var(--drw-space-1); flex-shrink: 0; }\n.drw-connection-status { font-size: 12px; color: var(--dsw-alias-label-tertiary); margin-top: var(--drw-space-1); }\n.drw-connection-status[data-kind="success"] { color: var(--dsw-alias-state-success-primary); }\n.drw-connection-status[data-kind="error"] { color: var(--dsw-alias-state-error-primary); }\n\n.drw-workspace {\n  display: flex;\n  align-items: flex-start;\n  justify-content: space-between;\n  gap: var(--drw-space-3);\n  padding: var(--drw-space-3);\n  border: 1px solid var(--dsw-alias-border-l1);\n  border-radius: var(--drw-radius-md);\n  background: var(--dsw-alias-bg-layer-1);\n}\n.drw-workspace + .drw-workspace { margin-top: var(--drw-space-2); }\n.drw-workspace-main { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1 1 auto; }\n.drw-workspace-title { font-weight: 600; }\n.drw-workspace-meta { color: var(--dsw-alias-label-tertiary); font-size: 12px; word-break: break-all; }\n.drw-workspace-actions { display: flex; gap: var(--drw-space-1); flex-shrink: 0; }\n\n.drw-spinner-wrap { display: inline-flex; align-items: center; gap: var(--drw-space-2); color: var(--dsw-alias-label-tertiary); }\n.drw-spinner { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--dsw-alias-border-l3); border-top-color: var(--dsw-alias-brand-primary); animation: drw-spin .8s linear infinite; display: inline-block; }\n@keyframes drw-spin { to { transform: rotate(360deg); } }\n\n/* Settings page */\n.drw-settings {\n  display: flex;\n  flex-direction: column;\n  gap: var(--drw-space-5);\n  max-width: 820px;\n  padding: var(--drw-space-2) 0 var(--drw-space-6);\n}\n.drw-settings-head { display: flex; flex-direction: column; gap: var(--drw-space-1); }\n.drw-settings-title { margin: 0; font-size: 18px; font-weight: 650; }\n.drw-settings-description { margin: 0; color: var(--dsw-alias-label-tertiary); font-size: 12px; }\n\n.drw-divider { border: 0; border-top: 1px solid var(--dsw-alias-border-l1); margin: 0; }\n\n@media (max-width: 640px) {\n  .drw-grid-2, .drw-grid-3 { grid-template-columns: 1fr; }\n  .drw-dialog-head, .drw-dialog-body, .drw-dialog-foot, .drw-tabs { padding-left: var(--drw-space-4); padding-right: var(--drw-space-4); }\n}\n\n/* Remote Git branch switcher and right-sidebar editor. */\n.drw-branch-root { position: relative; display: flex; justify-content: flex-start; margin: 2px 0 0; }\n.drw-branch-pill { display: inline-flex; align-items: center; gap: 6px; max-width: min(360px, 70vw); height: 24px; padding: 0 9px; border: 0.5px solid var(--dsw-alias-border-l3); border-radius: 999px; background: var(--dsw-alias-bg-layer-1); color: var(--dsw-alias-label-secondary); font: inherit; font-size: 11px; cursor: pointer; }\n.drw-branch-pill:hover { background: var(--dsw-alias-interactive-bg-hover); color: var(--dsw-alias-label-primary); }\n.drw-branch-icon { color: var(--dsw-alias-label-tertiary); font-size: 13px; }\n.drw-branch-name { color: var(--dsw-alias-label-primary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }\n.drw-branch-meta { color: var(--dsw-alias-label-tertiary); white-space: nowrap; }\n.drw-branch-pop { position: absolute; z-index: 40; left: 0; bottom: calc(100% + 6px); width: min(380px, calc(100vw - 24px)); max-height: min(440px, 60vh); display: flex; flex-direction: column; padding: 8px; border: 0.5px solid var(--dsw-alias-border-l2); border-radius: var(--dsw-radius-lg); background: var(--dsw-alias-bg-layer-1); box-shadow: var(--dsw-elevation-prominent); }\n.drw-branch-pop-head { display: flex; gap: 6px; padding: 2px 2px 8px; }\n.drw-input { flex: 1; min-width: 0; height: 28px; padding: 0 8px; border: 0.5px solid var(--dsw-alias-border-l2); border-radius: var(--dsw-radius-sm); background: var(--dsw-alias-bg-layer-1); color: var(--dsw-alias-label-primary); font: inherit; font-size: 12px; }\n.drw-mini-btn { height: 28px; min-width: 28px; padding: 0 8px; border: 0.5px solid var(--dsw-alias-border-l2); border-radius: var(--dsw-radius-sm); background: var(--dsw-alias-bg-layer-1); color: var(--dsw-alias-label-secondary); font: inherit; font-size: 12px; cursor: pointer; }\n.drw-mini-btn:hover:not(:disabled) { background: var(--dsw-alias-interactive-bg-hover); color: var(--dsw-alias-label-primary); }\n.drw-mini-btn:disabled { opacity: .45; cursor: default; }\n.drw-branch-create { display: flex; gap: 6px; padding: 0 2px 8px; }\n.drw-branch-list { overflow-y: auto; min-height: 0; }\n.drw-branch-row { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; align-items: center; gap: 6px; width: 100%; padding: 5px 6px; border: 0; border-radius: var(--dsw-radius-sm); background: transparent; color: var(--dsw-alias-label-secondary); font: inherit; font-size: 12px; text-align: left; cursor: pointer; }\n.drw-branch-row:hover:not(:disabled) { background: var(--dsw-alias-interactive-bg-hover); color: var(--dsw-alias-label-primary); }\n.drw-branch-row.is-current { color: var(--dsw-alias-label-primary); }\n.drw-branch-row-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }\n.drw-branch-track { color: var(--dsw-alias-label-tertiary); font-size: 10px; }\n.drw-branch-mark { color: var(--dsw-alias-label-tertiary); text-align: center; }\n.drw-branch-pop-foot { display: flex; justify-content: space-between; gap: 8px; border-top: 0.5px solid var(--dsw-alias-border-l3); margin-top: 6px; padding: 7px 2px 1px; }\n.drw-link-btn { border: 0; background: transparent; color: var(--dsw-alias-label-secondary); font: inherit; font-size: 11px; cursor: pointer; padding: 2px 4px; }\n.drw-link-btn:hover { color: var(--dsw-alias-label-primary); text-decoration: underline; }\n.drw-empty-line { padding: 10px 6px; color: var(--dsw-alias-label-tertiary); font-size: 12px; }\n.drw-header-edit { width: 26px; height: 26px; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: var(--dsw-radius-sm); background: transparent; color: var(--dsw-alias-label-secondary); font-size: 15px; cursor: pointer; }\n.drw-header-edit:hover { background: var(--dsw-alias-interactive-bg-hover); color: var(--dsw-alias-label-primary); }\n\n.drw-edit-panel { display: flex; flex-direction: column; min-width: 0; min-height: 0; height: 100%; background: var(--dsw-alias-bg-layer-1); color: var(--dsw-alias-label-primary); font-size: 12px; }\n.drw-edit-toolbar { display: flex; align-items: center; gap: 4px; padding: 6px; border-bottom: 0.5px solid var(--dsw-alias-border-l3); }\n.drw-edit-tab { border: 0; border-radius: var(--dsw-radius-sm); background: transparent; color: var(--dsw-alias-label-tertiary); font: inherit; font-size: 12px; padding: 4px 7px; cursor: pointer; }\n.drw-edit-tab.is-active { background: var(--dsw-alias-interactive-bg-hover); color: var(--dsw-alias-label-primary); }\n.drw-edit-spacer { flex: 1; }\n.drw-edit-dirty { color: var(--dsw-alias-label-tertiary); font-size: 11px; margin-right: 4px; }\n.drw-edit-error { padding: 6px 10px; color: var(--dsw-alias-label-error); background: var(--dsw-alias-bg-error); font-size: 11px; white-space: pre-wrap; }\n.drw-edit-body { display: flex; min-height: 0; flex: 1; }\n.drw-file-tree { width: 180px; min-width: 120px; overflow: auto; border-right: 0.5px solid var(--dsw-alias-border-l3); padding: 4px; }\n.drw-file-tree-path { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--dsw-alias-label-tertiary); font-size: 10px; padding: 3px 5px 6px; }\n.drw-file-row { display: flex; gap: 5px; align-items: center; width: 100%; border: 0; border-radius: var(--dsw-radius-sm); padding: 4px 5px; background: transparent; color: var(--dsw-alias-label-secondary); font: inherit; font-size: 12px; text-align: left; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }\n.drw-file-row:hover { background: var(--dsw-alias-interactive-bg-hover); color: var(--dsw-alias-label-primary); }\n.drw-file-row.is-current { background: var(--dsw-alias-interactive-bg-hover); color: var(--dsw-alias-label-primary); }\n.drw-file-glyph { color: var(--dsw-alias-label-tertiary); width: 10px; flex: none; }\n.drw-editor-pane { display: flex; flex-direction: column; flex: 1; min-width: 0; min-height: 0; }\n.drw-editor-path { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 6px 8px; border-bottom: 0.5px solid var(--dsw-alias-border-l3); color: var(--dsw-alias-label-tertiary); font-size: 10px; }\n.drw-editor-text { flex: 1; min-height: 160px; width: 100%; resize: none; border: 0; outline: none; padding: 8px 10px; background: var(--dsw-alias-bg-layer-1); color: var(--dsw-alias-label-primary); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; line-height: 1.55; tab-size: 2; }\n.drw-edit-empty { padding: 24px 12px; color: var(--dsw-alias-label-tertiary); font-size: 12px; text-align: center; }\n.drw-graph-view { display: flex; flex: 1; min-height: 0; }\n.drw-graph-side { width: 180px; min-width: 120px; overflow: auto; border-right: 0.5px solid var(--dsw-alias-border-l3); padding: 6px; }\n.drw-graph-title { color: var(--dsw-alias-label-tertiary); font-size: 10px; padding: 2px 4px 8px; }\n.drw-graph-branch { display: flex; gap: 5px; align-items: center; padding: 4px 5px; border-radius: var(--dsw-radius-sm); color: var(--dsw-alias-label-secondary); font-size: 11px; overflow: hidden; }\n.drw-graph-branch.is-current { color: var(--dsw-alias-label-primary); background: var(--dsw-alias-interactive-bg-hover); }\n.drw-graph-branch span:nth-child(2) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }\n.drw-graph-track { margin-left: auto; color: var(--dsw-alias-label-tertiary); font-size: 9px; }\n.drw-graph-log { flex: 1; min-width: 0; margin: 0; overflow: auto; padding: 8px 10px; color: var(--dsw-alias-label-secondary); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; line-height: 1.6; white-space: pre; }\n.drw-convert-direction { display: flex; align-items: center; min-height: 30px; padding: 0 2px; color: var(--dsw-alias-label-primary); font-size: 12px; }\n';
 
 // src/client/ui.jsx
 function Styles() {
@@ -647,6 +709,152 @@ function Modal({ open, title, description, closeLabel = "Close", onClose, childr
   );
 }
 
+// src/client/ConversionPanel.jsx
+var import_react4 = require("react");
+function ConversionPanel({ descriptors, t }) {
+  const [options, setOptions] = (0, import_react4.useState)([]);
+  const [sourceId, setSourceId] = (0, import_react4.useState)("");
+  const [targetPath, setTargetPath] = (0, import_react4.useState)("");
+  const [connectionId, setConnectionId] = (0, import_react4.useState)(descriptors.connections?.[0]?.id ?? "");
+  const [docker, setDocker] = (0, import_react4.useState)(false);
+  const [image, setImage] = (0, import_react4.useState)(descriptors.images?.[0]?.image ?? "python:3.14-bookworm");
+  const [title, setTitle] = (0, import_react4.useState)("");
+  const [copySessions, setCopySessions] = (0, import_react4.useState)(true);
+  const [deleteSource, setDeleteSource] = (0, import_react4.useState)(false);
+  const [busy, setBusy] = (0, import_react4.useState)(false);
+  const [error, setError] = (0, import_react4.useState)("");
+  const [result, setResult] = (0, import_react4.useState)(null);
+  const source = options.find((option) => option.workspaceId === sourceId);
+  const mode = source?.remote ? "to-local" : "to-remote";
+  const load = (0, import_react4.useCallback)(async () => {
+    try {
+      setOptions(await rpc("workspace.options"));
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : String(cause));
+    }
+  }, []);
+  (0, import_react4.useEffect)(() => {
+    void load();
+  }, [load]);
+  (0, import_react4.useEffect)(() => {
+    if (sourceId === "" && options.length > 0) setSourceId(options[0].workspaceId);
+  }, [options, sourceId]);
+  const convert = async () => {
+    if (busy || source === void 0) return;
+    if (targetPath.trim() === "") {
+      setError(t("settings.convert.targetRequired"));
+      return;
+    }
+    if (mode === "to-remote" && connectionId === "") {
+      setError(t("settings.convert.connectionRequired"));
+      return;
+    }
+    if (deleteSource && !window.confirm(t("settings.convert.deleteConfirm", { name: source.title }))) return;
+    setBusy(true);
+    setError("");
+    setResult(null);
+    try {
+      const value = await rpc("workspace.convert", {
+        sourceWorkspaceId: source.workspaceId,
+        mode,
+        targetPath: targetPath.trim(),
+        connectionId: mode === "to-remote" ? connectionId : void 0,
+        docker: mode === "to-remote" && docker ? { enabled: true, image, installTools: true } : void 0,
+        title: title.trim() || void 0,
+        copySessions,
+        deleteSource,
+        deleteSourceFiles: deleteSource
+      });
+      setResult(value);
+      setTitle("");
+      invalidateDescriptors();
+      await load();
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : String(cause));
+    } finally {
+      setBusy(false);
+    }
+  };
+  return h(
+    Section,
+    {
+      title: t("settings.convert.title"),
+      description: t("settings.convert.description")
+    },
+    h(
+      "div",
+      { className: "drw-grid-2" },
+      h(
+        Field,
+        { label: t("settings.convert.source") },
+        h(
+          Select,
+          { value: sourceId, onChange: (event) => {
+            setSourceId(event.target.value);
+            setTargetPath("");
+            setResult(null);
+          } },
+          h("option", { value: "" }, t("settings.convert.chooseSource")),
+          options.map((option) => h(
+            "option",
+            { key: option.workspaceId, value: option.workspaceId },
+            `${option.title} \xB7 ${option.remote ? "Remote" : "Local"} \xB7 ${option.path}`
+          ))
+        )
+      ),
+      h(
+        Field,
+        { label: t("settings.convert.direction"), hint: mode === "to-local" ? t("settings.convert.toLocalHint") : t("settings.convert.toRemoteHint") },
+        h("div", { className: "drw-convert-direction" }, mode === "to-local" ? t("settings.convert.toLocal") : t("settings.convert.toRemote"))
+      ),
+      h(
+        Field,
+        { label: mode === "to-remote" ? t("settings.convert.remotePath") : t("settings.convert.localPath") },
+        h(Input, { value: targetPath, placeholder: mode === "to-remote" ? "/home/user/project" : "/home/user/project", onChange: (event) => setTargetPath(event.target.value) })
+      ),
+      h(
+        Field,
+        { label: t("settings.convert.title") },
+        h(Input, { value: title, placeholder: source?.title ?? t("settings.convert.titlePlaceholder"), onChange: (event) => setTitle(event.target.value) })
+      ),
+      mode === "to-remote" ? h(
+        Field,
+        { label: t("settings.convert.connection") },
+        h(
+          Select,
+          { value: connectionId, onChange: (event) => setConnectionId(event.target.value) },
+          h("option", { value: "" }, t("settings.convert.chooseConnection")),
+          (descriptors.connections ?? []).map((connection) => h("option", { key: connection.id, value: connection.id }, `${connection.name} \xB7 ${connection.user}@${connection.host}`))
+        )
+      ) : h("div"),
+      mode === "to-remote" ? h(
+        Field,
+        { label: t("settings.convert.image") },
+        h(Input, { value: image, onChange: (event) => setImage(event.target.value) })
+      ) : h("div")
+    ),
+    mode === "to-remote" ? h(Checkbox, { label: t("settings.convert.docker"), checked: docker, onChange: (event) => setDocker(event.target.checked) }) : h(Callout, { tone: "info", title: t("settings.convert.filesOnlyTitle") }, t("settings.convert.filesOnly")),
+    h(Checkbox, { label: t("settings.convert.copySessions"), hint: t("settings.convert.copySessionsHint"), checked: copySessions, onChange: (event) => setCopySessions(event.target.checked) }),
+    h(Checkbox, { label: t("settings.convert.deleteSource"), hint: t("settings.convert.deleteSourceHint"), checked: deleteSource, onChange: (event) => setDeleteSource(event.target.checked) }),
+    error ? h(Callout, { tone: "error" }, error) : null,
+    result ? h(
+      Callout,
+      { tone: "success", title: t("settings.convert.done") },
+      `${result.targetPath} \xB7 ${t("settings.convert.sessionsCopied", { count: result.sessionsCopied })}${result.sourceDeleted ? ` \xB7 ${t("settings.convert.sourceDeleted")}` : ""}`
+    ) : null,
+    h(
+      "div",
+      { className: "drw-row", style: { justifyContent: "flex-end" } },
+      busy ? h(Spinner, { label: t("settings.convert.working") }) : null,
+      h(
+        Button,
+        { variant: "primary", busy, disabled: source === void 0, onClick: () => void convert() },
+        mode === "to-local" ? t("settings.convert.runLocal") : t("settings.convert.runRemote")
+      )
+    )
+  );
+}
+
 // src/client/SettingsSection.jsx
 function ConnectionForm({ editor, setEditor, busy, onSave, onCancel, t }) {
   return h(
@@ -778,24 +986,24 @@ function SettingsSection({ api, t }) {
   const connections = descriptors.connections ?? [];
   const workspaces = descriptors.workspaces ?? [];
   const gitProviders = descriptors.gitProviders ?? [];
-  const [editor, setEditor] = (0, import_react4.useState)(null);
-  const [busy, setBusy] = (0, import_react4.useState)(false);
-  const [testingId, setTestingId] = (0, import_react4.useState)("");
-  const [feedback, setFeedback] = (0, import_react4.useState)({});
-  const [notice, setNotice] = (0, import_react4.useState)(null);
-  const [confirm, setConfirm] = (0, import_react4.useState)(null);
-  const [providerEditor, setProviderEditor] = (0, import_react4.useState)(null);
-  const [error, setError] = (0, import_react4.useState)("");
-  const reload = (0, import_react4.useCallback)(async () => {
+  const [editor, setEditor] = (0, import_react5.useState)(null);
+  const [busy, setBusy] = (0, import_react5.useState)(false);
+  const [testingId, setTestingId] = (0, import_react5.useState)("");
+  const [feedback, setFeedback] = (0, import_react5.useState)({});
+  const [notice, setNotice] = (0, import_react5.useState)(null);
+  const [confirm, setConfirm] = (0, import_react5.useState)(null);
+  const [providerEditor, setProviderEditor] = (0, import_react5.useState)(null);
+  const [error, setError] = (0, import_react5.useState)("");
+  const reload = (0, import_react5.useCallback)(async () => {
     invalidateDescriptors();
   }, []);
-  const showError = (0, import_react4.useCallback)((cause) => {
+  const showError = (0, import_react5.useCallback)((cause) => {
     setError(cause instanceof Error ? cause.message : String(cause));
   }, []);
-  (0, import_react4.useEffect)(() => {
+  (0, import_react5.useEffect)(() => {
     invalidateDescriptors();
   }, []);
-  const test = (0, import_react4.useCallback)(async (connection) => {
+  const test = (0, import_react5.useCallback)(async (connection) => {
     setTestingId(connection.id);
     setError("");
     try {
@@ -817,7 +1025,7 @@ function SettingsSection({ api, t }) {
       setTestingId("");
     }
   }, [t]);
-  const save = (0, import_react4.useCallback)(async () => {
+  const save = (0, import_react5.useCallback)(async () => {
     if (!editor) return;
     setBusy(true);
     setError("");
@@ -841,7 +1049,7 @@ function SettingsSection({ api, t }) {
       setBusy(false);
     }
   }, [editor, showError, t]);
-  const removeConnection = (0, import_react4.useCallback)((connection) => {
+  const removeConnection = (0, import_react5.useCallback)((connection) => {
     setConfirm({
       title: t("settings.connections.deleteConfirm", { name: connection.name }),
       message: "",
@@ -860,7 +1068,7 @@ function SettingsSection({ api, t }) {
       }
     });
   }, [t, showError]);
-  const removeWorkspace = (0, import_react4.useCallback)((record, removeContainer) => {
+  const removeWorkspace = (0, import_react5.useCallback)((record, removeContainer) => {
     setConfirm({
       title: t("settings.workspaces.removeConfirm", {
         title: record.title,
@@ -882,7 +1090,7 @@ function SettingsSection({ api, t }) {
       }
     });
   }, [t, showError]);
-  const saveProvider = (0, import_react4.useCallback)(async () => {
+  const saveProvider = (0, import_react5.useCallback)(async () => {
     if (!providerEditor) return;
     setBusy(true);
     setError("");
@@ -904,7 +1112,7 @@ function SettingsSection({ api, t }) {
       setBusy(false);
     }
   }, [providerEditor, showError, t]);
-  const removeProvider = (0, import_react4.useCallback)((provider) => {
+  const removeProvider = (0, import_react5.useCallback)((provider) => {
     setConfirm({
       title: t("settings.git.deleteConfirm", { name: provider.name }),
       message: "",
@@ -1076,6 +1284,7 @@ function SettingsSection({ api, t }) {
       onCancel: () => setProviderEditor(null),
       t
     }) : null,
+    h(ConversionPanel, { descriptors, t }),
     h(Section, {
       title: t("settings.workspaces.title"),
       description: t("settings.workspaces.description")
@@ -1102,7 +1311,7 @@ function SettingsSection({ api, t }) {
 }
 
 // src/client/SessionBadges.jsx
-var import_react5 = require("react");
+var import_react6 = require("react");
 
 // ../.build-tools/node_modules/lucide-static/icons/container.svg
 var container_default = '<!-- @license lucide-static v1.87.0 - ISC -->\n<svg\n  class="lucide lucide-container"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <path d="M22 7.7c0-.6-.4-1.2-.8-1.5l-6.3-3.9a1.72 1.72 0 0 0-1.7 0l-10.3 6c-.5.2-.9.8-.9 1.4v6.6c0 .5.4 1.2.8 1.5l6.3 3.9a1.72 1.72 0 0 0 1.7 0l10.3-6c.5-.3.9-1 .9-1.5Z" />\n  <path d="M10 21.9V14L2.1 9.1" />\n  <path d="m10 14 11.9-6.9" />\n  <path d="M14 19.8v-8.1" />\n  <path d="M18 17.5V9.4" />\n</svg>\n';
@@ -1174,9 +1383,9 @@ function EnvironmentRow({ sessionId, sessions, t }) {
 }
 function FilesRemoteChip({ sessionId, sessions, t }) {
   const info = useSessionRemoteInfo(sessions, sessionId);
-  const ref = (0, import_react5.useRef)(null);
+  const ref = (0, import_react6.useRef)(null);
   const displayPath = info === null ? "" : `${info.connection?.name ?? info.connection?.host ?? "remote"}:${info.remotePath}`;
-  (0, import_react5.useEffect)(() => {
+  (0, import_react6.useEffect)(() => {
     const page = ref.current?.closest("[data-files-page]");
     const path = page?.querySelector(":scope > div > [data-files-path]");
     if (path instanceof HTMLElement && displayPath !== "") {
@@ -1210,7 +1419,7 @@ function FilesRemoteChip({ sessionId, sessions, t }) {
 }
 
 // src/client/WorkspaceDialog.jsx
-var import_react6 = require("react");
+var import_react7 = require("react");
 var LAST_CONNECTION = "dsh.remoteWorkspaces.lastConnection";
 function DirectoryList({ entries, onOpen, t }) {
   if (entries.length === 0) return h(Empty, null, t("dialog.emptyDirectory"));
@@ -1236,25 +1445,25 @@ function Crumbs({ crumbs, onOpen }) {
   }, (index === 0 ? "" : "/") + crumb.name)));
 }
 function WorkspaceDialog({ open, busy, onPicked, onCancel, api, t }) {
-  const [tab, setTab] = (0, import_react6.useState)("local");
-  const [error, setError] = (0, import_react6.useState)("");
-  const [local, setLocal] = (0, import_react6.useState)({ listing: null, path: "", loading: false });
-  const [remote, setRemote] = (0, import_react6.useState)({ listing: null, path: "", loading: false });
-  const [connections, setConnections] = (0, import_react6.useState)([]);
-  const [images, setImages] = (0, import_react6.useState)([]);
-  const [connectionId, setConnectionId] = (0, import_react6.useState)("");
-  const [dockerEnabled, setDockerEnabled] = (0, import_react6.useState)(false);
-  const [imageId, setImageId] = (0, import_react6.useState)("python-3.14");
-  const [customImage, setCustomImage] = (0, import_react6.useState)("");
-  const [containerName, setContainerName] = (0, import_react6.useState)("");
-  const [installTools, setInstallTools] = (0, import_react6.useState)(true);
-  const [newFolder, setNewFolder] = (0, import_react6.useState)({ open: false, name: "" });
-  const [phase, setPhase] = (0, import_react6.useState)({ label: "", startedAt: 0 });
-  const [seconds, setSeconds] = (0, import_react6.useState)(0);
-  const selectedImage = (0, import_react6.useMemo)(() => images.find((image) => image.id === imageId), [images, imageId]);
+  const [tab, setTab] = (0, import_react7.useState)("local");
+  const [error, setError] = (0, import_react7.useState)("");
+  const [local, setLocal] = (0, import_react7.useState)({ listing: null, path: "", loading: false });
+  const [remote, setRemote] = (0, import_react7.useState)({ listing: null, path: "", loading: false });
+  const [connections, setConnections] = (0, import_react7.useState)([]);
+  const [images, setImages] = (0, import_react7.useState)([]);
+  const [connectionId, setConnectionId] = (0, import_react7.useState)("");
+  const [dockerEnabled, setDockerEnabled] = (0, import_react7.useState)(false);
+  const [imageId, setImageId] = (0, import_react7.useState)("python-3.14");
+  const [customImage, setCustomImage] = (0, import_react7.useState)("");
+  const [containerName, setContainerName] = (0, import_react7.useState)("");
+  const [installTools, setInstallTools] = (0, import_react7.useState)(true);
+  const [newFolder, setNewFolder] = (0, import_react7.useState)({ open: false, name: "" });
+  const [phase, setPhase] = (0, import_react7.useState)({ label: "", startedAt: 0 });
+  const [seconds, setSeconds] = (0, import_react7.useState)(0);
+  const selectedImage = (0, import_react7.useMemo)(() => images.find((image) => image.id === imageId), [images, imageId]);
   const effectiveImage = imageId === "custom" ? customImage.trim() : selectedImage?.image ?? "";
   const locked = Boolean(busy) || phase.label !== "";
-  const loadLocal = (0, import_react6.useCallback)(async (path) => {
+  const loadLocal = (0, import_react7.useCallback)(async (path) => {
     setLocal((current) => ({ ...current, loading: true }));
     setError("");
     try {
@@ -1265,7 +1474,7 @@ function WorkspaceDialog({ open, busy, onPicked, onCancel, api, t }) {
       setError(cause instanceof Error ? cause.message : String(cause));
     }
   }, [api]);
-  const loadRemote = (0, import_react6.useCallback)(async (id, path) => {
+  const loadRemote = (0, import_react7.useCallback)(async (id, path) => {
     if (!id) return;
     setRemote((current) => ({ ...current, loading: true }));
     setError("");
@@ -1277,7 +1486,7 @@ function WorkspaceDialog({ open, busy, onPicked, onCancel, api, t }) {
       setError(cause instanceof Error ? cause.message : String(cause));
     }
   }, []);
-  const selectConnection = (0, import_react6.useCallback)((id) => {
+  const selectConnection = (0, import_react7.useCallback)((id) => {
     setConnectionId(id);
     try {
       window.localStorage.setItem(LAST_CONNECTION, id);
@@ -1286,7 +1495,7 @@ function WorkspaceDialog({ open, busy, onPicked, onCancel, api, t }) {
     setRemote({ listing: null, path: "", loading: false });
     if (id) void loadRemote(id);
   }, [loadRemote]);
-  (0, import_react6.useEffect)(() => {
+  (0, import_react7.useEffect)(() => {
     if (!open) return;
     setError("");
     setTab("local");
@@ -1314,21 +1523,21 @@ function WorkspaceDialog({ open, busy, onPicked, onCancel, api, t }) {
       }
     })();
   }, [open, loadLocal, loadRemote]);
-  (0, import_react6.useEffect)(() => {
+  (0, import_react7.useEffect)(() => {
     if (phase.label === "") return void 0;
     const started = phase.startedAt;
     const timer = window.setInterval(() => setSeconds(Math.floor((Date.now() - started) / 1e3)), 500);
     return () => window.clearInterval(timer);
   }, [phase]);
-  const close = (0, import_react6.useCallback)(() => {
+  const close = (0, import_react7.useCallback)(() => {
     if (locked) return;
     onCancel();
   }, [locked, onCancel]);
-  const chooseLocal = (0, import_react6.useCallback)(() => {
+  const chooseLocal = (0, import_react7.useCallback)(() => {
     const target = (local.path || local.listing?.path || "").trim();
     if (target) onPicked(target);
   }, [local, onPicked]);
-  const createRemote = (0, import_react6.useCallback)(async () => {
+  const createRemote = (0, import_react7.useCallback)(async () => {
     if (!connectionId) {
       setError(t("error.noConnection"));
       return;
@@ -1364,7 +1573,7 @@ function WorkspaceDialog({ open, busy, onPicked, onCancel, api, t }) {
       setError(cause instanceof Error ? cause.message : String(cause));
     }
   }, [connectionId, remote, dockerEnabled, effectiveImage, containerName, installTools, selectedImage, onPicked, t]);
-  const makeFolder = (0, import_react6.useCallback)(async () => {
+  const makeFolder = (0, import_react7.useCallback)(async () => {
     const name = newFolder.name.trim();
     if (name === "") return;
     setError("");
@@ -1574,10 +1783,10 @@ ${rules}`);
 }
 
 // src/client/WorkspaceHoverBadge.jsx
-var import_react7 = require("react");
+var import_react8 = require("react");
 function WorkspaceHoverBadge({ t }) {
   const descriptors = useDescriptors();
-  (0, import_react7.useEffect)(() => {
+  (0, import_react8.useEffect)(() => {
     const workspaces = descriptors.workspaces ?? [];
     let scheduled = false;
     const apply = () => {
@@ -1617,15 +1826,38 @@ function WorkspaceHoverBadge({ t }) {
 }
 
 // src/client/GitComponents.jsx
-var import_react8 = require("react");
+var import_react9 = require("react");
 function workspacePath(sessions, sessionId) {
   const info = sessionWorkingDirectory(sessions, sessionId);
   return typeof info === "string" && info.length > 0 ? info : void 0;
 }
+function decodeSegment(value) {
+  try {
+    return decodeURIComponent(value);
+  } catch {
+    return value;
+  }
+}
+function parseFileAddress(address) {
+  if (typeof address !== "string" || !address.startsWith("dsh-resource://file/")) return null;
+  const body = address.slice("dsh-resource://file/".length).split(/[?#]/u, 1)[0];
+  const segments = body.split("/").map(decodeSegment);
+  const kind = segments.shift();
+  if (kind === "absolute") {
+    const unc = segments[0] === "";
+    if (unc) segments.shift();
+    return { absolute: true, path: `${unc ? "//" : "/"}${segments.join("/")}` };
+  }
+  if (kind === "session") {
+    const sessionId = segments.shift();
+    return sessionId && segments.length > 0 ? { sessionId, relative: segments.join("/") } : null;
+  }
+  return null;
+}
 function useGitInfo(path) {
-  const [info, setInfo] = (0, import_react8.useState)(null);
-  const [error, setError] = (0, import_react8.useState)("");
-  const load = (0, import_react8.useCallback)(async () => {
+  const [info, setInfo] = (0, import_react9.useState)(null);
+  const [error, setError] = (0, import_react9.useState)("");
+  const load = (0, import_react9.useCallback)(async () => {
     if (path === void 0) return;
     try {
       setError("");
@@ -1635,7 +1867,7 @@ function useGitInfo(path) {
       setError(cause instanceof Error ? cause.message : String(cause));
     }
   }, [path]);
-  (0, import_react8.useEffect)(() => {
+  (0, import_react9.useEffect)(() => {
     void load();
     const listener = () => {
       void load();
@@ -1651,13 +1883,13 @@ function branchLabel(branch) {
 function BranchSwitcher({ sessionId, sessions, t, openEditor }) {
   const path = workspacePath(sessions, sessionId);
   const { info, error, reload } = useGitInfo(path);
-  const [open, setOpen] = (0, import_react8.useState)(false);
-  const [query, setQuery] = (0, import_react8.useState)("");
-  const [busy, setBusy] = (0, import_react8.useState)(false);
-  const [creating, setCreating] = (0, import_react8.useState)(false);
-  const [name, setName] = (0, import_react8.useState)("");
-  const rootRef = (0, import_react8.useRef)(null);
-  (0, import_react8.useEffect)(() => {
+  const [open, setOpen] = (0, import_react9.useState)(false);
+  const [query, setQuery] = (0, import_react9.useState)("");
+  const [busy, setBusy] = (0, import_react9.useState)(false);
+  const [creating, setCreating] = (0, import_react9.useState)(false);
+  const [name, setName] = (0, import_react9.useState)("");
+  const rootRef = (0, import_react9.useRef)(null);
+  (0, import_react9.useEffect)(() => {
     if (!open) return;
     const close = (event) => {
       if (rootRef.current !== null && !rootRef.current.contains(event.target)) setOpen(false);
@@ -1755,11 +1987,7 @@ function BranchSwitcher({ sessionId, sessions, t, openEditor }) {
         h("button", { type: "button", className: "drw-link-btn", onClick: () => {
           setOpen(false);
           openEditor({ view: "graph" });
-        } }, t("git.graph")),
-        h("button", { type: "button", className: "drw-link-btn", onClick: () => {
-          setOpen(false);
-          openEditor({ view: "edit" });
-        } }, t("git.editPanel"))
+        } }, t("git.graph"))
       )
     ) : null
   );
@@ -1769,23 +1997,26 @@ function fileIcon(type) {
 }
 function RemoteEditPanel({ sessionId, sessions, t, useTabInfo }) {
   const path = workspacePath(sessions, sessionId);
-  const params = (() => {
+  const navigation = (() => {
     try {
-      return useTabInfo?.()?.tab?.navigation?.params ?? {};
+      return useTabInfo?.()?.tab?.navigation;
     } catch {
-      return {};
+      return void 0;
     }
   })();
-  const [view, setView] = (0, import_react8.useState)(params.view === "graph" ? "graph" : "files");
-  const [dir, setDir] = (0, import_react8.useState)(path);
-  const [entries, setEntries] = (0, import_react8.useState)([]);
-  const [file, setFile] = (0, import_react8.useState)(null);
-  const [text, setText] = (0, import_react8.useState)("");
-  const [dirty, setDirty] = (0, import_react8.useState)(false);
-  const [busy, setBusy] = (0, import_react8.useState)(false);
-  const [error, setError] = (0, import_react8.useState)("");
+  const params = navigation?.params ?? {};
+  const decoded = parseFileAddress(navigation?.address);
+  const openPath = typeof params.openPath === "string" ? params.openPath : decoded?.absolute ? decoded.path : decoded?.relative !== void 0 ? (workspacePath(sessions, decoded.sessionId) ?? path)?.replace(/\/+$/u, "") + "/" + decoded.relative : void 0;
+  const [view, setView] = (0, import_react9.useState)(params.view === "graph" ? "graph" : "files");
+  const [dir, setDir] = (0, import_react9.useState)(path);
+  const [entries, setEntries] = (0, import_react9.useState)([]);
+  const [file, setFile] = (0, import_react9.useState)(null);
+  const [text, setText] = (0, import_react9.useState)("");
+  const [dirty, setDirty] = (0, import_react9.useState)(false);
+  const [busy, setBusy] = (0, import_react9.useState)(false);
+  const [error, setError] = (0, import_react9.useState)("");
   const { info, reload } = useGitInfo(path);
-  const loadDir = (0, import_react8.useCallback)(async (target) => {
+  const loadDir = (0, import_react9.useCallback)(async (target) => {
     if (typeof target !== "string") return;
     setBusy(true);
     setError("");
@@ -1799,12 +2030,12 @@ function RemoteEditPanel({ sessionId, sessions, t, useTabInfo }) {
       setBusy(false);
     }
   }, []);
-  (0, import_react8.useEffect)(() => {
+  (0, import_react9.useEffect)(() => {
     if (path !== void 0) void loadDir(path);
   }, [path, loadDir]);
-  (0, import_react8.useEffect)(() => {
-    if (typeof params.openPath === "string") void openFile(params.openPath);
-  }, [params.openPath]);
+  (0, import_react9.useEffect)(() => {
+    if (typeof openPath === "string") void openFile(openPath);
+  }, [openPath]);
   const openFile = async (target) => {
     setBusy(true);
     setError("");
@@ -1820,7 +2051,7 @@ function RemoteEditPanel({ sessionId, sessions, t, useTabInfo }) {
       setBusy(false);
     }
   };
-  const save = (0, import_react8.useCallback)(async () => {
+  const save = (0, import_react9.useCallback)(async () => {
     if (file === null || !dirty) return;
     setBusy(true);
     setError("");
@@ -1836,7 +2067,7 @@ function RemoteEditPanel({ sessionId, sessions, t, useTabInfo }) {
       setBusy(false);
     }
   }, [file, text, dirty]);
-  (0, import_react8.useEffect)(() => {
+  (0, import_react9.useEffect)(() => {
     const listener = (event) => {
       if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "s") {
         event.preventDefault();
@@ -1949,9 +2180,20 @@ function createPlugin() {
             return tabs.register({
               id: "dsh-remote-workspaces-edit",
               kind: "remote-edit",
+              patterns: ["dsh-resource://file/**"],
               priority: "extension",
-              title: () => t("edit.title"),
-              guide: [{ id: "edit", order: 30, title: () => t("edit.title"), description: () => t("edit.guide") }]
+              canOpen: (address) => {
+                const name = String(address).split("/").at(-1) ?? "";
+                return name === "" || !name.includes(".") || /\.(?:txt|md|markdown|json|jsonc|ya?ml|toml|ini|cfg|conf|env|py|pyi|ts|tsx|js|jsx|mjs|cjs|go|rs|java|kt|kts|c|h|cc|cpp|hpp|cs|php|rb|sh|bash|zsh|fish|sql|html|htm|css|scss|less|vue|svelte|lua|xml|gradle|properties|gitignore|dockerfile)$/iu.test(name);
+              },
+              title: (address) => {
+                const name = String(address).split("/").at(-1) ?? "";
+                try {
+                  return decodeURIComponent(name) || t("edit.title");
+                } catch {
+                  return name || t("edit.title");
+                }
+              }
             });
           } catch {
             return () => {
@@ -1986,18 +2228,6 @@ function createPlugin() {
         id: "remote-workspaces-chip",
         order: 40
       }, (props) => h(SessionChip, { ...props, sessions: api.sessions, t })));
-      ctx.slots.inject("conversation.session.header.actions", () => ctx.slots.register({
-        name: "conversation.session.header.actions",
-        id: "remote-workspaces-edit-action",
-        order: 41,
-        label: () => t("edit.title")
-      }, (props) => h("button", {
-        type: "button",
-        className: "drw-header-edit",
-        title: t("edit.open"),
-        "aria-label": t("edit.title"),
-        onClick: () => openEditor({ view: "edit" })
-      }, h("span", { "aria-hidden": "true" }, "\u270E"))));
       ctx.slots.inject("conversation.composer.dock", () => ctx.slots.register({
         name: "conversation.composer.dock",
         id: "remote-workspaces-branch-switcher",

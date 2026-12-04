@@ -4,7 +4,7 @@
 远程工作区里的文件读写、bash、grep/glob、Git、后台任务和终端全部在远端执行；可选 Docker 开发容器，DSH 本机不再保留工作区镜像目录。
 
 > 适用：DSH `>=0.2.3-alpha.3 <0.3.0-0`  
-> 当前版本：**1.1.0**
+> 当前版本：**1.2.0**
 > 许可：MIT
 
 ![Files 面板与远程工作区](docs/screenshots/files-remote.png)
@@ -17,7 +17,8 @@
 - **inotify 文件事件**：Files/编辑器 watch 通过持久 SSH 事件通道运行远端 Linux inotify（上传一个零依赖 Python watcher），不再每 1.5s stat 轮询；缺少 Python 时自动回退轮询。
 - **持久化远端终端**：挂载 DSH 的 experimental terminal registry/panel/tool，`terminal_open`/`send`/`read`/`signal`/`close` 与侧栏 Terminal 使用同一个远端 PTY，跨工具调用保持。
 - **强制取消远端命令**：远端进程运行在独立 process group 的小 supervisor 下；本地 SSH 取消、超时或 DSH 断开时发送 TERM→KILL，不再留下远端 sleep/测试进程。
-- **右侧编辑面板与 Git 图**：右侧 Sidebar 新增 Edit 页签，含懒加载文件树、文本编辑/Ctrl+S 保存、分支列表和 `git log --graph` 提交图。
+- **直接编辑文件页签**：文件/文件链接打开时，DSH 原有文件预览页签由本插件的文本编辑页签接管；含懒加载文件树、Ctrl+S 保存（版本守卫）和分支/提交图视图，不新增编辑菜单。
+- **工作区互转**：Settings → Remote workspaces → Convert workspace 支持本地→远程（可选 Docker）和远程→本地（只提取文件）；默认保留源和目标两份，可选删除源工作区；普通 Chat Session 一并克隆并把 cwd 改到目标。
 - **输入框下方分支切换**：composer 下方的 branch pill 可搜索/切换本地与远端分支、新建并切换分支，并打开提交图。
 - **真正的 remote-only 工作区**：DSH Workspace 的路径就是远端绝对路径（例如 `/home/user/project`）。不再创建 `/tmp/dsh-remote-workspaces/<uuid>` 本地占位。
 - **Docker 开发环境（可选）**：把同一远端目录 bind-mount 进容器，所有命令通过 `docker exec` 执行，终端使用 `docker exec -it`；镜像可选 Python 3.14 / Node 22 / Rust / Go / Ubuntu，或手填镜像名。
@@ -85,8 +86,9 @@ pnpm add link:/absolute/path/to/dsh-remote-workspaces
    - 容器名默认 `dsh-<hash>`
 5. 创建后从侧栏打开工作区并新建 Session。所有工具都进入远端。
 6. Files 面板、Terminal、Environment/Git 可直接使用；Terminal 卡片和 agent `terminal_*` 工具都连接同一个持久远端 PTY。
-7. Session header 的 `✎` 打开右侧 Edit 页签；输入框下方的 branch pill 可切换/新建分支并打开提交图。
-8. 工作区 hover 会显示 Remote/Local 和 Docker/SSH 类型；Files 顶部路径为 `<连接名>:<远端路径>`。
+7. 点击 Files 中的文件或对话里的文件链接时，原有预览页签直接变成可编辑页签（Ctrl+S 保存）；输入框下方的 branch pill 可切换/新建分支并打开提交图。
+8. Settings → Remote workspaces → **Convert workspace**：选择源工作区、方向、目标路径；本地→远程可创建 Docker，远程→本地只提取文件；默认保留两份，可勾选删除源工作区（含源文件）。
+9. 工作区 hover 会显示 Remote/Local 和 Docker/SSH 类型；Files 顶部路径为 `<连接名>:<远端路径>`。
 
 ## 截图
 
@@ -105,6 +107,8 @@ lib/remote-shell.js ctx.shell 远程 executor
 lib/subprocess-patch.js Git/rg/LSP/terminal 适配 + 远端 process group
 lib/remote-process.js 远端 supervisor（TERM→KILL）
 lib/lsp.js / lib/lsp-tool.js 远端 LSP provider 与 lsp 工具
+lib/convert.js     workspace 文件流式 tar 复制
+src/client/ConversionPanel.jsx 本地/远程工作区转换
 scripts/inotify-watch.py 零依赖 inotify watcher
 src/client/GitComponents.jsx 右侧编辑面板 / Git 图 / 分支切换
 lib/workspace-adapters.js DSH Workspace remote-only 适配
@@ -128,6 +132,8 @@ client.js          浏览器 bundle（由 scripts/build-client.mjs 生成）
 - 远端 inotify watcher 需要 Python 3；没有 Python 时回退到版本轮询。
 - 语言服务器必须安装在目标主机/容器；默认命令是 `pylsp`、`ruff server`、`typescript-language-server --stdio`、`gopls serve`、`bash-language-server start`。
 - 远端 Terminal 的实际 shell 由容器/host 的 `bash`/`sh` 启动；选择器元数据仍来自 DSH 控制器。
+- 工作区转换默认保留源和目标；勾选“删除源工作区”会在复制成功后删除源文件，不可撤销。远程→本地只提取文件，不创建 Docker。
+- Chat Session 克隆复制历史日志并把 cwd 改到目标；工具结果中记录的历史绝对路径不会改写。
 - 远端 `/tmp` 控制 socket、ControlMaster 等只在当前 DSH 进程生命周期内有效；重启后重连。
 - 远端命令取消现在会通过 process-group supervisor 发送 TERM→KILL；如果 SSH/DSH 崩溃，远端 supervisor 的 HUP trap 也会清理。
 - Docker 固定同路径 bind mount + `sleep infinity`；暂不支持 compose、端口映射、自定义用户或自定义挂载路径。
@@ -157,6 +163,7 @@ node --check lib/*.js
 ## 文档
 
 - [详细说明与验证记录](docs/DETAIL.md)
+- [v1.2.0 release note](docs/releases/v1.2.0.md)
 - [v1.1.0 release note](docs/releases/v1.1.0.md)
 - [v1.0.0 release note](docs/releases/v1.0.0.md)
 - [变更记录](CHANGELOG.md)
