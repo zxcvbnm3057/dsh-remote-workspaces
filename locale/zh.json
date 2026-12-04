@@ -131,6 +131,25 @@
     "settings.git.saved": "凭据已保存",
     "settings.git.deleteConfirm": "删除 Git 凭据 “{name}”？",
     "settings.git.tokenStored": "Token 已保存",
-    "settings.git.tokenMissing": "Token 缺失"
+    "settings.git.tokenMissing": "Token 缺失",
+    "git.currentBranch": "当前分支",
+    "git.searchBranches": "搜索分支…",
+    "git.newBranch": "新建分支",
+    "git.branchName": "新分支名",
+    "git.create": "创建并切换",
+    "git.noBranches": "没有匹配的分支",
+    "git.graph": "提交图",
+    "git.editPanel": "编辑面板",
+    "edit.title": "编辑",
+    "edit.guide": "在右侧打开文件编辑与 Git 提交图",
+    "edit.open": "打开右侧编辑面板",
+    "edit.files": "文件",
+    "edit.graph": "提交图",
+    "edit.unsaved": "未保存",
+    "edit.save": "保存",
+    "edit.pickFile": "从左侧选择一个文件",
+    "edit.noWorkspace": "当前会话没有工作目录",
+    "edit.noGraph": "暂无提交",
+    "edit.branch": "分支"
   }
 }

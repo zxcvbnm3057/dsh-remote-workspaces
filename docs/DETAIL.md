@@ -41,6 +41,14 @@ Settings → Remote workspaces → **Git credentials** 配置一次提供商用�
 - 生命周期：subprocess 结束、bash 执行结束、terminal 关闭立即清理；本地 detached watchdog 监控 DSH PID，DSH 崩溃即删除；远端命令/终端有父 shell watchdog，SSH/DSH 断开也清理；24h 滑动窗口只做最后兜底；从不写入工作区。
 - state.json 保存 Token（0600）；descriptors 只返回 `hasToken`。
 
+## 远端 LSP / inotify / 编辑面板
+
+- LSP：`lib/lsp.js` 注册 `ctx.lsp` provider；语言服务器通过远端 `ctx.subprocess` 启动，文件经 `ctx.fs` 读取。默认支持 pylsp/ruff、typescript-language-server、gopls、bash-language-server。
+- inotify：`scripts/inotify-watch.py` 上传到远端，经持久 SSH 事件通道输出 inotify 事件；取消时 supervisor 终止 watcher。无 Python 时回退轮询。
+- 编辑面板：`remote-edit` 右侧 Sidebar tab；文件树、版本守卫保存、分支列表、`git log --graph`。
+- 分支切换：composer dock 的 branch pill；`git.info`/`git.switch`/`git.createBranch` RPC。
+- 持久终端：bundle patch 挂载 terminal registry/panel/tool，与 Terminal 卡片共用 `terminalController`。
+
 ## 已验证
 
 - DSH 0.2.3-alpha.3（web profile，Docker 内运行）；插件以 `link:` 方式安装在本机 profile。
@@ -50,7 +58,7 @@ Settings → Remote workspaces → **Git credentials** 配置一次提供商用�
 - 远端私钥登录、主机指纹固定、目录浏览/创建、`python:3.14-bookworm` 拉取、容器创建、`docker exec`、容器内 ruff/pylsp/git/ripgrep 安装。
 - 经 `ctx.fs` / `ctx.shell` 的读写、stat、list、删除、远端 shell 自测；`spawnTerminal` 的 `ssh -tt` + `docker exec -it` 自测（容器内 `TERM_SELFTEST_OK`、`pwd` 正确）。
 - 在 DSH 会话中实际执行：`pwd`、`hostname`、`python3 --version`、`git --version`，写入并读回 `hello.txt`；命令运行在容器 `dsh-<hash>` 内。
-- 右侧边栏 File 面板：标题路径显示 `my-server:/home/user/project`（Docker 工作区同样显示 SSH 主机名，因为目录是挂载的）；树里正常列出 `hello.txt`/`src`，远端轮询 watch 已生效（外部创建文件后无需刷新即出现）。
+- 右侧边栏 File 面板：标题路径显示 `my-server:/home/user/project`（Docker 工作区同样显示 SSH 主机名，因为目录是挂载的）；树里正常列出 `hello.txt`/`src`，远端 inotify watch 已生效（外部创建文件后无需刷新即出现；watcher 取消后无遗留 Python）。
 - 右侧边栏 Start → New terminal → Choose shell → bash：实际打开 `root@<container>:/home/user/project` 的 xterm，输入 `hostname; pwd; echo TERM_UI_OK` 返回容器 ID、远端目录和 `TERM_UI_OK`。
 - 远程 Git：通过 `ctx.subprocess` 把 `git` 命令转发到宿主机/容器，`git rev-parse --show-toplevel`、`branch`、`status` 在两种模式下均返回远端路径与 `master`（Host 重启后供 Environment/变更面板使用）。
 - 远程标识：侧栏工作区标题就是工作区级标识（`ux-test · dsh-...`，前面是蓝色 container 图标）；工作区 hover 卡顶部显示 `Remote · Docker` / `Remote · SSH` / `Local` 胶囊（中文界面为「远程 · Docker」/「远程 · SSH」/「本地」）；会话标题旁只显示 Lucide container（Docker）/ terminal（SSH）图标加 `dsh-<hash> · <container id 前 12 位>`（没有 Docker/SSH/Remote 文本；悬停显示完整容器 ID、镜像 ID、远端路径）；侧栏会话行按类型显示 container/terminal 图标。Environment 面板已验证：远端路径、SSH 主机、容器 hash/ID、Git 分支 master、Project directory、Local changes。
@@ -66,11 +74,11 @@ Settings → Remote workspaces → **Git credentials** 配置一次提供商用�
 - 每轮变更汇总/Environment 的 Git 行依赖 Host 的 git 转发。Workspace Write 模式下 forge 会先调用本地 `ctx.sandbox.confine` 包装命令；插件已为远程 workspace 旁路这个包装，让 git/rg argv 能被转发（已实测 Environment 显示 master、Project directory、Local changes）。
 - 文件搜索（grep/glob）通过上传到远端 `~/.dsh-remote/bin/rg` 的 ripgrep 执行；首次创建时会上传。
 - Docker 第一版固定「相同路径挂载 + `sleep infinity`」，还没有 compose、端口映射、自定义用户或挂载路径；后续可扩展。
-- 远端命令被取消时先结束本地 `ssh`，远端进程可能继续运行到下一个 SIGHUP/退出；交互终端不受此影响。
+- 远端命令统一由 process-group supervisor 执行；取消/超时/SSH 断开发送 TERM→KILL，远端进程组不会继续运行。
 - 远程连接断开时，远程工作区的工具调用会返回明确错误；重新连接后即可继续。
 - 删除工作区只移除 DSH 登记；不会删除远端目录。容器默认保留，可在管理入口选择一并删除。
 - 如果填写了密码/私钥口令，它会保存在本机 `$DSH_HOME/storages/dsh-remote-workspaces/state.json`（0600）；只有密钥路径的连接不保存秘密。
-- 右侧边栏的 New terminal 卡片需要先「Choose shell」选 bash 才会打开（DSH 自身交互）；agent 的 `terminal_*` 工具还依赖持久化终端能力。
+- 右侧边栏 Terminal 与 agent `terminal_*` 共用持久化远端 PTY；shell 选择器仍是 DSH 控制器交互。
 - 远端 shell 没有本机的 OSC 133 shell-integration 标记，空闲回收/命令边界提示可能不如本机精确。
 - 文件面板标题的远端路径是客户端用 `[data-files-page]` / `[data-files-path]` 的 CSS 替换实现的（保留原生点击区域，title/aria-label 已改为远端路径）；点击路径弹出的目录菜单仍由 DSH 按 Workspace 路径构造。
 

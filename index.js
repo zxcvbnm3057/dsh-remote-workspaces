@@ -15,6 +15,8 @@ import { installSubprocessAdapters } from './lib/subprocess-patch.js'
 import { registerRpcRoute } from './lib/rpc.js'
 import { registerRemoteWorkspaceTool } from './lib/tool.js'
 import { installSessionAgentAdapters } from './lib/workspace-adapters.js'
+import { RemoteLspProvider } from './lib/lsp.js'
+import { registerRemoteLspTool } from './lib/lsp-tool.js'
 import { runtime } from './lib/runtime.js'
 
 /** Cordis plugin name. */
@@ -73,6 +75,24 @@ export async function apply(ctx, config) {
   })
 
   ctx.effect(() => installSubprocessAdapters(ctx), 'remote-workspaces: subprocess adapters')
+
+  // The LSP seam is optional in the base composition. When present, every
+  // query is answered by a language server beside the workspace, not by a
+  // host-local process.
+  ctx.inject(['lsp', 'tools', 'workingDirectory'], injected => {
+    const provider = new RemoteLspProvider(injected)
+    injected.effect(() => {
+      try {
+        const dispose = injected.lsp.registerProvider(provider)
+        return () => { dispose(); provider.dispose() }
+      } catch (error) {
+        injected.logger?.warn?.(`dsh-remote-workspaces: remote LSP provider not registered: ${String(error)}`)
+        provider.dispose()
+        return () => {}
+      }
+    }, 'remote-workspaces: remote lsp provider')
+    injected.effect(() => registerRemoteLspTool(injected), 'remote-workspaces: lsp tool')
+  })
   ctx.effect(() => registerRpcRoute(ctx, manager), 'remote-workspaces: rpc route')
   ctx.effect(() => registerRemoteWorkspaceTool(ctx, manager), 'remote-workspaces: tool')
 

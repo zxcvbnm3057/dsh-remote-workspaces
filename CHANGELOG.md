@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.1.0 — 2026-12-04
+
+### Added
+
+- Remote LSP provider for `ctx.lsp` plus an `lsp` tool fallback; language servers spawn inside the SSH host/Docker container and read sources through `ctx.fs`.
+- Filesystem watch over a persistent SSH event channel using a zero-dependency Python inotify watcher (120 ms debounce); bounded polling fallback when Python is absent.
+- Persistent `terminal_*` tools mounted with the experimental terminal registry/panel; agent terminals and the sidebar Terminal share the remote PTY.
+- Remote process-group supervisor for `ctx.subprocess` and remote bash: TERM→KILL on local abort/timeout/SSH loss, so remote commands do not outlive their local SSH process.
+- Right sidebar Edit tab: lazy file tree, text editor with Ctrl+S and version-guarded save, branch list and `git log --graph` commit graph.
+- Composer branch switcher: search local/remote branches, `git switch`, create-and-switch, and open the commit graph.
+- Git/workspace RPC: `git.info`, `git.switch`, `git.createBranch`, `workspace.readFile/writeFile/listDir`.
+
+### Fixed
+
+- Remote command cancellation now kills the remote process group instead of only closing local SSH.
+- Remote watch no longer polls every 1.5 s when the target has Python 3.
+- Remote terminals now persist through the terminal registry instead of only the sidebar card's transient shell.
+
+See [docs/releases/v1.1.0.md](docs/releases/v1.1.0.md).
+
 ## 1.0.0 — 2026-12-04
 
 First stable release.

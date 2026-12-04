@@ -7,3 +7,4 @@ dist/
 # Local integration harnesses (need a private SSH host)
 scripts/*
 !scripts/build-client.mjs
+!scripts/inotify-watch.py

@@ -131,6 +131,25 @@
     "settings.git.saved": "credential saved",
     "settings.git.deleteConfirm": "Delete Git credential \"{name}\"?",
     "settings.git.tokenStored": "Token saved",
-    "settings.git.tokenMissing": "Token missing"
+    "settings.git.tokenMissing": "Token missing",
+    "git.currentBranch": "Current branch",
+    "git.searchBranches": "Search branches…",
+    "git.newBranch": "New branch",
+    "git.branchName": "New branch name",
+    "git.create": "Create and switch",
+    "git.noBranches": "No matching branches",
+    "git.graph": "Commit graph",
+    "git.editPanel": "Edit panel",
+    "edit.title": "Edit",
+    "edit.guide": "Open the file editor and Git commit graph in the right sidebar",
+    "edit.open": "Open the right-side editor",
+    "edit.files": "Files",
+    "edit.graph": "Commit graph",
+    "edit.unsaved": "Unsaved",
+    "edit.save": "Save",
+    "edit.pickFile": "Pick a file from the left",
+    "edit.noWorkspace": "This session has no working directory",
+    "edit.noGraph": "No commits yet",
+    "edit.branch": "Branch"
   }
 }

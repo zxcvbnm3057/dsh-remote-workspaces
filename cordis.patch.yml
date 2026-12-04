@@ -21,3 +21,20 @@
       name: '@deepseek-ai/dsh-host-directory-picker-browse'
     - id: remote-workspaces
       name: 'dsh-remote-workspaces'
+
+    # The web bundle ships the sidebar terminal controller but not the
+    # experimental persistent-terminal registry/tools. Mount them under this
+    # plugin so terminal_open/send/read/signal/close become the same remote PTY
+    # as the sidebar card.
+    - id: remote-terminal-group
+      name: 'cordis:group'
+      group: true
+      isolate:
+        terminals: true
+      config:
+        - id: remote-terminal-registry
+          name: '@deepseek-ai/dsh-terminal'
+        - id: remote-terminal-panel
+          name: '@deepseek-ai/dsh-terminal-panel'
+        - id: remote-terminal-tool
+          name: '@deepseek-ai/dsh-tool-terminal'
