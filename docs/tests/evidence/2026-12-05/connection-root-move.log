@@ -1,0 +1,13 @@
+# 2026-12-05 connection root + move dialog — checks
+$ npm test
+ℹ tests 46
+ℹ pass 46
+ℹ fail 0
+
+$ npm run build:client
+client.js built (no warning)
+
+$ node --test test/connection-root.test.js test/workspace-root.test.js
+✔ remote browsing and mkdir refuse paths outside the connection root
+✔ remote creation refuses a target outside the connection root
+✔ remote creation refuses a non-empty target directory

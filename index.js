@@ -9,17 +9,17 @@
 
 import z from '@deepseek-ai/schemastery'
 import { RemoteWorkspaceManager } from './lib/manager.js'
-import { RemoteFileSystem } from './lib/remote-fs.js'
-import { RemoteBashExecutor } from './lib/remote-shell.js'
-import { installSubprocessAdapters } from './lib/subprocess-patch.js'
-import { registerRpcRoute, dispatch as dispatchRpc } from './lib/rpc.js'
-import { registerRpcSocket } from './lib/ws-rpc.js'
-import { registerRemoteWorkspaceTool } from './lib/tool.js'
-import { installSessionAgentAdapters } from './lib/workspace-adapters.js'
-import { RemoteLspProvider } from './lib/lsp.js'
-import { registerRemoteLspTool } from './lib/lsp-tool.js'
-import { registerMonacoAssets } from './lib/monaco-assets.js'
-import { runtime } from './lib/runtime.js'
+import { RemoteFileSystem } from './lib/providers/filesystem.js'
+import { RemoteBashExecutor } from './lib/providers/shell.js'
+import { installSubprocessAdapters } from './lib/providers/subprocess.js'
+import { registerRpcRoute, dispatch as dispatchRpc } from './lib/api/rpc.js'
+import { registerRpcSocket } from './lib/api/ws-rpc.js'
+import { registerRemoteWorkspaceTool } from './lib/api/tool.js'
+import { installSessionAgentAdapters } from './lib/providers/workspace-adapters.js'
+import { RemoteLspProvider } from './lib/providers/lsp.js'
+import { registerRemoteLspTool } from './lib/api/lsp-tool.js'
+import { registerMonacoAssets } from './lib/api/monaco-assets.js'
+import { runtime } from './lib/core/runtime.js'
 
 /** Cordis plugin name. */
 export const name = 'remote-workspaces'
@@ -80,14 +80,16 @@ export async function apply(ctx, config) {
 
   // Optional guard: keep agent-run `git commit` from bypassing the Source
   // Control review screen. Manual commits go through the plugin RPC instead.
-  ctx.effect(() => ctx.tools.guard(exec => {
-    if (manager.gitInterception().enabled !== true) return undefined
-    const text = `${exec.name} ${JSON.stringify(exec.args ?? {})}`
-    if (/git\s+commit\b/u.test(text)) {
-      return 'Git commit intercepted by dsh-remote-workspaces. Review staged changes in Source Control and commit manually.'
-    }
-    return undefined
-  }), 'remote-workspaces: git commit review guard')
+  if (typeof ctx.tools.guard === 'function') {
+    ctx.effect(() => ctx.tools.guard(exec => {
+      if (manager.git.interception().enabled !== true) return undefined
+      const text = `${exec.name} ${JSON.stringify(exec.args ?? {})}`
+      if (/git\s+commit\b/u.test(text)) {
+        return 'Git commit intercepted by dsh-remote-workspaces. Review staged changes in Source Control and commit manually.'
+      }
+      return undefined
+    }), 'remote-workspaces: git commit review guard')
+  }
   ctx.inject(['webServer'], injected => {
     injected.effect(() => registerMonacoAssets(injected), 'remote-workspaces: monaco assets')
   })
@@ -126,7 +128,7 @@ export async function apply(ctx, config) {
       text: context => {
         if (context.agent === undefined) return ''
         try {
-          return manager.promptFor(injected.workingDirectory.get(context.agent.session))
+          return manager.sessions.promptFor(injected.workingDirectory.get(context.agent.session))
         } catch {
           return ''
         }

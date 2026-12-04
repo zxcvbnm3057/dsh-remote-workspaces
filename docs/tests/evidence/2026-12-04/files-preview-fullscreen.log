@@ -1,0 +1,16 @@
+# 2026-12-04 Files preview/fullscreen/left-panel — checks
+$ npm test
+ℹ tests 46
+ℹ pass 46
+ℹ fail 0
+
+$ npm run build:client
+client.js built (no warning)
+
+$ node --test test/float-fullscreen.test.js
+✔ double-click fills the floating Files panel and a drag restores it
+✔ non-Files floats and header buttons are left alone
+
+# Static checks
+no window.alert/window.confirm/window.prompt in src/client
+all Markdown links resolve

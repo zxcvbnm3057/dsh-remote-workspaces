@@ -1,0 +1,17 @@
+# 2026-12-05 direct session deletion + workspace menu — checks
+$ npm test
+ℹ tests 46
+ℹ pass 46
+ℹ fail 0
+
+$ npm run build:client
+client.js built (no warning)
+
+$ grep "ctx.contextMenus.register" src/client/plugin.js
+workspace menu contribution registered with target 'workspace', order 250
+
+$ grep "sessionsArchived\|archiveMany" lib src/client
+(no matches; direct deletion uses deleteMany/delete)
+
+$ grep "window.alert\|window.confirm\|window.prompt\|<dialog" src/client
+(no matches outside the native dialog module)

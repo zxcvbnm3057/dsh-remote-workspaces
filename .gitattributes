@@ -1,0 +1,23 @@
+# Normalize text files to LF in the repository.
+* text=auto eol=lf
+
+# Binary/media files must not be normalized.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.pdf binary
+
+# The client bundle is generated from src/client by scripts/build-client.mjs.
+client.js linguist-generated=true
+
+# Vendored Monaco assets keep their upstream licenses/notices untouched.
+assets/monaco/** linguist-vendored
+
+# Test evidence can be large JSON/text; still text, but avoid noisy diffs.
+docs/tests/evidence/** -diff

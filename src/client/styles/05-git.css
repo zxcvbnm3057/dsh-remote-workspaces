@@ -1,0 +1,102 @@
+/* Commit graph table, expanded details, diff tab, and Monaco diff colors. */
+
+/* Reference-style graph table: rounded controls, fixed table header, branch pills. */
+.drw-git-toolbar { height: auto; min-height: 42px; box-sizing: border-box; flex-wrap: wrap; overflow: visible; row-gap: 4px; padding: 6px 10px; background: var(--dsw-alias-bg-layer-1); border-bottom: 0.5px solid var(--dsw-alias-border-l3); }
+.drw-graph-select { height: 28px; max-width: 190px; padding: 0 8px; border: 0.5px solid var(--dsw-alias-border-l2); border-radius: 4px; background: var(--dsw-alias-bg-layer-1); color: var(--dsw-alias-label-primary); font: inherit; font-size: 12px; }
+.drw-graph-control { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; padding: 0; border: 0.5px solid var(--dsw-alias-border-l2); border-radius: 4px; background: var(--dsw-alias-bg-layer-1); color: var(--dsw-alias-label-secondary); font: inherit; font-size: 15px; line-height: 1; cursor: pointer; }
+.drw-graph-control:hover:not(:disabled) { background: var(--dsw-alias-interactive-bg-hover); color: var(--dsw-alias-label-primary); }
+.drw-graph-control:disabled { opacity: .5; cursor: default; }
+.drw-graph-search { display: flex; gap: 6px; padding: 6px 10px; border-bottom: 0.5px solid var(--dsw-alias-border-l3); }
+.drw-graph-search .drw-search-input { height: 28px; border-radius: 4px; }
+.drw-graph-table { display: flex; flex-direction: column; flex: 1; min-width: 0; min-height: 0; overflow: hidden; background: var(--dsw-alias-bg-layer-1); }
+.drw-graph-header { position: sticky; z-index: 2; top: 0; display: grid; align-items: center; height: 32px; box-sizing: border-box; padding: 0 10px; border-bottom: 0.5px solid var(--dsw-alias-border-l3); background: var(--dsw-alias-bg-layer-2); color: var(--dsw-alias-label-primary); font-size: 11px; font-weight: 600; }
+.drw-graph-header > span { padding: 0 6px; }
+.drw-graph-scroll { flex: 1; min-height: 0; overflow: auto; }
+.drw-graph-body { position: relative; width: 100%; }
+.drw-graph-body .drw-commit-svg { position: absolute; left: 0; top: 0; pointer-events: none; }
+.drw-graph-body .drw-commit-row { display: grid; align-items: center; height: 30px; box-sizing: border-box; padding: 0 10px; border-bottom: 0.5px solid color-mix(in srgb, var(--dsw-alias-border-l3) 65%, transparent); color: var(--dsw-alias-label-secondary); }
+.drw-graph-body .drw-commit-row:hover { background: var(--dsw-alias-interactive-bg-hover); }
+.drw-commit-graph-cell { align-self: stretch; }
+.drw-commit-desc { display: flex; align-items: center; gap: 5px; min-width: 0; overflow: hidden; padding: 0 6px; }
+.drw-commit-desc .drw-ref { flex: none; }
+.drw-commit-subject { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--dsw-alias-label-primary); font-size: 12px; }
+.drw-commit-date, .drw-commit-author, .drw-commit-hash { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 0 6px; color: var(--dsw-alias-label-secondary); font-size: 11px; }
+.drw-commit-hash { color: var(--dsw-alias-label-tertiary); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.drw-ref { display: inline-flex; align-items: center; gap: 3px; height: 18px; max-width: 150px; padding: 0 5px; border: 1px solid transparent; border-radius: 4px; font-size: 10px; line-height: 16px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.drw-ref-icon { font-size: 10px; line-height: 1; }
+.drw-ref-branch.is-head { font-weight: 700; }
+.drw-ref-remote { color: var(--dsw-alias-label-secondary); background: transparent; border-color: var(--dsw-alias-border-l2); }
+.drw-ref-more { flex: none; color: var(--dsw-alias-label-tertiary); background: transparent; border-color: var(--dsw-alias-border-l2); }
+
+/* Inline expanded commit details. */
+.drw-graph-body .drw-commit-row { cursor: pointer; }
+.drw-graph-body .drw-commit-row.is-expanded { background: var(--dsw-alias-interactive-bg-hover); }
+.drw-commit-detail { position: relative; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 14px; height: 238px; box-sizing: border-box; padding: 12px 18px 12px 24px; border-bottom: 1px solid var(--dsw-alias-border-l3); background: var(--dsw-alias-bg-layer-2); overflow: hidden; }
+.drw-commit-detail-main { min-width: 0; min-height: 0; overflow: auto; padding-right: 4px; }
+.drw-commit-detail-meta dl { display: grid; grid-template-columns: 70px minmax(0, 1fr); gap: 4px 8px; margin: 0; color: var(--dsw-alias-label-secondary); font-size: 11px; }
+.drw-commit-detail-meta dt { color: var(--dsw-alias-label-primary); font-weight: 600; }
+.drw-commit-detail-meta dd { min-width: 0; margin: 0; overflow-wrap: anywhere; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.drw-detail-message { white-space: pre-wrap; font-family: inherit !important; color: var(--dsw-alias-label-primary); }
+.drw-detail-link { display: inline; border: 0; padding: 0 4px 0 0; background: transparent; color: var(--dsw-alias-brand-primary); font: inherit; font-size: 11px; text-decoration: underline; cursor: pointer; }
+.drw-detail-files-title { padding: 0 0 6px; color: var(--dsw-alias-label-primary); font-size: 11px; font-weight: 600; }
+.drw-commit-detail-files { min-width: 0; min-height: 0; overflow: auto; border-left: 0.5px solid var(--dsw-alias-border-l3); padding-left: 14px; }
+
+.drw-detail-status { display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; flex: none; border-radius: 3px; background: var(--dsw-alias-bg-layer-3); color: var(--dsw-alias-label-tertiary); font-size: 9px; font-weight: 700; }
+.drw-detail-status.is-a { color: var(--dsw-alias-state-success-primary); background: color-mix(in srgb, var(--dsw-alias-state-success-primary) 14%, transparent); }
+.drw-detail-status.is-d { color: var(--dsw-alias-state-error-primary); background: color-mix(in srgb, var(--dsw-alias-state-error-primary) 14%, transparent); }
+.drw-detail-status.is-r { color: var(--dsw-alias-brand-primary); background: color-mix(in srgb, var(--dsw-alias-brand-primary) 14%, transparent); }
+.drw-detail-counts { display: inline-flex; gap: 5px; flex: none; margin-left: auto; font-size: 10px; }
+.drw-detail-counts .is-add { color: var(--dsw-alias-state-success-primary); }
+.drw-detail-counts .is-del { color: var(--dsw-alias-state-error-primary); }
+.drw-detail-close { position: absolute; top: 6px; right: 8px; width: 24px; height: 24px; padding: 0; border: 0; border-radius: 4px; background: transparent; color: var(--dsw-alias-label-tertiary); font-size: 17px; line-height: 1; cursor: pointer; }
+.drw-detail-close:hover { background: var(--dsw-alias-interactive-bg-hover); color: var(--dsw-alias-label-primary); }
+
+/* Full-width commit rows (the header already spanned the table). */
+.drw-graph-body .drw-commit-row { width: 100%; }
+.drw-commit-detail { width: 100%; }
+
+/* Changed-file tree. */
+.drw-detail-files-title { display: flex; align-items: center; gap: 4px; }
+.drw-detail-tree-row { display: flex; align-items: center; gap: 4px; width: 100%; min-width: 0; height: 22px; border: 0; border-radius: 3px; background: transparent; color: var(--dsw-alias-label-secondary); font: inherit; font-size: 11px; text-align: left; white-space: nowrap; cursor: pointer; }
+.drw-detail-tree-row:hover { background: var(--dsw-alias-interactive-bg-hover); color: var(--dsw-alias-label-primary); }
+.drw-detail-tree-row.is-dir { color: var(--dsw-alias-label-primary); }
+.drw-detail-tree-icon { width: 13px; flex: none; color: var(--dsw-alias-label-tertiary); font-size: 11px; text-align: center; }
+.drw-detail-tree-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.drw-detail-tree-row .drw-detail-status { margin-left: auto; }
+.drw-detail-tree-row .drw-detail-counts { margin-left: 0; }
+
+/* Commit diff tab. */
+.drw-diff-panel { display: flex; flex-direction: column; flex: 1; min-width: 0; min-height: 0; overflow: hidden; }
+.drw-diff-header { display: flex; align-items: center; gap: 8px; flex: none; height: 34px; padding: 0 10px; border-bottom: 0.5px solid var(--dsw-alias-border-l3); background: var(--dsw-alias-bg-layer-1); font-size: 11px; }
+.drw-diff-file { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--dsw-alias-label-primary); }
+.drw-diff-hash { flex: none; color: var(--dsw-alias-label-tertiary); font-family: ui-monospace, monospace; }
+.drw-diff-label { flex: none; margin-left: auto; color: var(--dsw-alias-label-tertiary); }
+.drw-diff-wrap { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.drw-diff-host { flex: 1; min-height: 0; width: 100%; }
+.drw-mini-btn.is-on { color: var(--dsw-alias-brand-primary); background: color-mix(in srgb, var(--dsw-alias-brand-primary) 12%, transparent); }
+.drw-diff-panel { height: 100%; min-height: 100%; }
+.drw-diff-wrap { flex: 1; height: 100%; }
+.drw-diff-host { position: relative; flex: 1; height: 100%; min-height: 0; }
+.drw-diff-host .monaco-diff-editor,
+.drw-diff-host .monaco-editor { height: 100% !important; }
+
+/* Monaco's vendored build ships the diff color variables but not the line
+   background rules; apply them explicitly so added/deleted rows are visible. */
+.monaco-diff-editor .line-insert {
+  background-color: var(--vscode-diffEditor-insertedLineBackground, #d7f5dd) !important;
+}
+.monaco-diff-editor .line-delete {
+  background-color: var(--vscode-diffEditor-removedLineBackground, #ffd7d5) !important;
+}
+.monaco-diff-editor .char-insert {
+  background-color: var(--vscode-diffEditor-insertedTextBackground, rgba(46, 160, 67, .25)) !important;
+}
+.monaco-diff-editor .char-delete {
+  background-color: var(--vscode-diffEditor-removedTextBackground, rgba(248, 81, 73, .25)) !important;
+}.monaco-diff-editor .insert-sign { color: #218838 !important; }
+.monaco-diff-editor .delete-sign { color: #c82333 !important; }
+
+.monaco-diff-editor .line-numbers,
+.monaco-diff-editor .margin {
+  background-color: var(--vscode-editor-background) !important;
+}

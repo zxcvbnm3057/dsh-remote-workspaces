@@ -1,0 +1,5 @@
+
+> dsh-remote-workspaces@1.2.1 build:client
+> node scripts/build-client.mjs
+
+client.js 350342 bytes

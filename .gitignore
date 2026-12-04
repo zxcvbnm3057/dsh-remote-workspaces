@@ -1,6 +1,8 @@
 node_modules/
 dist/
 *.log
+# Curated evidence logs linked from test records
+!docs/tests/evidence/**/*.log
 .DS_Store
 *.tsbuildinfo
 

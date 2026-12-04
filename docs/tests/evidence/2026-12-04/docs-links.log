@@ -1,0 +1,17 @@
+# 2026-12-04 documentation rewrite — checks
+$ python3 markdown-link-check
+all markdown links resolve
+
+$ python3 markdown-fence-check
+all markdown fences balanced
+
+$ npm test
+ℹ tests 25
+ℹ pass 25
+ℹ fail 0
+
+$ npm run build:client
+client.js 338453 bytes
+
+$ git diff --check
+(no output; exit 0)

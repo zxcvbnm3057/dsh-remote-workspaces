@@ -1,0 +1,2 @@
+# 只接受结构化 issue 表单，不开放空白 issue。
+blank_issues_enabled: false

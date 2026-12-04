@@ -1,0 +1,17 @@
+# https://editorconfig.org
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+indent_style = space
+indent_size = 2
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+# Markdown 允许用两个行尾空格表示硬换行，因此不自动删除。
+[*.md]
+trim_trailing_whitespace = false
+
+[*.{json,jsonc,yml,yaml,js,jsx,mjs,cjs,ts,tsx,css}]
+indent_size = 2

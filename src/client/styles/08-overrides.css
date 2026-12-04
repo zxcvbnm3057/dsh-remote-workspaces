@@ -1,0 +1,90 @@
+/* Final control sizing and theme refinements; keep this file last. */
+
+/* Unified file-panel control system: one height, one radius, one border. */
+.drw-edit-panel, .drw-official-branch-clone {
+  --drw-space-1: 4px;
+  --drw-space-2: 8px;
+  --drw-space-3: 12px;
+  --drw-space-4: 16px;
+  --drw-space-5: 20px;
+  --drw-space-6: 24px;
+  --drw-radius-sm: 6px;
+  --drw-radius-md: 10px;
+  --drw-radius-lg: 14px;
+  --drw-control-height: 26px;
+  --drw-control-radius: 6px;
+}
+
+.drw-edit-panel .drw-mini-btn,
+.drw-edit-panel .drw-icon-btn,
+.drw-edit-panel .drw-graph-control,
+.drw-edit-panel .drw-graph-select,
+.drw-edit-panel .drw-remote-add-confirm {
+  border-radius: var(--drw-control-radius);
+}
+.drw-edit-panel .drw-mini-btn,
+.drw-edit-panel .drw-graph-control {
+  height: var(--drw-control-height);
+  min-height: var(--drw-control-height);
+}
+.drw-edit-panel .drw-graph-control { width: var(--drw-control-height); }
+.drw-edit-panel .drw-graph-select, .drw-edit-panel .drw-search-input {
+  height: var(--drw-control-height);
+}
+.drw-edit-panel .drw-search-input, .drw-edit-panel .drw-graph-select, .drw-edit-panel .drw-remote-url, .drw-edit-panel .drw-remote-name-input {
+  border-color: var(--dsw-alias-border-l2);
+}
+.drw-edit-panel .drw-remote-url,
+.drw-edit-panel .drw-remote-name-input,
+.drw-edit-panel .drw-remote-add-confirm {
+  height: var(--drw-control-height);
+  border-radius: var(--drw-control-radius);
+}
+.drw-edit-panel .drw-remote-url,
+.drw-edit-panel .drw-remote-name-input { font-size: 11px; }
+.drw-edit-panel .drw-remote-add-confirm { width: var(--drw-control-height); }
+.drw-edit-panel .drw-graph-remote-globe { width: var(--drw-control-height); height: var(--drw-control-height); border-radius: 6px; color: var(--dsw-alias-label-secondary); }
+.drw-edit-panel .drw-graph-remote-globe:hover { color: var(--dsw-alias-label-primary); background: var(--dsw-alias-interactive-bg-hover); }
+.drw-edit-panel .drw-remote-table-head { font-size: 11px; }
+
+/* Controls keep their own box instead of collapsing inside tight toolbars. */
+.drw-btn,
+.drw-mini-btn,
+.drw-graph-control,
+.drw-icon-btn,
+.drw-icon-button,
+.drw-remote-add-confirm,
+.drw-branch-menu-action,
+.drw-search-dots,
+.drw-tab-close,
+.drw-detail-close {
+  box-sizing: border-box;
+  flex: none;
+}
+.drw-mini-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 9px;
+}
+.drw-left-head-actions .drw-mini-btn { padding: 0; }
+.drw-search-dots { display: inline-flex; align-items: center; justify-content: center; }
+body[data-drw-file-drop="true"] [data-composer-card] { outline: 2px solid var(--dsw-alias-brand-primary, #4f8cff); outline-offset: 2px; }
+.drw-edit-panel .drw-tab-close { width: 24px; height: 24px; }
+.drw-edit-panel .drw-left-head-actions .drw-mini-btn { width: 24px; height: 24px; min-width: 24px; min-height: 24px; border-radius: 5px; }
+.drw-edit-panel .drw-crumb { border-radius: 5px; }
+.drw-edit-panel .drw-remote-table-row { min-height: 34px; }
+.drw-edit-panel .drw-remote-table-head,
+.drw-edit-panel .drw-remote-table-row { grid-template-columns: 78px minmax(0, 1fr) 26px; }
+
+/* Reference badges and detail states stay legible in both themes. */
+.drw-ref-branch {
+  color: var(--dsw-alias-brand-primary);
+  background: color-mix(in srgb, var(--dsw-alias-brand-primary) 12%, transparent);
+  border-color: color-mix(in srgb, var(--dsw-alias-brand-primary) 35%, transparent);
+}
+.drw-ref-tag {
+  color: var(--dsw-alias-state-warn-primary, #b7791f);
+  background: color-mix(in srgb, var(--dsw-alias-state-warn-primary, #b7791f) 14%, transparent);
+  border-color: color-mix(in srgb, var(--dsw-alias-state-warn-primary, #b7791f) 32%, transparent);
+}

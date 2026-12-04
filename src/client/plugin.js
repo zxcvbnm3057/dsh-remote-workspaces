@@ -1,22 +1,34 @@
-import { h } from './jsx.js'
-import { installLocale } from './i18n.js'
-import { SettingsSection } from './SettingsSection.jsx'
-import { EnvironmentRow, FilesRemoteChip, SessionChip, RowBadge } from './SessionBadges.jsx'
-import { WorkspaceDialog } from './WorkspaceDialog.jsx'
-import { WorkspaceIconStyle } from './WorkspaceIconStyle.jsx'
-import { WorkspaceHoverBadge } from './WorkspaceHoverBadge.jsx'
-import { WorkspaceEditor } from './WorkspaceEditor.jsx'
-import { GitDiffPanel } from './GitDiffPanel.jsx'
-import { FileOpenRouter, FileOpenTitle } from './FileOpenRouter.jsx'
-import { FilesTitle } from './FilesTitle.jsx'
-import { NativeBranchControl } from './NativeBranchControl.jsx'
-import { Styles } from './ui.jsx'
+import { h } from './core/jsx.js'
+import { installLocale } from './core/i18n.js'
+import { SettingsSection } from './features/settings/SettingsSection.jsx'
+import { EnvironmentRow, FilesRemoteChip, SessionChip, RowBadge } from './features/session/SessionBadges.jsx'
+import { SessionDeleteMenuItem } from './features/session/SessionDelete.jsx'
+import { WorkspaceDialog } from './features/workspace/WorkspaceDialog.jsx'
+import { WorkspaceIconStyle } from './features/workspace/WorkspaceIconStyle.jsx'
+import { WorkspaceHoverBadge } from './features/workspace/WorkspaceHoverBadge.jsx'
+import { WorkspaceEditor } from './features/files/WorkspaceEditor.jsx'
+import { GitDiffPanel } from './features/git/GitDiffPanel.jsx'
+import { FileOpenRouter, FileOpenTitle } from './features/files/FileOpenRouter.jsx'
+import { FilesTitle } from './features/files/FilesTitle.jsx'
+import { NativeBranchControl } from './features/git/NativeBranchControl.jsx'
+import { Styles } from './components/ui.jsx'
+import { DialogHost } from './core/dialogs.jsx'
+import { installFilesFloatFullscreen } from './features/files/float-fullscreen.js'
+import { WorkspaceMoveHost, openWorkspaceMove } from './features/workspace/WorkspaceMoveHost.jsx'
+import { MoveWorkspaceIcon, TrashIcon } from './components/icons.jsx'
+import { installContextMenu } from './core/context-menu.js'
+import { registerFilesContextMenus } from './features/files/context-menus.js'
+import { installWorkspaceDeleteIntercept, installWorkspaceDeleteRowHider, openWorkspaceDelete, WorkspaceDeleteHost } from './features/workspace/WorkspaceDeleteHost.jsx'
 
 export function createPlugin() {
   return {
-    inject: ['slots', 'locale', 'uiWorkspace', 'workspaces', 'sessions'],
+    inject: ['slots', 'locale', 'contextMenus', 'uiWorkspace', 'workspaces', 'sessions'],
     apply(ctx) {
       const t = installLocale(ctx)
+      ctx.effect(() => installContextMenu(ctx.contextMenus), 'remote-files: context menu service')
+      ctx.effect(() => installWorkspaceDeleteIntercept(ctx.contextMenus, t, openWorkspaceDelete), 'remote-workspaces: delete menu replacement')
+      ctx.effect(() => installWorkspaceDeleteRowHider(t), 'remote-workspaces: hide native delete row')
+      registerFilesContextMenus(ctx, t)
       const api = {
         uiWorkspace: ctx.uiWorkspace,
         workspaces: ctx.workspaces,
@@ -37,6 +49,20 @@ export function createPlugin() {
       const dockTab = paneId => {
         try { sidebar?.dock?.(paneId) } catch { /* sidebar unavailable */ }
       }
+
+      // One registration path keeps the slot name, id, order, and injected
+      // props in one place; the extra options carry slot-specific metadata.
+      const register = (name, id, component, options = {}) => {
+        const { order, ...extra } = options
+        ctx.slots.inject(name, () => ctx.slots.register({
+          name,
+          id,
+          ...(order === undefined ? {} : { order }),
+          ...extra,
+        }, component))
+      }
+
+      ctx.effect(() => installFilesFloatFullscreen(), 'remote-workspaces: files float fullscreen')
 
       // Files moves between docked and floating only through its title button.
       // The host floats any tab released outside the sidebar; cancel that
@@ -171,71 +197,55 @@ export function createPlugin() {
         'sidebar.workspaces.directoryFlow',
         'workspace.picker.directoryFlow',
       ]) {
-        ctx.slots.inject(name, () => ctx.slots.register({ name, id: 'dsh-remote-workspaces' }, dialog))
+        register(name, 'dsh-remote-workspaces', dialog)
       }
 
-      ctx.slots.inject('settings.section', () => ctx.slots.register({
-        name: 'settings.section',
-        id: 'remote-workspaces',
+      ctx.slots.inject('contextMenu.icon', function* () {
+        yield ctx.slots.register({ name: 'contextMenu.icon', key: 'remote-workspaces.move' }, MoveWorkspaceIcon)
+        yield ctx.slots.register({ name: 'contextMenu.icon', key: 'remote-workspaces.delete' }, TrashIcon)
+      })
+      ctx.effect(() => ctx.contextMenus.register({
+        id: 'remote-workspaces.move',
+        target: 'workspace',
+        order: 250,
+        resolve: ({ workspaceId }) => [{
+          id: 'move',
+          label: t('settings.workspaces.moveAction'),
+          icon: { key: 'remote-workspaces.move' },
+          run: () => openWorkspaceMove(workspaceId),
+        }],
+      }), 'remote-workspaces: workspace move menu')
+      ctx.effect(() => ctx.contextMenus.register({
+        id: 'remote-workspaces.delete',
+        target: 'workspace',
+        order: 300,
+        resolve: ({ workspaceId }) => [{
+          id: 'delete',
+          label: t('settings.delete.menuAction'),
+          icon: { key: 'remote-workspaces.delete' },
+          danger: true,
+          separatorBefore: true,
+          run: () => openWorkspaceDelete(workspaceId),
+        }],
+      }), 'remote-workspaces: workspace delete menu')
+
+      register('settings.section', 'remote-workspaces', props => h(SettingsSection, { ...props, t }), {
         order: 120,
         label: () => t('settings.title'),
-      }, props => h(SettingsSection, { ...props, api, t })))
-
-      ctx.slots.inject('conversation.input.left', () => ctx.slots.register({
-        name: 'conversation.input.left',
-        id: 'remote-workspaces-native-branch-control',
-        order: 20,
-      }, props => h(NativeBranchControl, { ...props, sessions: api.sessions, t })))
-
-      ctx.slots.inject('conversation.session.header.actions', () => ctx.slots.register({
-        name: 'conversation.session.header.actions',
-        id: 'remote-workspaces-chip',
-        order: 40,
-      }, props => h(SessionChip, { ...props, sessions: api.sessions, t })))
-
-      ctx.slots.inject('conversation.composer.dock', () => ctx.slots.register({
-        name: 'conversation.composer.dock',
-        id: 'remote-workspaces-branch-dock',
-        order: 30,
-      }, props => h(NativeBranchControl, { ...props, sessions: api.sessions, t, variant: 'dock' })))
-
-
-
-      ctx.slots.inject('sidebar.session.row.trailing', () => ctx.slots.register({
-        name: 'sidebar.session.row.trailing',
-        id: 'remote-workspaces-row-badge',
-        order: 40,
-      }, props => h(RowBadge, { ...props, sessions: api.sessions, t })))
-
-      ctx.slots.inject('conversation.session.panel.environment.row', () => ctx.slots.register({
-        name: 'conversation.session.panel.environment.row',
-        id: 'remote-workspaces-environment',
-        order: 10,
-      }, props => h(EnvironmentRow, { ...props, sessions: api.sessions, t })))
-
-      ctx.slots.inject('sidebar.right.tab.files.actions', () => ctx.slots.register({
-        name: 'sidebar.right.tab.files.actions',
-        id: 'remote-workspaces-files-chip',
-        order: 10,
-      }, props => h(FilesRemoteChip, { ...props, sessions: api.sessions, t })))
-
-      ctx.slots.inject('shell.overlay', () => ctx.slots.register({
-        name: 'shell.overlay',
-        id: 'remote-workspaces-icon-style',
-        order: 0,
-      }, WorkspaceIconStyle))
-
-      ctx.slots.inject('shell.overlay', () => ctx.slots.register({
-        name: 'shell.overlay',
-        id: 'remote-workspaces-styles',
-        order: 0,
-      }, Styles))
-
-      ctx.slots.inject('shell.overlay', () => ctx.slots.register({
-        name: 'shell.overlay',
-        id: 'remote-workspaces-hover-badge',
-        order: 1,
-      }, props => h(WorkspaceHoverBadge, { ...props, t })))
+      })
+      register('conversation.input.left', 'remote-workspaces-native-branch-control', props => h(NativeBranchControl, { ...props, sessions: api.sessions, t }), { order: 20 })
+      register('conversation.session.header.actions', 'remote-workspaces-chip', props => h(SessionChip, { ...props, sessions: api.sessions, t }), { order: 40 })
+      register('conversation.composer.dock', 'remote-workspaces-branch-dock', props => h(NativeBranchControl, { ...props, sessions: api.sessions, t, variant: 'dock' }), { order: 30 })
+      register('sidebar.session.row.trailing', 'remote-workspaces-row-badge', props => h(RowBadge, { ...props, sessions: api.sessions, t }), { order: 40 })
+      register('sidebar.workspaces.session.menu.item', 'remote-workspaces-session-delete-menu', props => h(SessionDeleteMenuItem, { ...props, t }), { order: 300 })
+      register('conversation.session.panel.environment.row', 'remote-workspaces-environment', props => h(EnvironmentRow, { ...props, sessions: api.sessions, t }), { order: 10 })
+      register('sidebar.right.tab.files.actions', 'remote-workspaces-files-chip', props => h(FilesRemoteChip, { ...props, sessions: api.sessions, t }), { order: 10 })
+      register('shell.overlay', 'remote-workspaces-dialog-host', DialogHost, { order: -1 })
+      register('shell.overlay', 'remote-workspaces-move-host', props => h(WorkspaceMoveHost, { ...props, t }), { order: -1 })
+      register('shell.overlay', 'remote-workspaces-delete-host', props => h(WorkspaceDeleteHost, { ...props, t, workspaces: api.workspaces }), { order: -1 })
+      register('shell.overlay', 'remote-workspaces-icon-style', WorkspaceIconStyle, { order: 0 })
+      register('shell.overlay', 'remote-workspaces-styles', Styles, { order: 0 })
+      register('shell.overlay', 'remote-workspaces-hover-badge', props => h(WorkspaceHoverBadge, { ...props, t }), { order: 1 })
 
     },
   }

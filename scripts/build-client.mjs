@@ -12,7 +12,9 @@ const result = await esbuild.build({
   format: 'cjs',
   platform: 'browser',
   target: ['es2022'],
-  external: ['react'],
+  // `ui-primitives` is a baseline module-table external; the shell serves
+  // it, so never bundle a second copy (see DSH client-modules README).
+  external: ['react', '@deepseek-ai/dsh-client-ui-primitives'],
   jsx: 'transform',
   jsxFactory: 'h',
   jsxFragment: 'Fragment',

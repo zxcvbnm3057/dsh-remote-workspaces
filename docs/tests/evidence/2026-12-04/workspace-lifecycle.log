@@ -1,0 +1,22 @@
+# 2026-12-04 workspace/session lifecycle — checks
+$ npm test
+ℹ tests 28
+ℹ pass 28
+ℹ fail 0
+
+$ npm run build:client
+client.js built (no warning)
+
+$ focused remote integration (local delete/move, remote copy, workspace delete options)
+PASS create remote workspace
+PASS sessionCount present
+PASS local to remote move
+PASS local source removed
+PASS local source workspace deleted
+PASS remote to local copy
+PASS remote source remains
+PASS delete workspace options
+PASS remote target directory removed :: missing
+
+$ grep -R "window.alert\|window.confirm\|window.prompt\|<dialog\|showModal" src/client
+(no matches outside the native-dialog module documentation)

@@ -1,0 +1,11 @@
+# 2026-12-05 Files context menus — checks
+$ npm test
+ℹ tests 46
+ℹ pass 46
+ℹ fail 0
+
+$ npm run build:client
+client.js built (no warning)
+
+$ npm test -- test/rpc.test.js
+✔ every client RPC call has a dispatch case

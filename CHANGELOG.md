@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.3.0 — Unreleased
+## 1.3.0 — 2026-12-05
 
 ### Added
 
@@ -16,6 +16,14 @@
 - Git Graph remote table now has a “New remote” row (name + URL) with validation; saving adds the remote and refreshes the list without leaving the graph.
 - Optional agent `git commit` interception in plugin settings; manual Source Control commits remain available.
 - Host RPCs for workspace stat/create/move/upload/search/replace, Git fetch/commit/stage/unstage/remotes/init/merge/rebase/working diffs, and same-origin file/Monaco asset routes.
+- Delete Session from the Session “...” menu, gated by a native DSH confirmation; deletion removes the Session, its workspace accounting, and its local session log directory without archiving first.
+- Delete any workspace from the workspace context menu or Settings with optional permanent Session deletion, workspace-file deletion (local or remote), and Docker-container removal for remote workspaces.
+- Move or copy a workspace between local and remote storage from the workspace context menu (above Delete workspace), using a native DSH dialog. The remote path defaults to the connection root and follows the project name until manually edited, the target must not exist or must be empty, and optional Docker creation/source retention remain available.
+- Markdown files open in preview by default, with the existing toolbar toggle back to Monaco editing.
+- Double-clicking the floating Files panel's top drag bar fills the browser page; double-click again restores its previous rectangle, and a real drag or resize restores before following the pointer.
+- The Files title bar now has a left-panel toggle that collapses Explorer/Search/Source Control so the editor fills the pane, and restores on the next click.
+- Explorer, Source Control, and editor tabs now have IDE-style context menus (new/rename/duplicate/delete/copy path, stage/restore, close others/left/right/saved). The workspace move action also has an icon.
+- All project dialogs now use the DSH native `Modal`; confirmation/form dialogs use native `Button`/`Checkbox`/`Input` where applicable. Browser `alert`, `confirm`, and `prompt` are no longer used.
 - Persistent WebSocket RPC transport at `/api/dsh-remote-workspaces/ws` with request correlation, heartbeat, reconnect, and an HTTP fallback for hosts that have not loaded the route yet.
 - Editor tab drag reordering with persisted tab order.
 - Drag a remote file from the Explorer onto the composer to attach it to the conversation; cached files use the native file drop, otherwise a synthetic drop resolves the remote bytes first.
@@ -33,6 +41,11 @@
 
 ### Changed
 
+- The old inline workspace conversion panel was replaced by the native move/copy dialog while the existing `workspace.convert` Host operation remains the single implementation.
+- Documentation was rebuilt around the current implementation: `README.md`, `docs/DESIGN.md`, `docs/DETAIL.md`, `docs/DEVELOPMENT.md`, `docs/CONVENTIONS.md`, `docs/ROADMAP.md`, the documentation/release/test indexes, `SECURITY.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `.editorconfig`, `.node-version`, `.gitattributes`, and GitHub issue/PR templates.
+- Host code is now organized as `lib/{core,transport,providers,features,api}` with `lib/manager.js` as a composition root; the former 1,267-line manager is split into connection, workspace, file, search, Git, session, conversion, and self-test services.
+- Client code is organized as `src/client/{core,components,features,styles}`; the files editor is split into breadcrumb, Markdown preview, shortcuts, tab persistence, and Monaco modules, and the stylesheet is split into ordered partials under `src/client/styles`.
+- Added `npm test` host unit tests for paths, validation, state persistence, RPC dispatch, and manager services.
 - Files tab now fills the remaining width; the save toolbar was removed.
 - Explorer, Search and Source Control are collapsible vertical sections with draggable separators.
 - Left sidebar and editor area are independently resizable; section drag speed is pixel-accurate.
@@ -43,6 +56,10 @@
 
 ### Fixed
 
+- The same-origin file route now reads through `manager.files.readBytes` after the Host service split; a regression test covers the route.
+- `workspace.create` was declared twice in the RPC dispatch table, so remote workspace creation could fall into the file-entry handler; file/folder creation now uses `workspace.entry.create`, and a regression test asserts the two routes stay distinct.
+- Git commands with a `timeoutMs` (notably `git fetch`) now actually enforce that deadline instead of silently ignoring it.
+- Git credential files now fall back to the system temp directory when `/dev/shm` exists but is not writable, instead of silently dropping the credential helper for local Git commands.
 - Recursive Monaco subscription disposal causing `RangeError: Maximum call stack size exceeded` and a crashed sidebar tab.
 - Missing `Fragment` import that crashed the Files editor.
 - Dock fallback infinite re-render (React #185).
@@ -112,7 +129,7 @@ First stable release.
 ### Added
 
 - Remote-only DSH workspaces: the remote absolute path is the DSH Workspace path; no local mirror/placeholder.
-- Global SSH connection settings with host-key pinning, password/key/agent auth and test feedback.
+- Global SSH connection settings with host-key pinning, password/key/agent auth, and a root workspace directory that defaults to `/home/<user>/workspace` and follows the username until manually edited. Test feedback remains available. Remote browse/create/move/copy stay inside that root and require the target to be absent or empty.
 - Global Git provider credentials (GitHub/GitLab/Gitee/custom) reused by local, SSH and Docker workspaces for HTTPS push/pull/fetch/ls-remote; tokens stay host-side and are passed per command.
 - Optional Docker dev containers with same-path bind mount, `docker exec` commands and `docker exec -it` terminals.
 - Full routing of fs, shell, Git, ripgrep/glob, background jobs, files panel, terminal, file watch and session context.
