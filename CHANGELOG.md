@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.1 — 2026-12-04
+
+### Fixed
+
+- Opening a text file from the right Sidebar now decodes session file addresses whose path segment is already workspace-absolute, instead of prefixing the workspace a second time.
+- Verified the file preview tab is replaced by the editable `remote-edit` tab in an isolated profile: `hello.txt` opened with its textarea content, no header edit menu, no console errors.
+
 ## 1.2.0 — 2026-12-04
 
 ### Changed

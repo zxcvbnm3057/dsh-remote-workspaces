@@ -4,7 +4,7 @@
 远程工作区里的文件读写、bash、grep/glob、Git、后台任务和终端全部在远端执行；可选 Docker 开发容器，DSH 本机不再保留工作区镜像目录。
 
 > 适用：DSH `>=0.2.3-alpha.3 <0.3.0-0`  
-> 当前版本：**1.2.0**
+> 当前版本：**1.2.1**
 > 许可：MIT
 
 ![Files 面板与远程工作区](docs/screenshots/files-remote.png)
@@ -163,6 +163,7 @@ node --check lib/*.js
 ## 文档
 
 - [详细说明与验证记录](docs/DETAIL.md)
+- [v1.2.1 release note](docs/releases/v1.2.1.md)
 - [v1.2.0 release note](docs/releases/v1.2.0.md)
 - [v1.1.0 release note](docs/releases/v1.1.0.md)
 - [v1.0.0 release note](docs/releases/v1.0.0.md)

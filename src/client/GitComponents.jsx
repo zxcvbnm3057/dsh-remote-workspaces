@@ -150,12 +150,19 @@ export function RemoteEditPanel({ sessionId, sessions, t, useTabInfo }) {
   const navigation = (() => { try { return useTabInfo?.()?.tab?.navigation } catch { return undefined } })()
   const params = navigation?.params ?? {}
   const decoded = parseFileAddress(navigation?.address)
+  const relativeRoot = workspacePath(sessions, decoded?.sessionId)
+  const relative = decoded?.relative?.replace(/^\/+/, '')
+  const normalizedRoot = typeof relativeRoot === 'string' ? relativeRoot.replace(/^\/+|\/+$/gu, '') : ''
+  const relativeIsAbsolute = relative !== undefined
+    && (relative === normalizedRoot || relative.startsWith(`${normalizedRoot}/`))
   const openPath = typeof params.openPath === 'string'
     ? params.openPath
     : decoded?.absolute
       ? decoded.path
-      : decoded?.relative !== undefined
-        ? (workspacePath(sessions, decoded.sessionId) ?? path)?.replace(/\/+$/u, '') + '/' + decoded.relative
+      : relative !== undefined
+        ? relativeIsAbsolute
+          ? `/${relative}`
+          : `${relativeRoot?.replace(/\/+$/u, '') ?? path}/${relative}`
         : undefined
   const [view, setView] = useState(params.view === 'graph' ? 'graph' : 'files')
   const [dir, setDir] = useState(path)

@@ -2006,7 +2006,11 @@ function RemoteEditPanel({ sessionId, sessions, t, useTabInfo }) {
   })();
   const params = navigation?.params ?? {};
   const decoded = parseFileAddress(navigation?.address);
-  const openPath = typeof params.openPath === "string" ? params.openPath : decoded?.absolute ? decoded.path : decoded?.relative !== void 0 ? (workspacePath(sessions, decoded.sessionId) ?? path)?.replace(/\/+$/u, "") + "/" + decoded.relative : void 0;
+  const relativeRoot = workspacePath(sessions, decoded?.sessionId);
+  const relative = decoded?.relative?.replace(/^\/+/, "");
+  const normalizedRoot = typeof relativeRoot === "string" ? relativeRoot.replace(/^\/+|\/+$/gu, "") : "";
+  const relativeIsAbsolute = relative !== void 0 && (relative === normalizedRoot || relative.startsWith(`${normalizedRoot}/`));
+  const openPath = typeof params.openPath === "string" ? params.openPath : decoded?.absolute ? decoded.path : relative !== void 0 ? relativeIsAbsolute ? `/${relative}` : `${relativeRoot?.replace(/\/+$/u, "") ?? path}/${relative}` : void 0;
   const [view, setView] = (0, import_react9.useState)(params.view === "graph" ? "graph" : "files");
   const [dir, setDir] = (0, import_react9.useState)(path);
   const [entries, setEntries] = (0, import_react9.useState)([]);
